@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Final EDM - NovaMarket</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f0eb;--card:#fff;--accent:#c05a3c;--accent2:#2c5a6e;--accent3:#6b4c8a;
+  --txt:#2d2d2d;--txtlight:#666;--success:#2e8b57;--wrong:#c0392b;
+  --shadow:0 2px 12px rgba(0,0,0,.08);--radius:14px;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.header{text-align:center;padding:28px 16px 20px;background:linear-gradient(135deg,#2c5a6e 0%,#3a7a8a 50%,#c05a3c 100%);color:#fff;border-radius:0 0 24px 24px;margin-bottom:20px}
+.header h1{font-size:1.5em;font-weight:700;margin-bottom:4px}
+.header p{font-size:.88em;opacity:.85}
+.exam-info{background:linear-gradient(135deg,#fff8f0,#fff);border:2px solid #f0d9c0;border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.9em}
+.exam-info h3{color:var(--accent);margin-bottom:8px;font-size:1em}
+.exam-info ul{padding-left:20px;margin:0}
+.exam-info li{margin:3px 0}
+
+.nav{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.nav button{padding:10px 18px;border:2px solid transparent;border-radius:30px;font-size:.85em;font-weight:600;cursor:pointer;transition:.2s;background:#fff;color:var(--txt)}
+.nav button.active-agnes{background:var(--accent);color:#fff}
+.nav button.active-km{background:var(--accent2);color:#fff}
+.nav button.active-adl{background:var(--accent3);color:#fff}
+.nav button.active-prac{background:#2e8b57;color:#fff}
+.nav button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+
+.section{display:none}
+.section.active{display:block}
+
+.mode-tabs{display:flex;gap:6px;margin-bottom:16px}
+.mode-tabs button{flex:1;padding:9px;border:none;border-radius:10px;font-size:.84em;font-weight:600;cursor:pointer;transition:.2s;background:#e8e2dc;color:var(--txt)}
+.mode-tabs button.active{color:#fff}
+.agnes .mode-tabs button.active{background:var(--accent)}
+.km .mode-tabs button.active{background:var(--accent2)}
+.adl .mode-tabs button.active{background:var(--accent3)}
+.prac .mode-tabs button.active{background:#2e8b57}
+
+.mode-content{display:none}
+.mode-content.active{display:block}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{font-size:1.05em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card h3 .icon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78em;color:#fff;flex-shrink:0}
+.agnes .card h3 .icon{background:var(--accent)}
+.km .card h3 .icon{background:var(--accent2)}
+.adl .card h3 .icon{background:var(--accent3)}
+.prac .card h3 .icon{background:#2e8b57}
+.card p,.card li{font-size:.88em}
+.card ul{padding-left:18px;margin:6px 0}
+.card li{margin:3px 0}
+
+.formula{background:#f7f4f0;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0;font-family:'Courier New',monospace;font-size:.82em;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.km .formula{border-left-color:var(--accent2)}
+.adl .formula{border-left-color:var(--accent3)}
+.prac .formula{border-left-color:#2e8b57}
+
+.key{background:#fff8f0;border:1px solid #f0d9c0;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.88em}
+.key strong{color:var(--accent)}
+.km .key strong{color:var(--accent2)}
+.adl .key strong{color:var(--accent3)}
+.prac .key strong{color:#2e8b57}
+
+.comp-table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0;font-size:.84em;border-radius:10px;overflow:hidden}
+.comp-table th{padding:8px 10px;text-align:left;color:#fff;font-weight:600}
+.agnes .comp-table th{background:var(--accent)}
+.km .comp-table th{background:var(--accent2)}
+.adl .comp-table th{background:var(--accent3)}
+.prac .comp-table th{background:#2e8b57}
+.comp-table td{padding:7px 10px;border-bottom:1px solid #eee}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:nth-child(even){background:#faf8f5}
+
+.quiz-q{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border-left:4px solid #ccc}
+.quiz-q.correct{border-left-color:var(--success);background:#f0faf5}
+.quiz-q.wrong{border-left-color:var(--wrong);background:#fdf0f0}
+.quiz-q p{font-size:.88em;margin-bottom:8px}
+input[type="text"].blank{width:120px;padding:4px 8px;border:2px solid #ddd;border-radius:8px;font-size:.86em;text-align:center;transition:.2s}
+input[type="text"].blank.ok{border-color:var(--success);background:#f0faf5}
+input[type="text"].blank.bad{border-color:var(--wrong);background:#fdf0f0}
+.answer-line{color:var(--success);font-size:.82em;display:none;margin-top:6px}
+.answer-line.show{display:block}
+
+.btn-check{display:block;margin:16px auto;padding:12px 32px;border:none;border-radius:30px;font-size:.92em;font-weight:600;color:#fff;cursor:pointer;transition:.2s}
+.agnes .btn-check{background:var(--accent)}
+.km .btn-check{background:var(--accent2)}
+.adl .btn-check{background:var(--accent3)}
+.prac .btn-check{background:#2e8b57}
+.btn-check:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+
+.score-box{display:none;text-align:center;padding:14px;border-radius:12px;margin-bottom:16px;font-weight:600;font-size:.95em;background:#f0faf5;border:2px solid var(--success)}
+.progress-bar{height:8px;background:#e0e0e0;border-radius:4px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--success);border-radius:4px;transition:width .5s;width:0}
+
+/* MC quiz styles */
+.mc-q{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.mc-q.mc-ok{border-left:4px solid var(--success);background:#f0faf5}
+.mc-q.mc-bad{border-left:4px solid var(--wrong);background:#fdf0f0}
+.mc-q p.mc-prompt{font-size:.88em;font-weight:600;margin-bottom:10px}
+.mc-q label{display:block;padding:7px 12px;margin:4px 0;border-radius:8px;font-size:.85em;cursor:pointer;transition:.15s;border:1px solid #eee}
+.mc-q label:hover{background:#f7f4f0}
+.mc-q label.mc-correct{background:#d4edda;border-color:var(--success)}
+.mc-q label.mc-wrong{background:#f8d7da;border-color:var(--wrong)}
+.mc-fb{font-size:.82em;margin-top:8px;padding:8px 10px;border-radius:8px;display:none}
+.mc-fb.show{display:block}
+.mc-fb.ok{background:#d4edda;color:#155724}
+.mc-fb.nope{background:#f8d7da;color:#721c24}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>Examen Final EDM — NovaMarket</h1>
+<p>Caso: NovaMarket Perú S.A.C. · 100 consumidores · 15 variables (X1–X15) · Escala 1-10</p>
+</div>
+
+<div class="exam-info">
+<h3>📋 Caso del Examen: NovaMarket Perú S.A.C.</h3>
+<ul>
+<li><strong>Datos:</strong> 100 consumidores (C001–C100), 15 variables (X1–X15), escala 1–10</li>
+<li><strong>Caso 1 — AGNES:</strong> 3 métodos (completo, promedio, Ward), distancia euclidiana</li>
+<li><strong>Caso 2 — K-medias:</strong> Hartigan-Wong, nstart=50, iter.max=100, semilla=101</li>
+<li><strong>Caso 3 — ADL:</strong> 3 grupos (Sensible al precio=34, Digital=33, Fidelizado=33)</li>
+<li><strong>Solo usar los códigos del profesor</strong></li>
+</ul>
+</div>
+
+<div class="nav">
+<button id="btn-agnes" class="active-agnes" onclick="showSection('agnes')">AGNES</button>
+<button id="btn-km" onclick="showSection('km')">K-medias</button>
+<button id="btn-adl" onclick="showSection('adl')">ADL</button>
+<button id="btn-prac" onclick="showSection('prac')">R (Código)</button>
+</div>
+
+<!-- ======================== AGNES ======================== -->
+<div id="sec-agnes" class="section agnes active">
+<div class="mode-tabs">
+<button class="active" onclick="showMode('agnes','teoria')">Teoría</button>
+<button onclick="showMode('agnes','mc')">Quiz Marcar</button>
+<button onclick="showMode('agnes','quiz')">Quiz Escribir</button>
+</div>
+
+<div id="agnes-teoria" class="mode-content active">
+<div class="card"><h3><span class="icon">1</span> Qué es AGNES</h3>
+<p>AGNES = <strong>Agglomerative Nesting</strong> (Kaufman & Rousseeuw, 1990). Es un método <strong>jerárquico aglomerativo</strong>. Empieza con cada observación como su propio grupo y va uniendo los más cercanos. Es <strong>no supervisado</strong> (no tiene variable dependiente) y de <strong>interdependencia</strong> (todas las variables tienen el mismo rol).</p>
+<div class="key"><strong>Caso NovaMarket:</strong> 100 consumidores, 15 variables X1–X15. Se aplican 3 métodos de enlace con la MISMA matriz de distancias euclidianas.</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> Distancia y Estandarización</h3>
+<p>Antes de calcular distancias, los datos se <strong>estandarizan</strong> (Z = scale(X)) para que todas las variables tengan media 0 y desviación 1. Luego se calcula UNA SOLA <strong>matriz de distancias euclidianas</strong> (d_euc) con la función dist(Z, method="euclidean").</p>
+<div class="formula">Z &lt;- scale(X)
+d_euc &lt;- dist(Z, method = "euclidean")</div>
+<p>Con n=100 observaciones, el número de pares = n(n-1)/2 = <strong>4950</strong> pares. El número de fusiones = n-1 = <strong>99</strong>.</p>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> Tres Métodos de Enlace</h3>
+<table class="comp-table">
+<tr><th>Método</th><th>Función</th><th>Criterio</th></tr>
+<tr><td><strong>Completo</strong></td><td>agnes(d_euc, diss=TRUE, method="complete")</td><td>Distancia MÁXIMA entre grupos</td></tr>
+<tr><td><strong>Promedio (UPGMA)</strong></td><td>agnes(d_euc, diss=TRUE, method="average")</td><td>Distancia PROMEDIO entre grupos</td></tr>
+<tr><td><strong>Ward</strong></td><td>agnes(d_euc, diss=TRUE, method="ward")</td><td>Minimiza incremento de varianza intra-grupo</td></tr>
+</table>
+<div class="key"><strong>Coeficiente de Aglomeración (AC):</strong> Valor entre 0 y 1. Cuanto más ALTO, mejor estructura jerárquica. Se obtiene con ag_comp$ac, ag_avg$ac, ag_ward$ac.</div>
+</div>
+
+<div class="card"><h3><span class="icon">4</span> Verificación Cruzada agnes() vs hclust()</h3>
+<p>Se verifica que agnes() y hclust() den las MISMAS alturas de fusión. Para hclust(), Ward usa method="ward.D2". Si sort(ag$height) == sort(hc$height) → TRUE, confirma equivalencia.</p>
+<div class="formula">hc_comp &lt;- hclust(d_euc, method = "complete")
+hc_ward &lt;- hclust(d_euc, method = "ward.D2")
+isTRUE(all.equal(sort(ag_ward$height), sort(hc_ward$height)))</div>
+</div>
+
+<div class="card"><h3><span class="icon">5</span> Historial de Aglomeración y Dendrogramas</h3>
+<p>El historial muestra: Etapa, Conglomerado1, Conglomerado2, Altura, Clusters_restantes. Se guardan las primeras 20 y últimas 8 etapas de las 99 fusiones.</p>
+<p>Los <strong>dendrogramas</strong> muestran el título con el AC: "Enlace completo (AC = 0.xxx)".</p>
+<div class="key"><strong>Correlación cofenética:</strong> Mide qué tan bien el dendrograma conserva las distancias originales. Se calcula con cor(d_euc, cophenetic(hc)). Un valor <strong>&gt; 0.7</strong> indica buena representación. El método con MAYOR cofenética conserva MEJOR las distancias.</div>
+</div>
+
+<div class="card"><h3><span class="icon">6</span> Determinación de K (Número de Conglomerados)</h3>
+<p>Se evalúan K = 2 hasta Kmax = 10. <strong>5 criterios + regla de mayoría:</strong></p>
+<table class="comp-table">
+<tr><th>Criterio</th><th>Regla</th></tr>
+<tr><td><strong>Mayor salto (dendrograma)</strong></td><td>K donde la altura da el salto más grande</td></tr>
+<tr><td><strong>Incremento relativo (IR)</strong></td><td>IR = h[i+1]/h[i] – 1. El K con MAYOR IR válido</td></tr>
+<tr><td><strong>R²</strong></td><td>R² = 1 – SCW/SCT. K donde ganancia de R² ya no es sustancial (umbral 0.03)</td></tr>
+<tr><td><strong>Silueta promedio</strong></td><td>K que MAXIMIZA la silueta promedio (más cerca de 1 = mejor)</td></tr>
+<tr><td><strong>Calinski-Harabasz (CH)</strong></td><td>K que MAXIMIZA CH = [(SCT–SCW)/(K–1)] / [SCW/(n–K)]</td></tr>
+</table>
+<div class="key"><strong>Regla de mayoría:</strong> Se anotan los K propuestos por cada criterio. El K más votado gana. Si hay empate, se elige el que tenga MEJOR silueta.</div>
+<p><strong>Fórmulas clave:</strong></p>
+<div class="formula">SCT = sum(scale(Z, scale=FALSE)^2)    # Suma de cuadrados TOTAL
+SCW = sc_dentro(g)                     # Suma de cuadrados DENTRO (intra-grupo)
+R² = 1 - SCW / SCT
+CH = ((SCT - SCW)/(K-1)) / (SCW/(n-K))</div>
+</div>
+
+<div class="card"><h3><span class="icon">7</span> Comparación de Configuraciones</h3>
+<p>Se comparan 2 escenarios para cada método de enlace:</p>
+<ul>
+<li><strong>K común:</strong> Un mismo K para los 3 métodos (comparación controlada)</li>
+<li><strong>K propuesto:</strong> El K que cada método propone por regla de mayoría</li>
+</ul>
+<p><strong>Concordancia ARI</strong> entre métodos: Mide cuánto coinciden las asignaciones de grupo entre dos métodos. ARI = 1 → coincidencia perfecta. ARI = 0 → azar.</p>
+</div>
+
+<div class="card"><h3><span class="icon">8</span> Estabilidad por Submuestreo</h3>
+<p>Se toman B=200 submuestras del 80% de los datos (n_sub=80 de 100). Para cada submuestra se hace el clustering y se compara con la solución original usando ARI.</p>
+<div class="formula">set.seed(2026); B &lt;- 200
+muestras &lt;- replicate(B, sample(n, round(0.8*n)), simplify=FALSE)
+# Se reporta: ARI_medio, ARI_DE, ARI_min</div>
+<div class="key"><strong>Interpretación:</strong> Si ARI_medio es ALTO (cercano a 1) y ARI_DE es BAJO → solución ESTABLE y robusta. Si ARI_medio es bajo o ARI_DE alto → solución inestable.</div>
+</div>
+
+<div class="card"><h3><span class="icon">9</span> Evaluación Final: eta² y Silueta por Grupo</h3>
+<p><strong>eta² (eta cuadrado):</strong> Mide el poder discriminante de CADA variable. Se calcula para la solución elegida (ej: Ward K=4). Variables con eta² alto son las que MÁS diferencian los grupos.</p>
+<div class="formula">eta² = 1 - sum(tapply(y, g, function(a) sum((a-mean(a))^2))) / sum((y-mean(y))^2)</div>
+<p><strong>Silueta por grupo:</strong> Mide la cohesión y separación de CADA conglomerado. Valores negativos = observaciones mal asignadas.</p>
+</div>
+
+<div class="card"><h3><span class="icon">10</span> Perfil Comercial</h3>
+<p>Se calculan <strong>centroides</strong> (medias de cada variable por grupo) en unidades originales y estandarizadas. Se hacen gráficos de barras de centroides y proyección en 2 componentes principales (PCA). El perfil describe cada grupo con un nombre comercial.</p>
+</div>
+</div><!-- fin agnes teoria -->
+
+<!-- AGNES MC Quiz -->
+<div id="agnes-mc" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Marcar — AGNES (30 preguntas)</h3>
+
+<div class="mc-q" id="ag1"><p class="mc-prompt">1. ¿Qué tipo de método es AGNES?</p>
+<label><input type="radio" name="ag1" value="a"> Jerárquico divisivo</label>
+<label><input type="radio" name="ag1" value="b"> Jerárquico aglomerativo</label>
+<label><input type="radio" name="ag1" value="c"> No jerárquico partitivo</label>
+<label><input type="radio" name="ag1" value="d"> Supervisado de clasificación</label>
+<div class="mc-fb" id="ag1-fb"></div></div>
+
+<div class="mc-q" id="ag2"><p class="mc-prompt">2. ¿Cuántas fusiones realiza AGNES con n=100?</p>
+<label><input type="radio" name="ag2" value="a"> 100</label>
+<label><input type="radio" name="ag2" value="b"> 99</label>
+<label><input type="radio" name="ag2" value="c"> 50</label>
+<label><input type="radio" name="ag2" value="d"> 15</label>
+<div class="mc-fb" id="ag2-fb"></div></div>
+
+<div class="mc-q" id="ag3"><p class="mc-prompt">3. ¿Qué mide el Coeficiente de Aglomeración (AC)?</p>
+<label><input type="radio" name="ag3" value="a"> La distancia entre los clusters finales</label>
+<label><input type="radio" name="ag3" value="b"> Calidad de la estructura jerárquica (0 a 1, más alto = mejor)</label>
+<label><input type="radio" name="ag3" value="c"> El número óptimo de clusters</label>
+<label><input type="radio" name="ag3" value="d"> La correlación entre variables</label>
+<div class="mc-fb" id="ag3-fb"></div></div>
+
+<div class="mc-q" id="ag4"><p class="mc-prompt">4. ¿Qué indica una correlación cofenética > 0.7?</p>
+<label><input type="radio" name="ag4" value="a"> Que se necesitan más de 7 clusters</label>
+<label><input type="radio" name="ag4" value="b"> Que el dendrograma conserva bien las distancias originales</label>
+<label><input type="radio" name="ag4" value="c"> Que los datos tienen muchos atípicos</label>
+<label><input type="radio" name="ag4" value="d"> Que hay multicolinealidad</label>
+<div class="mc-fb" id="ag4-fb"></div></div>
+
+<div class="mc-q" id="ag5"><p class="mc-prompt">5. Si hay empate en la regla de mayoría, ¿cuál K se elige?</p>
+<label><input type="radio" name="ag5" value="a"> Siempre el K más pequeño</label>
+<label><input type="radio" name="ag5" value="b"> El que tenga MEJOR silueta promedio</label>
+<label><input type="radio" name="ag5" value="c"> Siempre el K más grande</label>
+<label><input type="radio" name="ag5" value="d"> Se repite el análisis</label>
+<div class="mc-fb" id="ag5-fb"></div></div>
+
+<div class="mc-q" id="ag6"><p class="mc-prompt">6. ¿Qué fórmula calcula R² en AGNES?</p>
+<label><input type="radio" name="ag6" value="a"> R² = SCW / SCT</label>
+<label><input type="radio" name="ag6" value="b"> R² = 1 - SCW / SCT</label>
+<label><input type="radio" name="ag6" value="c"> R² = SCT - SCW</label>
+<label><input type="radio" name="ag6" value="d"> R² = SCW × SCT</label>
+<div class="mc-fb" id="ag6-fb"></div></div>
+
+<div class="mc-q" id="ag7"><p class="mc-prompt">7. ¿Qué mide el ARI?</p>
+<label><input type="radio" name="ag7" value="a"> La distancia entre centroides</label>
+<label><input type="radio" name="ag7" value="b"> Concordancia entre dos particiones (1=perfecta, 0=azar)</label>
+<label><input type="radio" name="ag7" value="c"> El número de variables significativas</label>
+<label><input type="radio" name="ag7" value="d"> La varianza por componente</label>
+<div class="mc-fb" id="ag7-fb"></div></div>
+
+<div class="mc-q" id="ag8"><p class="mc-prompt">8. Estabilidad en AGNES: ¿qué parámetros de submuestreo?</p>
+<label><input type="radio" name="ag8" value="a"> B=100, 50% datos</label>
+<label><input type="radio" name="ag8" value="b"> B=200, 80% datos</label>
+<label><input type="radio" name="ag8" value="c"> B=1000, 90% datos</label>
+<label><input type="radio" name="ag8" value="d"> B=50, 70% datos</label>
+<div class="mc-fb" id="ag8-fb"></div></div>
+
+<div class="mc-q" id="ag9"><p class="mc-prompt">9. ¿Qué mide eta²?</p>
+<label><input type="radio" name="ag9" value="a"> Estabilidad temporal</label>
+<label><input type="radio" name="ag9" value="b"> Poder discriminante de CADA variable</label>
+<label><input type="radio" name="ag9" value="c"> Probabilidad de error tipo I</label>
+<label><input type="radio" name="ag9" value="d"> Normalidad multivariada</label>
+<div class="mc-fb" id="ag9-fb"></div></div>
+
+<div class="mc-q" id="ag10"><p class="mc-prompt">10. ¿Qué método de hclust() equivale a Ward en agnes()?</p>
+<label><input type="radio" name="ag10" value="a"> method="ward"</label>
+<label><input type="radio" name="ag10" value="b"> method="ward.D"</label>
+<label><input type="radio" name="ag10" value="c"> method="ward.D2"</label>
+<label><input type="radio" name="ag10" value="d"> method="minimum"</label>
+<div class="mc-fb" id="ag10-fb"></div></div>
+
+<div class="mc-q" id="ag11"><p class="mc-prompt">11. ¿Por qué se estandarizan los datos antes de calcular distancias?</p>
+<label><input type="radio" name="ag11" value="a"> Para eliminar valores faltantes</label>
+<label><input type="radio" name="ag11" value="b"> Para que todas las variables tengan la misma escala (media 0, DE 1)</label>
+<label><input type="radio" name="ag11" value="c"> Para reducir el número de variables</label>
+<label><input type="radio" name="ag11" value="d"> Para crear los clusters automáticamente</label>
+<div class="mc-fb" id="ag11-fb"></div></div>
+
+<div class="mc-q" id="ag12"><p class="mc-prompt">12. ¿Cómo se tratan los faltantes en el código del profesor?</p>
+<label><input type="radio" name="ag12" value="a"> Se eliminan las filas</label>
+<label><input type="radio" name="ag12" value="b"> Se imputan con la MEDIANA</label>
+<label><input type="radio" name="ag12" value="c"> Se imputan con la media</label>
+<label><input type="radio" name="ag12" value="d"> Se reemplazan con cero</label>
+<div class="mc-fb" id="ag12-fb"></div></div>
+
+<div class="mc-q" id="ag13"><p class="mc-prompt">13. ¿Qué es la winsorización?</p>
+<label><input type="radio" name="ag13" value="a"> Eliminar observaciones atípicas</label>
+<label><input type="radio" name="ag13" value="b"> Recortar atípicos al límite inferior o superior (1.5×RIC)</label>
+<label><input type="radio" name="ag13" value="c"> Reemplazar atípicos con la media</label>
+<label><input type="radio" name="ag13" value="d"> Duplicar observaciones normales</label>
+<div class="mc-fb" id="ag13-fb"></div></div>
+
+<div class="mc-q" id="ag14"><p class="mc-prompt">14. ¿Cuántas matrices de distancias se calculan para los 3 métodos?</p>
+<label><input type="radio" name="ag14" value="a"> 3 (una por método)</label>
+<label><input type="radio" name="ag14" value="b"> 1 (la misma para los 3)</label>
+<label><input type="radio" name="ag14" value="c"> 15 (una por variable)</label>
+<label><input type="radio" name="ag14" value="d"> 100 (una por consumidor)</label>
+<div class="mc-fb" id="ag14-fb"></div></div>
+
+<div class="mc-q" id="ag15"><p class="mc-prompt">15. Con n=100, ¿cuántos pares hay en la matriz de distancias?</p>
+<label><input type="radio" name="ag15" value="a"> 10,000</label>
+<label><input type="radio" name="ag15" value="b"> 4,950</label>
+<label><input type="radio" name="ag15" value="c"> 100</label>
+<label><input type="radio" name="ag15" value="d"> 9,900</label>
+<div class="mc-fb" id="ag15-fb"></div></div>
+
+<div class="mc-q" id="ag16"><p class="mc-prompt">16. El enlace COMPLETO usa la distancia _____ entre grupos:</p>
+<label><input type="radio" name="ag16" value="a"> Mínima</label>
+<label><input type="radio" name="ag16" value="b"> Promedio</label>
+<label><input type="radio" name="ag16" value="c"> Máxima</label>
+<label><input type="radio" name="ag16" value="d"> Mediana</label>
+<div class="mc-fb" id="ag16-fb"></div></div>
+
+<div class="mc-q" id="ag17"><p class="mc-prompt">17. ¿Qué otro nombre tiene el enlace promedio?</p>
+<label><input type="radio" name="ag17" value="a"> DIANA</label>
+<label><input type="radio" name="ag17" value="b"> UPGMA</label>
+<label><input type="radio" name="ag17" value="c"> PAM</label>
+<label><input type="radio" name="ag17" value="d"> CLARA</label>
+<div class="mc-fb" id="ag17-fb"></div></div>
+
+<div class="mc-q" id="ag18"><p class="mc-prompt">18. ¿Qué minimiza Ward?</p>
+<label><input type="radio" name="ag18" value="a"> Distancia máxima entre grupos</label>
+<label><input type="radio" name="ag18" value="b"> Incremento de varianza intra-grupo</label>
+<label><input type="radio" name="ag18" value="c"> Número de clusters</label>
+<label><input type="radio" name="ag18" value="d"> Distancia cofenética</label>
+<div class="mc-fb" id="ag18-fb"></div></div>
+
+<div class="mc-q" id="ag19"><p class="mc-prompt">19. SCT es la suma de cuadrados:</p>
+<label><input type="radio" name="ag19" value="a"> Dentro de los grupos</label>
+<label><input type="radio" name="ag19" value="b"> TOTAL de todos los datos</label>
+<label><input type="radio" name="ag19" value="c"> Entre los grupos</label>
+<label><input type="radio" name="ag19" value="d"> De las variables estandarizadas</label>
+<div class="mc-fb" id="ag19-fb"></div></div>
+
+<div class="mc-q" id="ag20"><p class="mc-prompt">20. IR (Incremento Relativo) se calcula como:</p>
+<label><input type="radio" name="ag20" value="a"> IR = h[i+1] × h[i]</label>
+<label><input type="radio" name="ag20" value="b"> IR = h[i+1]/h[i] - 1</label>
+<label><input type="radio" name="ag20" value="c"> IR = h[i] - h[i+1]</label>
+<label><input type="radio" name="ag20" value="d"> IR = h[i] + h[i+1]</label>
+<div class="mc-fb" id="ag20-fb"></div></div>
+
+<div class="mc-q" id="ag21"><p class="mc-prompt">21. ¿Cuál es el umbral de ganancia de R² "ya no sustancial"?</p>
+<label><input type="radio" name="ag21" value="a"> 0.01</label>
+<label><input type="radio" name="ag21" value="b"> 0.03</label>
+<label><input type="radio" name="ag21" value="c"> 0.10</label>
+<label><input type="radio" name="ag21" value="d"> 0.50</label>
+<div class="mc-fb" id="ag21-fb"></div></div>
+
+<div class="mc-q" id="ag22"><p class="mc-prompt">22. ¿Qué función corta el dendrograma en K grupos?</p>
+<label><input type="radio" name="ag22" value="a"> agnes()</label>
+<label><input type="radio" name="ag22" value="b"> cutree()</label>
+<label><input type="radio" name="ag22" value="c"> silhouette()</label>
+<label><input type="radio" name="ag22" value="d"> cophenetic()</label>
+<div class="mc-fb" id="ag22-fb"></div></div>
+
+<div class="mc-q" id="ag23"><p class="mc-prompt">23. ¿Qué son los centroides?</p>
+<label><input type="radio" name="ag23" value="a"> Observaciones más extremas</label>
+<label><input type="radio" name="ag23" value="b"> MEDIAS de cada variable por grupo</label>
+<label><input type="radio" name="ag23" value="c"> Distancias entre grupos</label>
+<label><input type="radio" name="ag23" value="d"> Valores máximos</label>
+<div class="mc-fb" id="ag23-fb"></div></div>
+
+<div class="mc-q" id="ag24"><p class="mc-prompt">24. ¿Para qué se usa prcomp(Z)?</p>
+<label><input type="radio" name="ag24" value="a"> Calcular clusters</label>
+<label><input type="radio" name="ag24" value="b"> Proyectar datos en 2 componentes para visualizar grupos</label>
+<label><input type="radio" name="ag24" value="c"> Estandarizar variables</label>
+<label><input type="radio" name="ag24" value="d"> Calcular silueta</label>
+<div class="mc-fb" id="ag24-fb"></div></div>
+
+<div class="mc-q" id="ag25"><p class="mc-prompt">25. AGNES es de interdependencia porque:</p>
+<label><input type="radio" name="ag25" value="a"> Tiene variable dependiente</label>
+<label><input type="radio" name="ag25" value="b"> Todas las variables tienen el mismo rol</label>
+<label><input type="radio" name="ag25" value="c"> Solo usa 2 variables</label>
+<label><input type="radio" name="ag25" value="d"> Usa regresión lineal</label>
+<div class="mc-fb" id="ag25-fb"></div></div>
+
+<div class="mc-q" id="ag26"><p class="mc-prompt">26. ¿Qué paquete necesita agnes() y silhouette()?</p>
+<label><input type="radio" name="ag26" value="a"> MASS</label>
+<label><input type="radio" name="ag26" value="b"> cluster</label>
+<label><input type="radio" name="ag26" value="c"> car</label>
+<label><input type="radio" name="ag26" value="d"> MVN</label>
+<div class="mc-fb" id="ag26-fb"></div></div>
+
+<div class="mc-q" id="ag27"><p class="mc-prompt">27. Si la silueta de una observación es NEGATIVA:</p>
+<label><input type="radio" name="ag27" value="a"> Está bien clasificada</label>
+<label><input type="radio" name="ag27" value="b"> Está MAL asignada a su grupo</label>
+<label><input type="radio" name="ag27" value="c"> Es un valor faltante</label>
+<label><input type="radio" name="ag27" value="d"> Es el centroide</label>
+<div class="mc-fb" id="ag27-fb"></div></div>
+
+<div class="mc-q" id="ag28"><p class="mc-prompt">28. ¿Qué semilla usa el submuestreo AGNES?</p>
+<label><input type="radio" name="ag28" value="a"> set.seed(101)</label>
+<label><input type="radio" name="ag28" value="b"> set.seed(2026)</label>
+<label><input type="radio" name="ag28" value="c"> set.seed(303)</label>
+<label><input type="radio" name="ag28" value="d"> set.seed(505)</label>
+<div class="mc-fb" id="ag28-fb"></div></div>
+
+<div class="mc-q" id="ag29"><p class="mc-prompt">29. "K común" vs "K propuesto" compara:</p>
+<label><input type="radio" name="ag29" value="a"> Dos datasets</label>
+<label><input type="radio" name="ag29" value="b"> Un mismo K para todos vs el K que cada método propone</label>
+<label><input type="radio" name="ag29" value="c"> Variables originales vs estandarizadas</label>
+<label><input type="radio" name="ag29" value="d"> Resultados con y sin atípicos</label>
+<div class="mc-fb" id="ag29-fb"></div></div>
+
+<div class="mc-q" id="ag30"><p class="mc-prompt">30. CH se calcula como:</p>
+<label><input type="radio" name="ag30" value="a"> (SCW/(K-1)) / (SCT/(n-K))</label>
+<label><input type="radio" name="ag30" value="b"> ((SCT-SCW)/(K-1)) / (SCW/(n-K))</label>
+<label><input type="radio" name="ag30" value="c"> SCT / SCW</label>
+<label><input type="radio" name="ag30" value="d"> SCW / (n×K)</label>
+<div class="mc-fb" id="ag30-fb"></div></div>
+
+<div id="agnes-mc-score" class="score-box">Resultado: <span id="agnes-mc-score-val"></span><div class="progress-bar"><div id="agnes-mc-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkMC('agnes')">Verificar Respuestas</button>
+</div><!-- fin agnes mc -->
+
+<!-- AGNES Quiz Escribir -->
+<div id="agnes-quiz" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — AGNES</h3>
+
+<div class="quiz-q" id="aq1"><p>1. AGNES significa <input type="text" class="blank" id="a1"> Nesting, propuesto por Kaufman y Rousseeuw en <input type="text" class="blank" id="a2">. Es un método jerárquico <input type="text" class="blank" id="a3">.</p><div class="answer-line" id="aq1-ans"></div></div>
+
+<div class="quiz-q" id="aq2"><p>2. AGNES es un análisis <input type="text" class="blank" id="a4"> (no tiene variable dependiente) y de <input type="text" class="blank" id="a5"> (todas las variables tienen el mismo rol).</p><div class="answer-line" id="aq2-ans"></div></div>
+
+<div class="quiz-q" id="aq3"><p>3. En el caso NovaMarket se tienen <input type="text" class="blank" id="a6"> consumidores con <input type="text" class="blank" id="a7"> variables medidas en escala de <input type="text" class="blank" id="a8"> a 10.</p><div class="answer-line" id="aq3-ans"></div></div>
+
+<div class="quiz-q" id="aq4"><p>4. Antes de calcular distancias, los datos se <input type="text" class="blank" id="a9"> con la función scale(X), para que tengan media <input type="text" class="blank" id="a10"> y desviación estándar <input type="text" class="blank" id="a11">.</p><div class="answer-line" id="aq4-ans"></div></div>
+
+<div class="quiz-q" id="aq5"><p>5. Se calcula UNA sola matriz de distancias <input type="text" class="blank" id="a12"> con dist(Z, method="euclidean"). Con n=100, el número de pares es <input type="text" class="blank" id="a13"> y el número de fusiones es <input type="text" class="blank" id="a14">.</p><div class="answer-line" id="aq5-ans"></div></div>
+
+<div class="quiz-q" id="aq6"><p>6. Los tres métodos de enlace usados son: <input type="text" class="blank" id="a15">, <input type="text" class="blank" id="a16"> y <input type="text" class="blank" id="a17">.</p><div class="answer-line" id="aq6-ans"></div></div>
+
+<div class="quiz-q" id="aq7"><p>7. El enlace completo usa la distancia <input type="text" class="blank" id="a18"> entre grupos. El enlace promedio se conoce también como <input type="text" class="blank" id="a19">. Ward minimiza el incremento de la <input type="text" class="blank" id="a20"> intra-grupo.</p><div class="answer-line" id="aq7-ans"></div></div>
+
+<div class="quiz-q" id="aq8"><p>8. El Coeficiente de Aglomeración (AC) varía entre 0 y <input type="text" class="blank" id="a21">. Un valor más <input type="text" class="blank" id="a22"> indica mejor estructura jerárquica.</p><div class="answer-line" id="aq8-ans"></div></div>
+
+<div class="quiz-q" id="aq9"><p>9. La verificación cruzada compara agnes() con <input type="text" class="blank" id="a23">. Para Ward, en hclust se usa method="<input type="text" class="blank" id="a24">".</p><div class="answer-line" id="aq9-ans"></div></div>
+
+<div class="quiz-q" id="aq10"><p>10. La correlación cofenética mide qué tan bien el <input type="text" class="blank" id="a25"> conserva las distancias originales. Un valor mayor a <input type="text" class="blank" id="a26"> indica buena representación.</p><div class="answer-line" id="aq10-ans"></div></div>
+
+<div class="quiz-q" id="aq11"><p>11. Para determinar K se evalúan K = 2 hasta Kmax = <input type="text" class="blank" id="a27">. Los criterios son: mayor salto, incremento relativo (IR), <input type="text" class="blank" id="a28">, silueta y <input type="text" class="blank" id="a29">.</p><div class="answer-line" id="aq11-ans"></div></div>
+
+<div class="quiz-q" id="aq12"><p>12. R² = 1 – SCW / <input type="text" class="blank" id="a30">. SCT es la suma de cuadrados <input type="text" class="blank" id="a31"> y SCW es la suma de cuadrados <input type="text" class="blank" id="a32">.</p><div class="answer-line" id="aq12-ans"></div></div>
+
+<div class="quiz-q" id="aq13"><p>13. Calinski-Harabasz se calcula como CH = [(SCT–SCW)/(<input type="text" class="blank" id="a33">)] / [SCW/(<input type="text" class="blank" id="a34">)]. Se busca <input type="text" class="blank" id="a35"> CH.</p><div class="answer-line" id="aq13-ans"></div></div>
+
+<div class="quiz-q" id="aq14"><p>14. La regla de <input type="text" class="blank" id="a36"> elige el K más votado. Si hay empate, se elige el K con mejor <input type="text" class="blank" id="a37">.</p><div class="answer-line" id="aq14-ans"></div></div>
+
+<div class="quiz-q" id="aq15"><p>15. El ARI mide la <input type="text" class="blank" id="a38"> entre dos particiones. ARI = 1 significa coincidencia <input type="text" class="blank" id="a39"> y ARI = 0 significa <input type="text" class="blank" id="a40">.</p><div class="answer-line" id="aq15-ans"></div></div>
+
+<div class="quiz-q" id="aq16"><p>16. Para estabilidad se toman B=<input type="text" class="blank" id="a41"> submuestras del <input type="text" class="blank" id="a42">% de los datos. Se reporta ARI medio, ARI <input type="text" class="blank" id="a43"> y ARI mínimo.</p><div class="answer-line" id="aq16-ans"></div></div>
+
+<div class="quiz-q" id="aq17"><p>17. eta² mide el poder <input type="text" class="blank" id="a44"> de cada variable. Variables con eta² <input type="text" class="blank" id="a45"> son las que más diferencian los grupos.</p><div class="answer-line" id="aq17-ans"></div></div>
+
+<div class="quiz-q" id="aq18"><p>18. Los centroides se calculan como la <input type="text" class="blank" id="a46"> de cada variable por grupo. La proyección en 2 componentes se hace con <input type="text" class="blank" id="a47"> (Análisis de Componentes Principales).</p><div class="answer-line" id="aq18-ans"></div></div>
+
+<div id="agnes-score" class="score-box">Resultado: <span id="agnes-score-val"></span><div class="progress-bar"><div id="agnes-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkQuiz('agnes')">Verificar Respuestas</button>
+</div><!-- fin agnes quiz -->
+</div><!-- fin sec-agnes -->
+
+<!-- ======================== K-MEDIAS ======================== -->
+<div id="sec-km" class="section km">
+<div class="mode-tabs">
+<button class="active" onclick="showMode('km','teoria')">Teoría</button>
+<button onclick="showMode('km','mc')">Quiz Marcar</button>
+<button onclick="showMode('km','quiz')">Quiz Escribir</button>
+</div>
+
+<div id="km-teoria" class="mode-content active">
+<div class="card"><h3><span class="icon">1</span> Qué es K-medias</h3>
+<p>K-medias es un método de agrupamiento <strong>no jerárquico (partitivo)</strong>. Es <strong>no supervisado</strong> y de <strong>interdependencia</strong>. A diferencia de AGNES, K-medias requiere definir K ANTES de iniciar. Usa el algoritmo de <strong>Hartigan-Wong</strong>.</p>
+<div class="key"><strong>Caso NovaMarket:</strong> Mismos 100 consumidores y 15 variables. Parámetros: algorithm="Hartigan-Wong", nstart=50, iter.max=100.</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> Parámetros Clave de kmeans()</h3>
+<table class="comp-table">
+<tr><th>Parámetro</th><th>Valor</th><th>Significado</th></tr>
+<tr><td>algorithm</td><td>"Hartigan-Wong"</td><td>Algoritmo de convergencia (el más usado)</td></tr>
+<tr><td>nstart</td><td>50</td><td>Número de inicializaciones aleatorias (más = más estable)</td></tr>
+<tr><td>iter.max</td><td>100</td><td>Máximo de iteraciones por ejecución</td></tr>
+<tr><td>set.seed()</td><td>101 (exploración), 303 (definitivo)</td><td>Semilla para reproducibilidad</td></tr>
+</table>
+<div class="formula">set.seed(101)
+km &lt;- kmeans(Z, centers=K, algorithm="Hartigan-Wong",
+             nstart=50, iter.max=100)</div>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> Criterios para Elegir K (K = 1 a 10)</h3>
+<table class="comp-table">
+<tr><th>Criterio</th><th>Regla</th></tr>
+<tr><td><strong>Codo (Elbow / WSS)</strong></td><td>K donde WSS deja de bajar mucho (el "codo")</td></tr>
+<tr><td><strong>R²</strong></td><td>R² = BSS/TSS. K donde ganancia ya no es sustancial</td></tr>
+<tr><td><strong>Silueta promedio</strong></td><td>MAXIMIZAR (más cerca de 1 = mejor)</td></tr>
+<tr><td><strong>Calinski-Harabasz (CH)</strong></td><td>MAXIMIZAR (mayor separación entre grupos)</td></tr>
+<tr><td><strong>Gap statistic</strong></td><td>B=100, method="Tibs2001SEmax", SE.factor=1</td></tr>
+</table>
+<div class="key"><strong>TSS = WSS + BSS.</strong> TSS = variabilidad total. WSS (tot.withinss) = variabilidad DENTRO de los grupos. BSS (betweenss) = variabilidad ENTRE los grupos. R² = BSS/TSS.</div>
+</div>
+
+<div class="card"><h3><span class="icon">4</span> Ajuste Definitivo y Evaluación</h3>
+<p>Una vez elegido K, se hace el ajuste definitivo con <strong>semilla=303</strong>. Se evalúa:</p>
+<table class="comp-table">
+<tr><th>Métrica</th><th>Deseable</th></tr>
+<tr><td>WSS (tot.withinss)</td><td>MENOR posible</td></tr>
+<tr><td>R² = BSS/TSS</td><td>MAYOR posible (cercano a 1)</td></tr>
+<tr><td>Silueta promedio</td><td>MAYOR (cercano a 1)</td></tr>
+<tr><td>CH</td><td>MAYOR posible</td></tr>
+<tr><td><strong>Davies-Bouldin (DB)</strong></td><td>MENOR posible</td></tr>
+</table>
+<div class="formula">set.seed(303)
+km_def &lt;- kmeans(Z, centers=K, algorithm="Hartigan-Wong",
+                nstart=50, iter.max=100)
+# TSS = km_def$totss
+# WSS = km_def$tot.withinss
+# BSS = km_def$betweenss
+# R2 = km_def$betweenss / km_def$totss</div>
+</div>
+
+<div class="card"><h3><span class="icon">5</span> Gap Statistic</h3>
+<p>El Gap compara el WSS observado con el WSS esperado bajo una distribución <strong>uniforme</strong> (datos sin estructura). Se genera B=100 muestras de referencia.</p>
+<div class="formula">library(cluster)
+gap &lt;- clusGap(Z, FUN=kmeans, nstart=50, K.max=10,
+              B=100, spaceH0="scaledPCA")
+# Regla: method = "Tibs2001SEmax", SE.factor = 1</div>
+<div class="key"><strong>Regla Tibs2001SEmax:</strong> El primer K donde Gap(K) ≥ Gap(K+1) – SE(K+1). Es un criterio conservador que busca el K más pequeño con buen Gap.</div>
+</div>
+
+<div class="card"><h3><span class="icon">6</span> Centroides, Perfiles y WSS por Grupo</h3>
+<p><strong>Centroides originales:</strong> km_def$centers (en escala Z). Se desesstandarizan para obtener los valores originales.</p>
+<p><strong>WSS por conglomerado:</strong> km_def$withinss muestra la variabilidad dentro de CADA grupo.</p>
+<p><strong>Distancia al centroide:</strong> Para cada observación, la distancia a su propio centroide.</p>
+<p><strong>ACP:</strong> Se proyectan los datos en 2 componentes principales para visualizar los grupos en un plano.</p>
+</div>
+
+<div class="card"><h3><span class="icon">7</span> Estabilidad</h3>
+<p>Se evalúa de <strong>dos formas</strong>:</p>
+<ul>
+<li><strong>nstart=1 vs nstart=50:</strong> Compara km con semilla=404 (nstart=1) vs semilla=405 (nstart=50). Se calcula ARI entre ambos. Si ARI alto → nstart=50 ya es suficiente.</li>
+<li><strong>Submuestreo:</strong> B=100 submuestras del 80% (semilla=505). Se calcula ARI y Jaccard para cada submuestra. Se reporta media, DE y mínimo de ambos.</li>
+</ul>
+<div class="key"><strong>Jaccard:</strong> Similar al ARI pero mide la proporción de pares que están juntos en ambas particiones. Cercano a 1 = estable.</div>
+</div>
+</div><!-- fin km teoria -->
+
+<!-- K-MEDIAS MC Quiz -->
+<div id="km-mc" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Marcar — K-medias (25 preguntas)</h3>
+
+<div class="mc-q" id="km1"><p class="mc-prompt">1. ¿Qué tipo de método es K-medias?</p>
+<label><input type="radio" name="km1" value="a"> Jerárquico aglomerativo</label>
+<label><input type="radio" name="km1" value="b"> Jerárquico divisivo</label>
+<label><input type="radio" name="km1" value="c"> No jerárquico (partitivo)</label>
+<label><input type="radio" name="km1" value="d"> Supervisado discriminante</label>
+<div class="mc-fb" id="km1-fb"></div></div>
+
+<div class="mc-q" id="km2"><p class="mc-prompt">2. ¿Qué significa nstart=50?</p>
+<label><input type="radio" name="km2" value="a"> Máximo 50 iteraciones</label>
+<label><input type="radio" name="km2" value="b"> 50 inicializaciones aleatorias, se queda con la mejor</label>
+<label><input type="radio" name="km2" value="c"> 50 clusters máximo</label>
+<label><input type="radio" name="km2" value="d"> 50 variables</label>
+<div class="mc-fb" id="km2-fb"></div></div>
+
+<div class="mc-q" id="km3"><p class="mc-prompt">3. ¿Relación correcta entre TSS, WSS y BSS?</p>
+<label><input type="radio" name="km3" value="a"> TSS = WSS – BSS</label>
+<label><input type="radio" name="km3" value="b"> TSS = WSS + BSS</label>
+<label><input type="radio" name="km3" value="c"> TSS = WSS × BSS</label>
+<label><input type="radio" name="km3" value="d"> TSS = BSS / WSS</label>
+<div class="mc-fb" id="km3-fb"></div></div>
+
+<div class="mc-q" id="km4"><p class="mc-prompt">4. R² en K-medias =</p>
+<label><input type="radio" name="km4" value="a"> WSS / TSS</label>
+<label><input type="radio" name="km4" value="b"> BSS / TSS</label>
+<label><input type="radio" name="km4" value="c"> TSS / BSS</label>
+<label><input type="radio" name="km4" value="d"> WSS / BSS</label>
+<div class="mc-fb" id="km4-fb"></div></div>
+
+<div class="mc-q" id="km5"><p class="mc-prompt">5. Davies-Bouldin (DB) debe ser:</p>
+<label><input type="radio" name="km5" value="a"> Lo más ALTO posible</label>
+<label><input type="radio" name="km5" value="b"> Lo más BAJO posible</label>
+<label><input type="radio" name="km5" value="c"> Exactamente 1</label>
+<label><input type="radio" name="km5" value="d"> Mayor a 0.7</label>
+<div class="mc-fb" id="km5-fb"></div></div>
+
+<div class="mc-q" id="km6"><p class="mc-prompt">6. Semilla para ajuste DEFINITIVO:</p>
+<label><input type="radio" name="km6" value="a"> set.seed(101)</label>
+<label><input type="radio" name="km6" value="b"> set.seed(202)</label>
+<label><input type="radio" name="km6" value="c"> set.seed(303)</label>
+<label><input type="radio" name="km6" value="d"> set.seed(404)</label>
+<div class="mc-fb" id="km6-fb"></div></div>
+
+<div class="mc-q" id="km7"><p class="mc-prompt">7. ¿Para qué sirve el Gap statistic?</p>
+<label><input type="radio" name="km7" value="a"> Mide distancia entre centroides</label>
+<label><input type="radio" name="km7" value="b"> Compara WSS observado vs esperado bajo distribución uniforme</label>
+<label><input type="radio" name="km7" value="c"> Calcula cofenética</label>
+<label><input type="radio" name="km7" value="d"> Mide estabilidad temporal</label>
+<div class="mc-fb" id="km7-fb"></div></div>
+
+<div class="mc-q" id="km8"><p class="mc-prompt">8. Submuestras de estabilidad en K-medias:</p>
+<label><input type="radio" name="km8" value="a"> B=200, 80%</label>
+<label><input type="radio" name="km8" value="b"> B=100, 80%</label>
+<label><input type="radio" name="km8" value="c"> B=50, 90%</label>
+<label><input type="radio" name="km8" value="d"> B=1000, 70%</label>
+<div class="mc-fb" id="km8-fb"></div></div>
+
+<div class="mc-q" id="km9"><p class="mc-prompt">9. ¿Qué mide el Jaccard index?</p>
+<label><input type="radio" name="km9" value="a"> Varianza entre clusters</label>
+<label><input type="radio" name="km9" value="b"> Proporción de pares juntos en ambas particiones</label>
+<label><input type="radio" name="km9" value="c"> Distancia entre centroides lejanos</label>
+<label><input type="radio" name="km9" value="d"> Un tipo de enlace jerárquico</label>
+<div class="mc-fb" id="km9-fb"></div></div>
+
+<div class="mc-q" id="km10"><p class="mc-prompt">10. km$tot.withinss contiene:</p>
+<label><input type="radio" name="km10" value="a"> TSS</label>
+<label><input type="radio" name="km10" value="b"> WSS total</label>
+<label><input type="radio" name="km10" value="c"> BSS</label>
+<label><input type="radio" name="km10" value="d"> WSS por grupo</label>
+<div class="mc-fb" id="km10-fb"></div></div>
+
+<div class="mc-q" id="km11"><p class="mc-prompt">11. ¿Qué algoritmo usa K-medias en el caso?</p>
+<label><input type="radio" name="km11" value="a"> Lloyd</label>
+<label><input type="radio" name="km11" value="b"> Hartigan-Wong</label>
+<label><input type="radio" name="km11" value="c"> MacQueen</label>
+<label><input type="radio" name="km11" value="d"> Forgy</label>
+<div class="mc-fb" id="km11-fb"></div></div>
+
+<div class="mc-q" id="km12"><p class="mc-prompt">12. ¿Qué semilla se usa para EXPLORACIÓN de K?</p>
+<label><input type="radio" name="km12" value="a"> set.seed(101)</label>
+<label><input type="radio" name="km12" value="b"> set.seed(303)</label>
+<label><input type="radio" name="km12" value="c"> set.seed(505)</label>
+<label><input type="radio" name="km12" value="d"> set.seed(2026)</label>
+<div class="mc-fb" id="km12-fb"></div></div>
+
+<div class="mc-q" id="km13"><p class="mc-prompt">13. ¿Qué contiene km$withinss?</p>
+<label><input type="radio" name="km13" value="a"> WSS total</label>
+<label><input type="radio" name="km13" value="b"> WSS de CADA conglomerado</label>
+<label><input type="radio" name="km13" value="c"> BSS</label>
+<label><input type="radio" name="km13" value="d"> Los centroides</label>
+<div class="mc-fb" id="km13-fb"></div></div>
+
+<div class="mc-q" id="km14"><p class="mc-prompt">14. ¿Qué contiene km$centers?</p>
+<label><input type="radio" name="km14" value="a"> Las asignaciones de grupo</label>
+<label><input type="radio" name="km14" value="b"> Los centroides (medias por grupo en escala Z)</label>
+<label><input type="radio" name="km14" value="c"> El WSS total</label>
+<label><input type="radio" name="km14" value="d"> El número de iteraciones</label>
+<div class="mc-fb" id="km14-fb"></div></div>
+
+<div class="mc-q" id="km15"><p class="mc-prompt">15. El criterio del "codo" busca el K donde:</p>
+<label><input type="radio" name="km15" value="a"> R² es máximo</label>
+<label><input type="radio" name="km15" value="b"> WSS deja de bajar significativamente</label>
+<label><input type="radio" name="km15" value="c"> BSS es mínimo</label>
+<label><input type="radio" name="km15" value="d"> La silueta es 0</label>
+<div class="mc-fb" id="km15-fb"></div></div>
+
+<div class="mc-q" id="km16"><p class="mc-prompt">16. La regla Tibs2001SEmax del Gap elige:</p>
+<label><input type="radio" name="km16" value="a"> El K con mayor Gap</label>
+<label><input type="radio" name="km16" value="b"> Primer K donde Gap(K) ≥ Gap(K+1) - SE(K+1)</label>
+<label><input type="radio" name="km16" value="c"> El K más grande posible</label>
+<label><input type="radio" name="km16" value="d"> K donde Gap es negativo</label>
+<div class="mc-fb" id="km16-fb"></div></div>
+
+<div class="mc-q" id="km17"><p class="mc-prompt">17. ¿Cuántas muestras de referencia usa el Gap en el caso?</p>
+<label><input type="radio" name="km17" value="a"> B=50</label>
+<label><input type="radio" name="km17" value="b"> B=100</label>
+<label><input type="radio" name="km17" value="c"> B=200</label>
+<label><input type="radio" name="km17" value="d"> B=500</label>
+<div class="mc-fb" id="km17-fb"></div></div>
+
+<div class="mc-q" id="km18"><p class="mc-prompt">18. Semilla para nstart=1 en estabilidad:</p>
+<label><input type="radio" name="km18" value="a"> set.seed(303)</label>
+<label><input type="radio" name="km18" value="b"> set.seed(404)</label>
+<label><input type="radio" name="km18" value="c"> set.seed(505)</label>
+<label><input type="radio" name="km18" value="d"> set.seed(101)</label>
+<div class="mc-fb" id="km18-fb"></div></div>
+
+<div class="mc-q" id="km19"><p class="mc-prompt">19. Semilla para nstart=50 en estabilidad:</p>
+<label><input type="radio" name="km19" value="a"> set.seed(303)</label>
+<label><input type="radio" name="km19" value="b"> set.seed(404)</label>
+<label><input type="radio" name="km19" value="c"> set.seed(405)</label>
+<label><input type="radio" name="km19" value="d"> set.seed(505)</label>
+<div class="mc-fb" id="km19-fb"></div></div>
+
+<div class="mc-q" id="km20"><p class="mc-prompt">20. Semilla para submuestreo de estabilidad en K-medias:</p>
+<label><input type="radio" name="km20" value="a"> set.seed(303)</label>
+<label><input type="radio" name="km20" value="b"> set.seed(404)</label>
+<label><input type="radio" name="km20" value="c"> set.seed(505)</label>
+<label><input type="radio" name="km20" value="d"> set.seed(2026)</label>
+<div class="mc-fb" id="km20-fb"></div></div>
+
+<div class="mc-q" id="km21"><p class="mc-prompt">21. ¿Qué diferencia principal hay entre K-medias y AGNES?</p>
+<label><input type="radio" name="km21" value="a"> K-medias necesita definir K antes; AGNES no</label>
+<label><input type="radio" name="km21" value="b"> AGNES es supervisado; K-medias no</label>
+<label><input type="radio" name="km21" value="c"> K-medias usa distancia Manhattan</label>
+<label><input type="radio" name="km21" value="d"> AGNES solo funciona con 2 variables</label>
+<div class="mc-fb" id="km21-fb"></div></div>
+
+<div class="mc-q" id="km22"><p class="mc-prompt">22. km$cluster contiene:</p>
+<label><input type="radio" name="km22" value="a"> Las distancias entre observaciones</label>
+<label><input type="radio" name="km22" value="b"> Asignación de grupo de cada observación</label>
+<label><input type="radio" name="km22" value="c"> Los centroides</label>
+<label><input type="radio" name="km22" value="d"> El número de iteraciones</label>
+<div class="mc-fb" id="km22-fb"></div></div>
+
+<div class="mc-q" id="km23"><p class="mc-prompt">23. km$size contiene:</p>
+<label><input type="radio" name="km23" value="a"> Dimensiones de la matriz</label>
+<label><input type="radio" name="km23" value="b"> Tamaño (número de observaciones) de cada grupo</label>
+<label><input type="radio" name="km23" value="c"> WSS por grupo</label>
+<label><input type="radio" name="km23" value="d"> Número de variables</label>
+<div class="mc-fb" id="km23-fb"></div></div>
+
+<div class="mc-q" id="km24"><p class="mc-prompt">24. ¿Qué indica un ARI alto entre nstart=1 y nstart=50?</p>
+<label><input type="radio" name="km24" value="a"> Que se necesitan más iteraciones</label>
+<label><input type="radio" name="km24" value="b"> Que nstart=50 ya da resultados estables</label>
+<label><input type="radio" name="km24" value="c"> Que los datos tienen muchos atípicos</label>
+<label><input type="radio" name="km24" value="d"> Que K es incorrecto</label>
+<div class="mc-fb" id="km24-fb"></div></div>
+
+<div class="mc-q" id="km25"><p class="mc-prompt">25. spaceH0="scaledPCA" en clusGap significa:</p>
+<label><input type="radio" name="km25" value="a"> Usar datos originales sin escalar</label>
+<label><input type="radio" name="km25" value="b"> Generar datos de referencia usando PCA escalado</label>
+<label><input type="radio" name="km25" value="c"> Aplicar Ward a los datos</label>
+<label><input type="radio" name="km25" value="d"> Calcular silueta por PCA</label>
+<div class="mc-fb" id="km25-fb"></div></div>
+
+<div id="km-mc-score" class="score-box">Resultado: <span id="km-mc-score-val"></span><div class="progress-bar"><div id="km-mc-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkMC('km')">Verificar Respuestas</button>
+</div><!-- fin km mc -->
+
+<!-- K-MEDIAS Quiz Escribir -->
+<div id="km-quiz" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — K-medias</h3>
+
+<div class="quiz-q" id="kq1"><p>1. K-medias es un método no jerárquico también llamado <input type="text" class="blank" id="k1">. Es <input type="text" class="blank" id="k2"> (no tiene variable dependiente) y de <input type="text" class="blank" id="k3">.</p><div class="answer-line" id="kq1-ans"></div></div>
+
+<div class="quiz-q" id="kq2"><p>2. El algoritmo usado es <input type="text" class="blank" id="k4"> con nstart=<input type="text" class="blank" id="k5"> e iter.max=<input type="text" class="blank" id="k6">.</p><div class="answer-line" id="kq2-ans"></div></div>
+
+<div class="quiz-q" id="kq3"><p>3. La relación entre las sumas de cuadrados es: TSS = <input type="text" class="blank" id="k7"> + BSS. TSS es la variabilidad <input type="text" class="blank" id="k8"> y BSS es la variabilidad <input type="text" class="blank" id="k9"> los grupos.</p><div class="answer-line" id="kq3-ans"></div></div>
+
+<div class="quiz-q" id="kq4"><p>4. R² en K-medias se calcula como R² = <input type="text" class="blank" id="k10"> / TSS. Un R² cercano a <input type="text" class="blank" id="k11"> indica buena separación.</p><div class="answer-line" id="kq4-ans"></div></div>
+
+<div class="quiz-q" id="kq5"><p>5. El criterio del codo busca el K donde <input type="text" class="blank" id="k12"> deja de bajar significativamente. El Gap statistic usa B=<input type="text" class="blank" id="k13"> muestras de referencia y la regla <input type="text" class="blank" id="k14">.</p><div class="answer-line" id="kq5-ans"></div></div>
+
+<div class="quiz-q" id="kq6"><p>6. La semilla para exploración de K es <input type="text" class="blank" id="k15"> y para el ajuste definitivo es <input type="text" class="blank" id="k16">.</p><div class="answer-line" id="kq6-ans"></div></div>
+
+<div class="quiz-q" id="kq7"><p>7. El índice de Davies-Bouldin (DB) debe ser lo más <input type="text" class="blank" id="k17"> posible. La silueta debe ser lo más <input type="text" class="blank" id="k18"> posible (cercana a <input type="text" class="blank" id="k19">).</p><div class="answer-line" id="kq7-ans"></div></div>
+
+<div class="quiz-q" id="kq8"><p>8. Para estabilidad se compara nstart=1 (semilla=<input type="text" class="blank" id="k20">) vs nstart=50 (semilla=<input type="text" class="blank" id="k21">). El submuestreo usa B=100, 80% de datos y semilla=<input type="text" class="blank" id="k22">.</p><div class="answer-line" id="kq8-ans"></div></div>
+
+<div class="quiz-q" id="kq9"><p>9. km$tot.withinss contiene el WSS <input type="text" class="blank" id="k23">. km$withinss contiene el WSS de <input type="text" class="blank" id="k24"> conglomerado. km$betweenss es el <input type="text" class="blank" id="k25">.</p><div class="answer-line" id="kq9-ans"></div></div>
+
+<div class="quiz-q" id="kq10"><p>10. La proyección en 2 componentes principales se hace con <input type="text" class="blank" id="k26"> para visualizar los grupos. Las submuestras de estabilidad miden ARI y <input type="text" class="blank" id="k27">.</p><div class="answer-line" id="kq10-ans"></div></div>
+
+<div id="km-score" class="score-box">Resultado: <span id="km-score-val"></span><div class="progress-bar"><div id="km-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkQuiz('km')">Verificar Respuestas</button>
+</div><!-- fin km quiz -->
+</div><!-- fin sec-km -->
+
+<!-- ======================== ADL ======================== -->
+<div id="sec-adl" class="section adl">
+<div class="mode-tabs">
+<button class="active" onclick="showMode('adl','teoria')">Teoría</button>
+<button onclick="showMode('adl','mc')">Quiz Marcar</button>
+<button onclick="showMode('adl','quiz')">Quiz Escribir</button>
+</div>
+
+<div id="adl-teoria" class="mode-content active">
+<div class="card"><h3><span class="icon">1</span> Qué es ADL</h3>
+<p>ADL = <strong>Análisis Discriminante Lineal</strong> de Fisher (1936). Es un método <strong>supervisado</strong> (tiene variable dependiente = los grupos) y de <strong>dependencia</strong> (una variable depende de las otras). Busca combinaciones lineales de las variables que MAXIMICEN la separación entre grupos.</p>
+<div class="key"><strong>Caso NovaMarket:</strong> 3 grupos predefinidos: Sensible al precio (n=34), Digital (n=33), Fidelizado (n=33). 15 variables predictoras X1–X15.</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> Supuestos y Verificación</h3>
+<table class="comp-table">
+<tr><th>Supuesto</th><th>Prueba/Método</th><th>Criterio</th></tr>
+<tr><td>Atípicos univariados</td><td>Regla 1.5×RIC, |Z| > 3</td><td>Identificar y tratar</td></tr>
+<tr><td>Atípicos multivariados</td><td>Distancia de Mahalanobis</td><td>α = 0.001</td></tr>
+<tr><td>Normalidad univariada</td><td>Shapiro-Wilk por grupo</td><td>p > 0.05</td></tr>
+<tr><td>Normalidad multivariada</td><td>Test de Mardia (MVN)</td><td>p > 0.05 en asimetría y curtosis</td></tr>
+<tr><td>Igualdad de covarianzas</td><td>Box M test</td><td>α = 0.05. Si se rechaza → usar QDA</td></tr>
+<tr><td>Multicolinealidad</td><td>VIF</td><td>VIF > 10 indica problema</td></tr>
+</table>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> MANOVA y Funciones Discriminantes</h3>
+<p><strong>MANOVA</strong> verifica si hay diferencias significativas entre los grupos en las variables. Se reportan Pillai, Hotelling-Lawley, Wilks, Roy.</p>
+<p><strong>Número de funciones discriminantes:</strong> q = min(g–1, p) = min(3–1, 15) = <strong>2</strong> funciones.</p>
+<p><strong>Lambda de Wilks:</strong> Varía de 0 a 1. Cercano a <strong>0 = buena discriminación</strong>, cercano a 1 = mala. Se evalúa con chi-cuadrado de Bartlett para cada función.</p>
+<div class="formula">J(a) = a'Ba / a'Wa    # Criterio de Fisher
+# B = matriz de variabilidad ENTRE grupos
+# W = matriz de variabilidad DENTRO de grupos
+# Se maximiza la razón B/W</div>
+</div>
+
+<div class="card"><h3><span class="icon">4</span> Coeficientes y Matriz de Estructura</h3>
+<p><strong>Coeficientes no estandarizados:</strong> Para construir las funciones discriminantes con variables en escala original.</p>
+<p><strong>Coeficientes estandarizados:</strong> Para comparar la IMPORTANCIA RELATIVA de cada variable (similar a betas en regresión).</p>
+<p><strong>Matriz de estructura:</strong> Correlación de cada variable con cada función discriminante. Es la forma MÁS CONFIABLE de interpretar qué variables son importantes.</p>
+<div class="key"><strong>Regla de interpretación:</strong> En la matriz de estructura, las variables con correlación más alta (en valor absoluto) son las que MÁS contribuyen a esa función discriminante.</div>
+</div>
+
+<div class="card"><h3><span class="icon">5</span> Autovalores y Correlaciones Canónicas</h3>
+<p><strong>Autovalores (eigenvalues):</strong> Representan la varianza explicada por cada función discriminante. Mayor autovalor = mayor poder discriminante.</p>
+<p><strong>Correlación canónica:</strong> Raíz cuadrada de la proporción de varianza entre-grupos / varianza total para cada función. Cercana a 1 = alta discriminación.</p>
+<p><strong>Proporción de varianza:</strong> % de la discriminación que aporta cada función.</p>
+</div>
+
+<div class="card"><h3><span class="icon">6</span> Clasificación y Prior Probabilities</h3>
+<p><strong>Prior probabilities:</strong> Probabilidades a priori de pertenecer a cada grupo. Se usan las <strong>frecuencias relativas</strong>: Sensible = 34/100 = 0.34, Digital = 33/100 = 0.33, Fidelizado = 33/100 = 0.33.</p>
+<p><strong>Funciones de clasificación de Fisher:</strong> Una función por grupo. Se clasifica al grupo con el MAYOR puntaje.</p>
+<p><strong>Probabilidades a posteriori:</strong> Prob de pertenecer a cada grupo DADO los valores observados.</p>
+</div>
+
+<div class="card"><h3><span class="icon">7</span> Validación: Matriz de Confusión y LOOCV</h3>
+<p><strong>Matriz de confusión:</strong> Tabla de clasificados vs reales. Se calcula con datos de entrenamiento y con <strong>LOOCV</strong> (Leave-One-Out Cross-Validation, CV=TRUE).</p>
+<table class="comp-table">
+<tr><th>Métrica</th><th>Fórmula / Interpretación</th></tr>
+<tr><td><strong>Accuracy</strong></td><td>% de casos correctamente clasificados</td></tr>
+<tr><td><strong>Sensibilidad (Recall)</strong></td><td>VP / (VP + FN) — % de verdaderos positivos detectados</td></tr>
+<tr><td><strong>Especificidad</strong></td><td>VN / (VN + FP) — % de verdaderos negativos detectados</td></tr>
+<tr><td><strong>Precisión</strong></td><td>VP / (VP + FP) — % de predichos positivos que son correctos</td></tr>
+<tr><td><strong>F1</strong></td><td>2 × (Precisión × Sensibilidad) / (Precisión + Sensibilidad)</td></tr>
+<tr><td><strong>Kappa</strong></td><td>Concordancia ajustada por azar. > 0.8 = excelente</td></tr>
+<tr><td><strong>AUC macro</strong></td><td>Área bajo la curva ROC promedio. > 0.90 = excelente</td></tr>
+</table>
+<div class="key"><strong>LOOCV:</strong> Se quita una observación, se entrena con las 99 restantes, se predice la quitada. Se repite 100 veces. Es la validación MÁS HONESTA.</div>
+</div>
+
+<div class="card"><h3><span class="icon">8</span> Predicción de Nuevos Consumidores</h3>
+<p>Se predicen 3 nuevos consumidores usando las funciones discriminantes. Para cada nuevo consumidor se obtiene: grupo predicho, probabilidades a posteriori, y puntajes discriminantes (LD1, LD2).</p>
+</div>
+</div><!-- fin adl teoria -->
+
+<!-- ADL MC Quiz -->
+<div id="adl-mc" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Marcar — ADL (25 preguntas)</h3>
+
+<div class="mc-q" id="ad1"><p class="mc-prompt">1. ¿Qué tipo de análisis es ADL?</p>
+<label><input type="radio" name="ad1" value="a"> No supervisado de interdependencia</label>
+<label><input type="radio" name="ad1" value="b"> Supervisado de dependencia</label>
+<label><input type="radio" name="ad1" value="c"> No supervisado de dependencia</label>
+<label><input type="radio" name="ad1" value="d"> Supervisado de interdependencia</label>
+<div class="mc-fb" id="ad1-fb"></div></div>
+
+<div class="mc-q" id="ad2"><p class="mc-prompt">2. Con g=3 y p=15, ¿cuántas funciones discriminantes?</p>
+<label><input type="radio" name="ad2" value="a"> 15</label>
+<label><input type="radio" name="ad2" value="b"> 3</label>
+<label><input type="radio" name="ad2" value="c"> 2</label>
+<label><input type="radio" name="ad2" value="d"> 14</label>
+<div class="mc-fb" id="ad2-fb"></div></div>
+
+<div class="mc-q" id="ad3"><p class="mc-prompt">3. Wilks Lambda cercano a 0 indica:</p>
+<label><input type="radio" name="ad3" value="a"> Mala discriminación</label>
+<label><input type="radio" name="ad3" value="b"> Buena discriminación</label>
+<label><input type="radio" name="ad3" value="c"> No hay diferencias</label>
+<label><input type="radio" name="ad3" value="d"> Multicolinealidad</label>
+<div class="mc-fb" id="ad3-fb"></div></div>
+
+<div class="mc-q" id="ad4"><p class="mc-prompt">4. Si Box M rechaza H0 (p<0.05):</p>
+<label><input type="radio" name="ad4" value="a"> Continuar con LDA</label>
+<label><input type="radio" name="ad4" value="b"> Usar QDA</label>
+<label><input type="radio" name="ad4" value="c"> Eliminar variables</label>
+<label><input type="radio" name="ad4" value="d"> Duplicar muestra</label>
+<div class="mc-fb" id="ad4-fb"></div></div>
+
+<div class="mc-q" id="ad5"><p class="mc-prompt">5. ¿Forma más confiable de interpretar variables en ADL?</p>
+<label><input type="radio" name="ad5" value="a"> Coeficientes no estandarizados</label>
+<label><input type="radio" name="ad5" value="b"> Matriz de estructura</label>
+<label><input type="radio" name="ad5" value="c"> Probabilidades a priori</label>
+<label><input type="radio" name="ad5" value="d"> Autovalores</label>
+<div class="mc-fb" id="ad5-fb"></div></div>
+
+<div class="mc-q" id="ad6"><p class="mc-prompt">6. Prior probabilities en NovaMarket:</p>
+<label><input type="radio" name="ad6" value="a"> Todas iguales 1/3</label>
+<label><input type="radio" name="ad6" value="b"> Frecuencias relativas: 0.34, 0.33, 0.33</label>
+<label><input type="radio" name="ad6" value="c"> Basadas en tamaño de variables</label>
+<label><input type="radio" name="ad6" value="d"> Siempre 0.5</label>
+<div class="mc-fb" id="ad6-fb"></div></div>
+
+<div class="mc-q" id="ad7"><p class="mc-prompt">7. ¿Qué es LOOCV?</p>
+<label><input type="radio" name="ad7" value="a"> Dejar 50% para prueba</label>
+<label><input type="radio" name="ad7" value="b"> Quitar 1 obs, entrenar con n-1, predecir, repetir n veces</label>
+<label><input type="radio" name="ad7" value="c"> Usar todos para entrenar y probar</label>
+<label><input type="radio" name="ad7" value="d"> Dividir en 10 partes</label>
+<div class="mc-fb" id="ad7-fb"></div></div>
+
+<div class="mc-q" id="ad8"><p class="mc-prompt">8. AUC macro "excelente" es:</p>
+<label><input type="radio" name="ad8" value="a"> > 0.50</label>
+<label><input type="radio" name="ad8" value="b"> > 0.70</label>
+<label><input type="radio" name="ad8" value="c"> > 0.80</label>
+<label><input type="radio" name="ad8" value="d"> > 0.90</label>
+<div class="mc-fb" id="ad8-fb"></div></div>
+
+<div class="mc-q" id="ad9"><p class="mc-prompt">9. Fisher J(a)=a'Ba/a'Wa busca:</p>
+<label><input type="radio" name="ad9" value="a"> Minimizar variabilidad entre</label>
+<label><input type="radio" name="ad9" value="b"> Maximizar razón entre/dentro</label>
+<label><input type="radio" name="ad9" value="c"> Igualar covarianzas</label>
+<label><input type="radio" name="ad9" value="d"> Minimizar funciones</label>
+<div class="mc-fb" id="ad9-fb"></div></div>
+
+<div class="mc-q" id="ad10"><p class="mc-prompt">10. Atípicos multivariados en ADL:</p>
+<label><input type="radio" name="ad10" value="a"> Shapiro-Wilk</label>
+<label><input type="radio" name="ad10" value="b"> Mahalanobis con α=0.001</label>
+<label><input type="radio" name="ad10" value="c"> VIF > 10</label>
+<label><input type="radio" name="ad10" value="d"> Solo 1.5×RIC</label>
+<div class="mc-fb" id="ad10-fb"></div></div>
+
+<div class="mc-q" id="ad11"><p class="mc-prompt">11. ¿Quién propuso el ADL y en qué año?</p>
+<label><input type="radio" name="ad11" value="a"> Kaufman, 1990</label>
+<label><input type="radio" name="ad11" value="b"> Fisher, 1936</label>
+<label><input type="radio" name="ad11" value="c"> Ward, 1963</label>
+<label><input type="radio" name="ad11" value="d"> Pearson, 1901</label>
+<div class="mc-fb" id="ad11-fb"></div></div>
+
+<div class="mc-q" id="ad12"><p class="mc-prompt">12. Fórmula de q (número de funciones discriminantes):</p>
+<label><input type="radio" name="ad12" value="a"> q = g × p</label>
+<label><input type="radio" name="ad12" value="b"> q = min(g-1, p)</label>
+<label><input type="radio" name="ad12" value="c"> q = g + p</label>
+<label><input type="radio" name="ad12" value="d"> q = max(g-1, p)</label>
+<div class="mc-fb" id="ad12-fb"></div></div>
+
+<div class="mc-q" id="ad13"><p class="mc-prompt">13. Normalidad univariada se prueba con:</p>
+<label><input type="radio" name="ad13" value="a"> Box M</label>
+<label><input type="radio" name="ad13" value="b"> Shapiro-Wilk por grupo</label>
+<label><input type="radio" name="ad13" value="c"> VIF</label>
+<label><input type="radio" name="ad13" value="d"> MANOVA</label>
+<div class="mc-fb" id="ad13-fb"></div></div>
+
+<div class="mc-q" id="ad14"><p class="mc-prompt">14. Normalidad multivariada se prueba con:</p>
+<label><input type="radio" name="ad14" value="a"> Shapiro-Wilk</label>
+<label><input type="radio" name="ad14" value="b"> Test de Mardia (MVN)</label>
+<label><input type="radio" name="ad14" value="c"> Box M</label>
+<label><input type="radio" name="ad14" value="d"> VIF</label>
+<div class="mc-fb" id="ad14-fb"></div></div>
+
+<div class="mc-q" id="ad15"><p class="mc-prompt">15. VIF > 10 indica:</p>
+<label><input type="radio" name="ad15" value="a"> Normalidad</label>
+<label><input type="radio" name="ad15" value="b"> Multicolinealidad</label>
+<label><input type="radio" name="ad15" value="c"> Buena discriminación</label>
+<label><input type="radio" name="ad15" value="d"> Atípicos</label>
+<div class="mc-fb" id="ad15-fb"></div></div>
+
+<div class="mc-q" id="ad16"><p class="mc-prompt">16. Sensibilidad (Recall) =</p>
+<label><input type="radio" name="ad16" value="a"> VN / (VN+FP)</label>
+<label><input type="radio" name="ad16" value="b"> VP / (VP+FN)</label>
+<label><input type="radio" name="ad16" value="c"> VP / (VP+FP)</label>
+<label><input type="radio" name="ad16" value="d"> (VP+VN) / total</label>
+<div class="mc-fb" id="ad16-fb"></div></div>
+
+<div class="mc-q" id="ad17"><p class="mc-prompt">17. Especificidad =</p>
+<label><input type="radio" name="ad17" value="a"> VP / (VP+FN)</label>
+<label><input type="radio" name="ad17" value="b"> VN / (VN+FP)</label>
+<label><input type="radio" name="ad17" value="c"> VP / (VP+FP)</label>
+<label><input type="radio" name="ad17" value="d"> FP / (FP+VN)</label>
+<div class="mc-fb" id="ad17-fb"></div></div>
+
+<div class="mc-q" id="ad18"><p class="mc-prompt">18. Precisión =</p>
+<label><input type="radio" name="ad18" value="a"> VP / (VP+FN)</label>
+<label><input type="radio" name="ad18" value="b"> VN / (VN+FP)</label>
+<label><input type="radio" name="ad18" value="c"> VP / (VP+FP)</label>
+<label><input type="radio" name="ad18" value="d"> (VP+VN) / total</label>
+<div class="mc-fb" id="ad18-fb"></div></div>
+
+<div class="mc-q" id="ad19"><p class="mc-prompt">19. F1 se calcula como:</p>
+<label><input type="radio" name="ad19" value="a"> (Precisión + Sensibilidad) / 2</label>
+<label><input type="radio" name="ad19" value="b"> 2×(Precisión×Sensibilidad) / (Precisión+Sensibilidad)</label>
+<label><input type="radio" name="ad19" value="c"> Precisión × Sensibilidad</label>
+<label><input type="radio" name="ad19" value="d"> Precisión / Sensibilidad</label>
+<div class="mc-fb" id="ad19-fb"></div></div>
+
+<div class="mc-q" id="ad20"><p class="mc-prompt">20. Kappa > 0.8 se interpreta como:</p>
+<label><input type="radio" name="ad20" value="a"> Pobre</label>
+<label><input type="radio" name="ad20" value="b"> Moderado</label>
+<label><input type="radio" name="ad20" value="c"> Excelente</label>
+<label><input type="radio" name="ad20" value="d"> Inaceptable</label>
+<div class="mc-fb" id="ad20-fb"></div></div>
+
+<div class="mc-q" id="ad21"><p class="mc-prompt">21. ¿Qué paquete tiene la función lda()?</p>
+<label><input type="radio" name="ad21" value="a"> cluster</label>
+<label><input type="radio" name="ad21" value="b"> MASS</label>
+<label><input type="radio" name="ad21" value="c"> car</label>
+<label><input type="radio" name="ad21" value="d"> MVN</label>
+<div class="mc-fb" id="ad21-fb"></div></div>
+
+<div class="mc-q" id="ad22"><p class="mc-prompt">22. ¿Qué contiene pred$posterior?</p>
+<label><input type="radio" name="ad22" value="a"> Grupo predicho</label>
+<label><input type="radio" name="ad22" value="b"> Probabilidades de pertenecer a cada grupo</label>
+<label><input type="radio" name="ad22" value="c"> Puntajes LD1 y LD2</label>
+<label><input type="radio" name="ad22" value="d"> Coeficientes estandarizados</label>
+<div class="mc-fb" id="ad22-fb"></div></div>
+
+<div class="mc-q" id="ad23"><p class="mc-prompt">23. ¿Qué contiene pred$x?</p>
+<label><input type="radio" name="ad23" value="a"> Grupo predicho</label>
+<label><input type="radio" name="ad23" value="b"> Probabilidades a posteriori</label>
+<label><input type="radio" name="ad23" value="c"> Puntajes discriminantes (LD1, LD2)</label>
+<label><input type="radio" name="ad23" value="d"> Coeficientes no estandarizados</label>
+<div class="mc-fb" id="ad23-fb"></div></div>
+
+<div class="mc-q" id="ad24"><p class="mc-prompt">24. Las curvas ROC grafican:</p>
+<label><input type="radio" name="ad24" value="a"> Precisión vs Recall</label>
+<label><input type="radio" name="ad24" value="b"> Sensibilidad vs (1 - Especificidad)</label>
+<label><input type="radio" name="ad24" value="c"> F1 vs Accuracy</label>
+<label><input type="radio" name="ad24" value="d"> Kappa vs AUC</label>
+<div class="mc-fb" id="ad24-fb"></div></div>
+
+<div class="mc-q" id="ad25"><p class="mc-prompt">25. ¿Cuántos consumidores nuevos se predicen en el caso ADL?</p>
+<label><input type="radio" name="ad25" value="a"> 1</label>
+<label><input type="radio" name="ad25" value="b"> 2</label>
+<label><input type="radio" name="ad25" value="c"> 3</label>
+<label><input type="radio" name="ad25" value="d"> 10</label>
+<div class="mc-fb" id="ad25-fb"></div></div>
+
+<div id="adl-mc-score" class="score-box">Resultado: <span id="adl-mc-score-val"></span><div class="progress-bar"><div id="adl-mc-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkMC('adl')">Verificar Respuestas</button>
+</div><!-- fin adl mc -->
+
+<!-- ADL Quiz Escribir -->
+<div id="adl-quiz" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — ADL</h3>
+
+<div class="quiz-q" id="dq1"><p>1. ADL fue propuesto por <input type="text" class="blank" id="d1"> en 1936. Es un análisis <input type="text" class="blank" id="d2"> (tiene variable dependiente) y de <input type="text" class="blank" id="d3">.</p><div class="answer-line" id="dq1-ans"></div></div>
+
+<div class="quiz-q" id="dq2"><p>2. En el caso NovaMarket hay <input type="text" class="blank" id="d4"> grupos: Sensible al precio (n=<input type="text" class="blank" id="d5">), Digital (n=<input type="text" class="blank" id="d6">) y Fidelizado (n=<input type="text" class="blank" id="d7">).</p><div class="answer-line" id="dq2-ans"></div></div>
+
+<div class="quiz-q" id="dq3"><p>3. El número de funciones discriminantes es q = min(<input type="text" class="blank" id="d8">, p) = min(2, 15) = <input type="text" class="blank" id="d9"> funciones.</p><div class="answer-line" id="dq3-ans"></div></div>
+
+<div class="quiz-q" id="dq4"><p>4. Lambda de Wilks varía de 0 a 1. Un valor cercano a <input type="text" class="blank" id="d10"> indica buena discriminación. Se evalúa con chi-cuadrado de <input type="text" class="blank" id="d11">.</p><div class="answer-line" id="dq4-ans"></div></div>
+
+<div class="quiz-q" id="dq5"><p>5. Si el test de <input type="text" class="blank" id="d12"> rechaza H0, las covarianzas NO son iguales y se debe usar <input type="text" class="blank" id="d13"> en vez de LDA.</p><div class="answer-line" id="dq5-ans"></div></div>
+
+<div class="quiz-q" id="dq6"><p>6. La normalidad univariada se prueba con <input type="text" class="blank" id="d14"> por grupo. La normalidad multivariada se prueba con el test de <input type="text" class="blank" id="d15">.</p><div class="answer-line" id="dq6-ans"></div></div>
+
+<div class="quiz-q" id="dq7"><p>7. La <input type="text" class="blank" id="d16"> de estructura es la forma más confiable de interpretar qué variables son importantes. Muestra la <input type="text" class="blank" id="d17"> de cada variable con cada función discriminante.</p><div class="answer-line" id="dq7-ans"></div></div>
+
+<div class="quiz-q" id="dq8"><p>8. Las prior probabilities son las frecuencias <input type="text" class="blank" id="d18">: Sensible = <input type="text" class="blank" id="d19">, Digital = 0.33, Fidelizado = 0.33.</p><div class="answer-line" id="dq8-ans"></div></div>
+
+<div class="quiz-q" id="dq9"><p>9. LOOCV significa Leave-<input type="text" class="blank" id="d20">-Out Cross-Validation. Se activa con CV=<input type="text" class="blank" id="d21"> en la función lda().</p><div class="answer-line" id="dq9-ans"></div></div>
+
+<div class="quiz-q" id="dq10"><p>10. F1 = 2 × (<input type="text" class="blank" id="d22"> × Sensibilidad) / (Precisión + <input type="text" class="blank" id="d23">). Kappa > <input type="text" class="blank" id="d24"> se considera excelente.</p><div class="answer-line" id="dq10-ans"></div></div>
+
+<div class="quiz-q" id="dq11"><p>11. El criterio de Fisher maximiza J(a) = a'<input type="text" class="blank" id="d25">a / a'Wa, donde B es la variabilidad <input type="text" class="blank" id="d26"> grupos y W es la variabilidad <input type="text" class="blank" id="d27"> de los grupos.</p><div class="answer-line" id="dq11-ans"></div></div>
+
+<div class="quiz-q" id="dq12"><p>12. Un AUC macro mayor a <input type="text" class="blank" id="d28"> se considera excelente. Las curvas <input type="text" class="blank" id="d29"> muestran Sensibilidad vs 1-Especificidad.</p><div class="answer-line" id="dq12-ans"></div></div>
+
+<div class="quiz-q" id="dq13"><p>13. VIF > <input type="text" class="blank" id="d30"> indica problemas de multicolinealidad. Para atípicos multivariados se usa Mahalanobis con α = <input type="text" class="blank" id="d31">.</p><div class="answer-line" id="dq13-ans"></div></div>
+
+<div id="adl-score" class="score-box">Resultado: <span id="adl-score-val"></span><div class="progress-bar"><div id="adl-progress" class="progress-fill"></div></div></div>
+<button class="btn-check" onclick="checkQuiz('adl')">Verificar Respuestas</button>
+</div><!-- fin adl quiz -->
+</div><!-- fin sec-adl -->
+
+<!-- ======================== R CÓDIGO ======================== -->
+<div id="sec-prac" class="section prac">
+<div class="mode-tabs">
+<button class="active" onclick="showMode('prac','teoria')">Código AGNES</button>
+<button onclick="showMode('prac','mc')">Código K-medias</button>
+<button onclick="showMode('prac','quiz')">Código ADL</button>
+</div>
+
+<div id="prac-teoria" class="mode-content active">
+<h3 style="text-align:center;margin-bottom:16px">Código R — AGNES (del profesor)</h3>
+
+<div class="card"><h3><span class="icon">1</span> Parte 1: Datos, Faltantes, Atípicos, Estandarización</h3>
+<div class="formula">library(cluster)
+datos &lt;- read.csv(ruta_datos, stringsAsFactors = FALSE)
+rownames(datos) &lt;- datos$id
+vars &lt;- c("X1", ....)
+X_orig &lt;- datos[, vars]
+X &lt;- X_orig
+
+# Faltantes: imputar con mediana
+medianas &lt;- sapply(X, median, na.rm = TRUE)
+for (v in vars) X[[v]][is.na(X[[v]])] &lt;- medianas[v]
+
+# Atípicos: regla 1.5*RIC
+limites &lt;- sapply(X, function(x) {
+  q &lt;- quantile(x, c(0.25, 0.75)); ric &lt;- q[2] - q[1]
+  c(inferior = q[1] - 1.5*ric, superior = q[2] + 1.5*ric)
+})
+
+# Winsorización
+X_antes_w &lt;- X
+for (v in vars) {
+  X[[v]] &lt;- pmin(pmax(X[[v]], limites["inferior",v]),
+                 limites["superior",v])
+}
+
+# Estandarización
+Z &lt;- scale(X)
+
+# UNA matriz de distancias euclidianas
+d_euc &lt;- dist(Z, method = "euclidean")</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> Parte 2: Tres Modelos AGNES, Dendrogramas</h3>
+<div class="formula"># Tres modelos con LA MISMA d_euc
+ag_comp &lt;- agnes(d_euc, diss=TRUE, method="complete")
+ag_avg  &lt;- agnes(d_euc, diss=TRUE, method="average")
+ag_ward &lt;- agnes(d_euc, diss=TRUE, method="ward")
+
+# Coeficiente de Aglomeración (AC)
+ac &lt;- c(Completo=ag_comp$ac, Promedio=ag_avg$ac,
+        Ward=ag_ward$ac)
+
+# Verificación cruzada con hclust()
+hc_comp &lt;- hclust(d_euc, method = "complete")
+hc_avg  &lt;- hclust(d_euc, method = "average")
+hc_ward &lt;- hclust(d_euc, method = "ward.D2")
+
+# Correlación cofenética
+coph &lt;- c(
+  Completo = cor(d_euc, cophenetic(as.hclust(ag_comp))),
+  Promedio = cor(d_euc, cophenetic(as.hclust(ag_avg))),
+  Ward     = cor(d_euc, cophenetic(as.hclust(ag_ward)))
+)</div>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> Parte 3: Determinación de K por Enlace</h3>
+<div class="formula">Kmin &lt;- 2; Kmax &lt;- 10
+SC_total &lt;- sum(scale(Z, scale=FALSE)^2)
+
+# Función: SCW (suma de cuadrados dentro)
+sc_dentro &lt;- function(g) {
+  sum(sapply(unique(g), function(k) {
+    m &lt;- Z[g == k, , drop = FALSE]
+    sum(scale(m, scale = FALSE)^2)
+  }))
+}
+
+# Tabla de criterios para K=2..Kmax
+tabla_criterios &lt;- function(ag) {
+  hc &lt;- as.hclust(ag); h &lt;- hc$height
+  out &lt;- lapply(2:Kmax, function(K) {
+    g &lt;- cutree(hc, k = K); scw &lt;- sc_dentro(g)
+    data.frame(K=K, h_ant=h[n-K], h_sig=h[n-K+1],
+      salto=h[n-K+1]-h[n-K],
+      IR=h[n-K+1]/h[n-K]-1,
+      R2=1-scw/SC_total,
+      Silueta=mean(silhouette(g,d_euc)[,"sil_width"]),
+      CH=((SC_total-scw)/(K-1))/(scw/(n-K)),
+      Tam_min=min(table(g)))
+  })
+  tab &lt;- do.call(rbind, out)
+  tab$Ganancia_R2 &lt;- c(NA, diff(tab$R2))
+  tab
+}
+
+# Regla de mayoría para proponer K
+proponer_K &lt;- function(tab) {
+  # K por mayor salto, mayor IR, R² (umbral 0.03),
+  # mejor silueta, mejor CH
+  # Voto: el K más frecuente. Empate: mejor silueta
+}</div>
+</div>
+
+<div class="card"><h3><span class="icon">4</span> Parte 4: Extracción, Perfiles, Estabilidad</h3>
+<div class="formula"># Extracción con cutree()
+g &lt;- cutree(as.hclust(ag_ward), k = K)
+
+# Centroides
+perfil &lt;- function(g, datos) {
+  cen &lt;- aggregate(datos, by=list(Grupo=g), FUN=mean)
+  cen$n &lt;- as.vector(table(g))
+  cen$Pct &lt;- round(100 * cen$n / length(g), 1)
+  cen
+}
+
+# ARI entre métodos
+ari &lt;- function(a, b) {
+  tab &lt;- table(a, b)
+  s_ij &lt;- sum(choose(tab, 2))
+  s_a &lt;- sum(choose(rowSums(tab), 2))
+  s_b &lt;- sum(choose(colSums(tab), 2))
+  esp &lt;- s_a * s_b / choose(sum(tab), 2)
+  (s_ij - esp) / ((s_a + s_b)/2 - esp)
+}
+
+# Estabilidad por submuestreo
+set.seed(2026); B &lt;- 200
+muestras &lt;- replicate(B, sample(n, round(0.8*n)),
+                      simplify = FALSE)
+# Para cada submuestra: hclust → cutree → ARI vs original
+
+# eta² por variable
+eta2 &lt;- sapply(vars, function(v) {
+  y &lt;- Z[, v]
+  1 - sum(tapply(y, g, function(a)
+    sum((a-mean(a))^2))) / sum((y-mean(y))^2)
+})
+
+# Silueta por grupo
+sil_el &lt;- silhouette(g, d_euc)
+sil_grupo &lt;- data.frame(
+  Grupo = sort(unique(g)),
+  n = as.vector(table(g)),
+  Silueta = round(as.vector(tapply(
+    sil_el[,"sil_width"], g, mean)), 3)
+)</div>
+</div>
+
+<div class="card"><h3><span class="icon">R</span> Funciones Clave — Resumen</h3>
+<table class="comp-table">
+<tr><th>Función</th><th>Paquete</th><th>Para qué sirve</th></tr>
+<tr><td>agnes()</td><td>cluster</td><td>Clustering aglomerativo</td></tr>
+<tr><td>hclust()</td><td>stats</td><td>Clustering jerárquico (verificación)</td></tr>
+<tr><td>cutree()</td><td>stats</td><td>Cortar dendrograma en K grupos</td></tr>
+<tr><td>silhouette()</td><td>cluster</td><td>Índice de silueta por observación</td></tr>
+<tr><td>cophenetic()</td><td>stats</td><td>Distancias cofenéticas del dendrograma</td></tr>
+<tr><td>dist()</td><td>stats</td><td>Matriz de distancias</td></tr>
+<tr><td>scale()</td><td>base</td><td>Estandarizar variables</td></tr>
+<tr><td>aggregate()</td><td>stats</td><td>Centroides (medias por grupo)</td></tr>
+<tr><td>prcomp()</td><td>stats</td><td>Componentes principales (PCA)</td></tr>
+</table>
+</div>
+</div><!-- fin prac-teoria (AGNES code) -->
+
+<div id="prac-mc" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Código R — K-medias (parámetros del caso)</h3>
+
+<div class="card"><h3><span class="icon">1</span> Exploración de K (semilla=101)</h3>
+<div class="formula">set.seed(101)
+# Para cada K de 1 a 10:
+resultados &lt;- lapply(1:10, function(K) {
+  km &lt;- kmeans(Z, centers=K, algorithm="Hartigan-Wong",
+               nstart=50, iter.max=100)
+  data.frame(K=K,
+    WSS = km$tot.withinss,
+    BSS = km$betweenss,
+    TSS = km$totss,
+    R2  = km$betweenss / km$totss)
+})
+tabla &lt;- do.call(rbind, resultados)
+
+# Silueta y CH para K ≥ 2
+# Gap statistic
+library(cluster)
+gap &lt;- clusGap(Z, FUN=kmeans, nstart=50, K.max=10,
+              B=100, spaceH0="scaledPCA")
+print(gap, method="Tibs2001SEmax", SE.factor=1)</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> Ajuste Definitivo (semilla=303)</h3>
+<div class="formula">set.seed(303)
+km_def &lt;- kmeans(Z, centers=K_elegido,
+                algorithm="Hartigan-Wong",
+                nstart=50, iter.max=100)
+
+# Componentes del resultado:
+km_def$totss        # TSS (total)
+km_def$tot.withinss  # WSS total
+km_def$betweenss     # BSS (entre grupos)
+km_def$withinss      # WSS por CADA conglomerado
+km_def$centers       # Centroides (en escala Z)
+km_def$cluster       # Asignación de cada observación
+km_def$size          # Tamaño de cada grupo
+
+R2 &lt;- km_def$betweenss / km_def$totss</div>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> Estabilidad</h3>
+<div class="formula"># Comparación nstart=1 vs nstart=50
+set.seed(404)
+km1 &lt;- kmeans(Z, K, nstart=1, iter.max=100)
+set.seed(405)
+km50 &lt;- kmeans(Z, K, nstart=50, iter.max=100)
+ari(km1$cluster, km50$cluster)
+
+# Submuestreo
+set.seed(505); B_km &lt;- 100
+muestras_km &lt;- replicate(B_km, sample(n, round(0.8*n)),
+                         simplify=FALSE)
+# Para cada submuestra:
+# kmeans en submuestra → ARI y Jaccard vs solución completa</div>
+</div>
+
+<div class="card"><h3><span class="icon">S</span> Semillas Resumen</h3>
+<table class="comp-table">
+<tr><th>Semilla</th><th>Uso</th></tr>
+<tr><td>set.seed(101)</td><td>Exploración de K (tabla comparativa K=1-10)</td></tr>
+<tr><td>set.seed(303)</td><td>Ajuste DEFINITIVO con K elegido</td></tr>
+<tr><td>set.seed(404)</td><td>Estabilidad: kmeans con nstart=1</td></tr>
+<tr><td>set.seed(405)</td><td>Estabilidad: kmeans con nstart=50</td></tr>
+<tr><td>set.seed(505)</td><td>Estabilidad: submuestreo B=100</td></tr>
+</table>
+</div>
+</div><!-- fin prac-mc (K-medias code) -->
+
+<div id="prac-quiz" class="mode-content">
+<h3 style="text-align:center;margin-bottom:16px">Código R — ADL (estructura del caso)</h3>
+
+<div class="card"><h3><span class="icon">1</span> Supuestos</h3>
+<div class="formula">library(MASS)        # lda(), qda()
+library(MVN)         # mvn() - normalidad multivariada
+library(car)         # vif()
+library(heplots)     # boxM()
+library(pROC)        # roc(), auc()
+
+# Descriptivos y boxplots por grupo
+# Faltantes: sum(is.na(X))
+# Atípicos univariados: IQR 1.5, |Z|>3
+# Atípicos multivariados: Mahalanobis α=0.001
+# Shapiro-Wilk por grupo:
+by(X, grupo, function(d) sapply(d, shapiro.test))
+# Mardia MVN:
+mvn(X, mvnTest="mardia")
+# Box M:
+boxM(X, grupo)   # Si p &lt; 0.05 → usar QDA
+# VIF:
+vif(lm(as.numeric(grupo) ~ ., data=X))</div>
+</div>
+
+<div class="card"><h3><span class="icon">2</span> LDA y Resultados</h3>
+<div class="formula"># MANOVA
+manova_res &lt;- manova(as.matrix(X) ~ grupo)
+summary(manova_res, test="Pillai")
+summary(manova_res, test="Wilks")
+
+# LDA
+lda_mod &lt;- lda(grupo ~ ., data=datos_adl,
+              prior=c(34,33,33)/100)
+
+# Autovalores y correlaciones canónicas
+lda_mod$svd^2  # autovalores
+lda_mod$svd / sqrt(1 + lda_mod$svd^2)  # correlaciones canónicas
+
+# Coeficientes (scaling = no estandarizados)
+lda_mod$scaling
+
+# Predicción y probabilidades a posteriori
+pred &lt;- predict(lda_mod)
+pred$class       # grupo predicho
+pred$posterior    # probabilidades a posteriori
+pred$x           # puntajes discriminantes (LD1, LD2)
+
+# LOOCV
+lda_cv &lt;- lda(grupo ~ ., data=datos_adl,
+             prior=c(34,33,33)/100, CV=TRUE)
+# Matriz de confusión LOOCV
+table(datos_adl$grupo, lda_cv$class)</div>
+</div>
+
+<div class="card"><h3><span class="icon">3</span> Métricas y Predicción</h3>
+<div class="formula"># Métricas por grupo:
+# Sensibilidad = VP / (VP + FN)
+# Especificidad = VN / (VN + FP)
+# Precisión = VP / (VP + FP)
+# F1 = 2*(Precisión*Sensibilidad)/(Precisión+Sensibilidad)
+
+# Globales:
+# Accuracy = sum(diag(conf_mat)) / sum(conf_mat)
+# Kappa = (Accuracy - Cpro) / (1 - Cpro)
+# AUC macro = promedio de AUC de cada grupo
+
+# Curvas ROC (una por grupo, one-vs-all)
+library(pROC)
+roc_1 &lt;- roc(ifelse(grupo=="Sensible",1,0),
+            pred$posterior[,"Sensible"])
+auc(roc_1)
+
+# Predicción de nuevos consumidores
+nuevos &lt;- data.frame(X1=..., X2=..., ..., X15=...)
+predict(lda_mod, newdata=nuevos)</div>
+</div>
+
+<div class="card"><h3><span class="icon">P</span> Paquetes ADL — Resumen</h3>
+<table class="comp-table">
+<tr><th>Paquete</th><th>Función</th><th>Para qué</th></tr>
+<tr><td>MASS</td><td>lda(), qda()</td><td>Análisis discriminante</td></tr>
+<tr><td>MVN</td><td>mvn()</td><td>Normalidad multivariada (Mardia)</td></tr>
+<tr><td>car</td><td>vif()</td><td>Factor de inflación de varianza</td></tr>
+<tr><td>heplots</td><td>boxM()</td><td>Test de Box M (igualdad covarianzas)</td></tr>
+<tr><td>pROC</td><td>roc(), auc()</td><td>Curvas ROC y AUC</td></tr>
+<tr><td>caret</td><td>confusionMatrix()</td><td>Matriz confusión con métricas</td></tr>
+</table>
+</div>
+</div><!-- fin prac-quiz (ADL code) -->
+</div><!-- fin sec-prac -->
+
+</div><!-- fin container -->
+
+<script>
+// ========== QUIZ DATA (Fill-in-the-blank) ==========
+const quizData = {
+agnes: {
+  total: 47,
+  answers: {
+    a1:"Agglomerative",a2:"1990",a3:"aglomerativo",
+    a4:"no supervisado",a5:"interdependencia",
+    a6:"100",a7:"15",a8:"1",
+    a9:"estandarizan",a10:"0",a11:"1",
+    a12:"euclidianas",a13:"4950",a14:"99",
+    a15:"completo",a16:"promedio",a17:"Ward",
+    a18:"máxima",a19:"UPGMA",a20:"varianza",
+    a21:"1",a22:"alto",
+    a23:"hclust()",a24:"ward.D2",
+    a25:"dendrograma",a26:"0.7",
+    a27:"10",a28:"R²",a29:"Calinski-Harabasz",
+    a30:"SCT",a31:"total",a32:"dentro",
+    a33:"K-1",a34:"n-K",a35:"maximizar",
+    a36:"mayoría",a37:"silueta",
+    a38:"concordancia",a39:"perfecta",a40:"azar",
+    a41:"200",a42:"80",a43:"DE",
+    a44:"discriminante",a45:"alto",
+    a46:"media",a47:"PCA"
+  }
+},
+km: {
+  total: 27,
+  answers: {
+    k1:"partitivo",k2:"no supervisado",k3:"interdependencia",
+    k4:"Hartigan-Wong",k5:"50",k6:"100",
+    k7:"WSS",k8:"total",k9:"entre",
+    k10:"BSS",k11:"1",
+    k12:"WSS",k13:"100",k14:"Tibs2001SEmax",
+    k15:"101",k16:"303",
+    k17:"bajo",k18:"alto",k19:"1",
+    k20:"404",k21:"405",k22:"505",
+    k23:"total",k24:"cada",k25:"BSS",
+    k26:"PCA",k27:"Jaccard"
+  }
+},
+adl: {
+  total: 31,
+  answers: {
+    d1:"Fisher",d2:"supervisado",d3:"dependencia",
+    d4:"3",d5:"34",d6:"33",d7:"33",
+    d8:"g-1",d9:"2",
+    d10:"0",d11:"Bartlett",
+    d12:"Box M",d13:"QDA",
+    d14:"Shapiro-Wilk",d15:"Mardia",
+    d16:"matriz",d17:"correlación",
+    d18:"relativas",d19:"0.34",
+    d20:"One",d21:"TRUE",
+    d22:"Precisión",d23:"Sensibilidad",d24:"0.8",
+    d25:"B",d26:"entre",d27:"dentro",
+    d28:"0.90",d29:"ROC",
+    d30:"10",d31:"0.001"
+  }
+}
+};
+
+// Synonyms for flexible answer matching
+const synonyms = {
+  "agglomerative":["aglomerativo","aglomerativa","agglomerative"],
+  "aglomerativo":["agglomerative","aglomerativa"],
+  "1990":["1990"],
+  "no supervisado":["nosupervisado","no-supervisado"],
+  "interdependencia":["inter-dependencia"],
+  "100":["100","cien"],
+  "15":["15","quince"],
+  "1":["1","uno"],
+  "estandarizan":["estandariza","estandarización","estandarisar","normalizan","standarize"],
+  "0":["0","cero"],
+  "euclidianas":["euclidiana","euclidean","euclídea","euclídeas"],
+  "4950":["4950","4,950"],
+  "99":["99","noventa y nueve"],
+  "completo":["complete","enlace completo"],
+  "promedio":["average","enlace promedio","promedio"],
+  "ward":["ward","ward.d2"],
+  "máxima":["maxima","mayor","maximum"],
+  "upgma":["upgma","average"],
+  "varianza":["varianza","variance","variabilidad"],
+  "alto":["alto","alta","elevado","grande","high"],
+  "hclust()":["hclust","hclust()"],
+  "ward.d2":["ward.d2","wardd2","ward d2"],
+  "dendrograma":["dendrograma","dendrogram"],
+  "0.7":["0.7","0.70",".7","70%"],
+  "10":["10","diez"],
+  "r²":["r2","r-cuadrado","r cuadrado"],
+  "calinski-harabasz":["calinski","harabasz","ch","calinski harabasz","calinskiharabasz"],
+  "sct":["sctotal","sc total","sc_total"],
+  "total":["total","totales"],
+  "dentro":["dentro","intra","intra-grupo","intragrupo","within"],
+  "k-1":["k-1","k menos 1","k – 1"],
+  "n-k":["n-k","n menos k","n – k"],
+  "maximizar":["maximizar","maximo","maximize","max"],
+  "mayoría":["mayoria","majority","votación","voto"],
+  "silueta":["silueta","silhouette","sil"],
+  "concordancia":["concordancia","acuerdo","agreement"],
+  "perfecta":["perfecta","perfecto","total","completa"],
+  "azar":["azar","aleatorio","random","casualidad"],
+  "200":["200","doscientos"],
+  "80":["80","ochenta"],
+  "de":["de","desviación estándar","sd","desv","desviación","desviacion estandar"],
+  "discriminante":["discriminante","discriminativo","separación"],
+  "media":["media","promedio","mean","average"],
+  "pca":["pca","acp","componentes principales","prcomp"],
+  "partitivo":["partitivo","partitional","particional"],
+  "hartigan-wong":["hartigan-wong","hartigan wong","hartiganwong","hartigan"],
+  "50":["50","cincuenta"],
+  "wss":["wss","tot.withinss","withinss","scw"],
+  "entre":["entre","between","inter","between groups","entre grupos"],
+  "bss":["bss","betweenss","between","scb"],
+  "bajo":["bajo","baja","pequeño","menor","low","mínimo"],
+  "tibs2001semax":["tibs2001semax","tibs","tibshirani"],
+  "101":["101"],
+  "303":["303"],
+  "404":["404"],
+  "405":["405"],
+  "505":["505"],
+  "cada":["cada","individual","por grupo"],
+  "jaccard":["jaccard","índice de jaccard"],
+  "fisher":["fisher","ronald fisher","r.a. fisher"],
+  "supervisado":["supervisado","supervised"],
+  "dependencia":["dependencia","dependence"],
+  "3":["3","tres"],
+  "34":["34"],
+  "33":["33"],
+  "g-1":["g-1","g menos 1","g–1","g - 1"],
+  "2":["2","dos"],
+  "bartlett":["bartlett","chi-cuadrado","chi cuadrado"],
+  "box m":["box m","box-m","boxm","box"],
+  "qda":["qda","cuadrático","cuadratico","análisis discriminante cuadrático"],
+  "shapiro-wilk":["shapiro-wilk","shapiro","shapiro wilk","shapirowilk"],
+  "mardia":["mardia","mvn mardia"],
+  "matriz":["matriz","matrix"],
+  "correlación":["correlación","correlacion","correlation"],
+  "relativas":["relativas","relativa","proporciones"],
+  "0.34":["0.34","34/100","34%"],
+  "one":["one","uno","una"],
+  "true":["true","verdadero","t"],
+  "precisión":["precisión","precision","ppv"],
+  "sensibilidad":["sensibilidad","recall","sensitivity","sens"],
+  "0.8":["0.8","0.80",".8","80%"],
+  "b":["b"],
+  "0.90":["0.90","0.9",".90",".9","90%"],
+  "roc":["roc"],
+  "0.001":["0.001",".001","0,001"]
+};
+
+// ========== MC DATA ==========
+const mcData = {
+agnes: [
+  {id:"ag1",ans:"b",exp:"AGNES = Agglomerative Nesting = jerárquico AGLOMERATIVO"},
+  {id:"ag2",ans:"b",exp:"Fusiones = n-1 = 100-1 = 99"},
+  {id:"ag3",ans:"b",exp:"AC varía de 0 a 1, más alto = mejor estructura jerárquica"},
+  {id:"ag4",ans:"b",exp:"Cofenética > 0.7 = dendrograma conserva bien las distancias"},
+  {id:"ag5",ans:"b",exp:"En empate, se elige el K con mejor silueta promedio"},
+  {id:"ag6",ans:"b",exp:"R² = 1 - SCW/SCT (proporción de varianza explicada)"},
+  {id:"ag7",ans:"b",exp:"ARI mide concordancia: 1=perfecta, 0=azar"},
+  {id:"ag8",ans:"b",exp:"B=200 submuestras del 80% (n_sub=80), semilla=2026"},
+  {id:"ag9",ans:"b",exp:"eta² mide el poder discriminante de CADA variable"},
+  {id:"ag10",ans:"c",exp:"En hclust(), Ward = method='ward.D2'"},
+  {id:"ag11",ans:"b",exp:"Estandarizar = misma escala, media 0 y DE 1, para que ninguna variable domine"},
+  {id:"ag12",ans:"b",exp:"Faltantes se imputan con la MEDIANA de cada variable"},
+  {id:"ag13",ans:"b",exp:"Winsorización recorta atípicos al límite 1.5×RIC, no los elimina"},
+  {id:"ag14",ans:"b",exp:"UNA sola matriz de distancias euclidianas para los 3 métodos"},
+  {id:"ag15",ans:"b",exp:"Pares = n(n-1)/2 = 100×99/2 = 4,950"},
+  {id:"ag16",ans:"c",exp:"Enlace completo = distancia MÁXIMA entre grupos"},
+  {id:"ag17",ans:"b",exp:"Enlace promedio = UPGMA (Unweighted Pair Group Method with Arithmetic Mean)"},
+  {id:"ag18",ans:"b",exp:"Ward minimiza el incremento de varianza intra-grupo al fusionar"},
+  {id:"ag19",ans:"b",exp:"SCT = Suma de Cuadrados TOTAL de todos los datos"},
+  {id:"ag20",ans:"b",exp:"IR = h[i+1]/h[i] - 1 (incremento relativo de la altura)"},
+  {id:"ag21",ans:"b",exp:"Umbral = 0.03, si ganancia de R² < 0.03 ya no es sustancial"},
+  {id:"ag22",ans:"b",exp:"cutree(hc, k=K) corta el dendrograma en K grupos"},
+  {id:"ag23",ans:"b",exp:"Centroides = MEDIAS de cada variable por grupo"},
+  {id:"ag24",ans:"b",exp:"prcomp(Z) = PCA para proyectar y visualizar grupos en 2D"},
+  {id:"ag25",ans:"b",exp:"Interdependencia = todas las variables tienen el mismo rol (no hay Y)"},
+  {id:"ag26",ans:"b",exp:"El paquete cluster contiene agnes() y silhouette()"},
+  {id:"ag27",ans:"b",exp:"Silueta negativa = observación más cerca de OTRO grupo que del suyo"},
+  {id:"ag28",ans:"b",exp:"set.seed(2026) para submuestreo de estabilidad en AGNES"},
+  {id:"ag29",ans:"b",exp:"K común = mismo K para comparar; K propuesto = cada método elige su K"},
+  {id:"ag30",ans:"b",exp:"CH = ((SCT-SCW)/(K-1)) / (SCW/(n-K))"}
+],
+km: [
+  {id:"km1",ans:"c",exp:"K-medias es no jerárquico (partitivo)"},
+  {id:"km2",ans:"b",exp:"nstart=50 ejecuta 50 inicializaciones y se queda con la de menor WSS"},
+  {id:"km3",ans:"b",exp:"TSS = WSS + BSS (total = dentro + entre)"},
+  {id:"km4",ans:"b",exp:"R² = BSS/TSS (en K-medias); equivale a 1-WSS/TSS"},
+  {id:"km5",ans:"b",exp:"Davies-Bouldin (DB) debe ser lo más BAJO posible"},
+  {id:"km6",ans:"c",exp:"Semilla 303 para ajuste DEFINITIVO"},
+  {id:"km7",ans:"b",exp:"Gap compara WSS real vs esperado bajo distribución uniforme"},
+  {id:"km8",ans:"b",exp:"B=100 submuestras del 80%, semilla=505"},
+  {id:"km9",ans:"b",exp:"Jaccard = proporción de pares juntos en ambas particiones"},
+  {id:"km10",ans:"b",exp:"km$tot.withinss = WSS total. km$totss = TSS"},
+  {id:"km11",ans:"b",exp:"Algoritmo Hartigan-Wong en el caso NovaMarket"},
+  {id:"km12",ans:"a",exp:"set.seed(101) para exploración de K"},
+  {id:"km13",ans:"b",exp:"km$withinss = WSS de CADA conglomerado (vector)"},
+  {id:"km14",ans:"b",exp:"km$centers = centroides (medias por grupo en escala Z)"},
+  {id:"km15",ans:"b",exp:"El codo es donde WSS deja de bajar significativamente"},
+  {id:"km16",ans:"b",exp:"Tibs2001SEmax: primer K donde Gap(K) >= Gap(K+1) - SE(K+1)"},
+  {id:"km17",ans:"b",exp:"B=100 muestras de referencia para Gap statistic"},
+  {id:"km18",ans:"b",exp:"set.seed(404) para nstart=1 en comparación de estabilidad"},
+  {id:"km19",ans:"c",exp:"set.seed(405) para nstart=50 en comparación de estabilidad"},
+  {id:"km20",ans:"c",exp:"set.seed(505) para submuestreo de estabilidad en K-medias"},
+  {id:"km21",ans:"a",exp:"K-medias requiere definir K antes; AGNES construye toda la jerarquía"},
+  {id:"km22",ans:"b",exp:"km$cluster = vector con la asignación de grupo de cada observación"},
+  {id:"km23",ans:"b",exp:"km$size = número de observaciones en cada grupo"},
+  {id:"km24",ans:"b",exp:"ARI alto = ambos dan resultados similares, nstart=50 es estable"},
+  {id:"km25",ans:"b",exp:"scaledPCA genera datos de referencia uniformes en el espacio PCA"}
+],
+adl: [
+  {id:"ad1",ans:"b",exp:"ADL es supervisado (tiene variable Y=grupo) y de dependencia"},
+  {id:"ad2",ans:"c",exp:"q = min(g-1, p) = min(3-1, 15) = min(2, 15) = 2"},
+  {id:"ad3",ans:"b",exp:"Wilks cercano a 0 = buena discriminación (bien separados)"},
+  {id:"ad4",ans:"b",exp:"Box M rechaza = covarianzas desiguales -> usar QDA"},
+  {id:"ad5",ans:"b",exp:"Matriz de estructura = correlación var-función, la más confiable"},
+  {id:"ad6",ans:"b",exp:"Frecuencias relativas: 34/100=0.34, 33/100=0.33, 33/100=0.33"},
+  {id:"ad7",ans:"b",exp:"LOOCV: quitar 1, entrenar con n-1, predecir, repetir n veces"},
+  {id:"ad8",ans:"d",exp:"AUC macro > 0.90 = excelente discriminación"},
+  {id:"ad9",ans:"b",exp:"Fisher maximiza variabilidad ENTRE / variabilidad DENTRO"},
+  {id:"ad10",ans:"b",exp:"Mahalanobis con α=0.001 para atípicos multivariados"},
+  {id:"ad11",ans:"b",exp:"R.A. Fisher propuso el ADL en 1936"},
+  {id:"ad12",ans:"b",exp:"q = min(g-1, p) = número de funciones discriminantes"},
+  {id:"ad13",ans:"b",exp:"Shapiro-Wilk por grupo para normalidad univariada"},
+  {id:"ad14",ans:"b",exp:"Test de Mardia (MVN) para normalidad multivariada"},
+  {id:"ad15",ans:"b",exp:"VIF > 10 indica problemas de multicolinealidad"},
+  {id:"ad16",ans:"b",exp:"Sensibilidad = VP/(VP+FN) = proporción de positivos detectados"},
+  {id:"ad17",ans:"b",exp:"Especificidad = VN/(VN+FP) = proporción de negativos detectados"},
+  {id:"ad18",ans:"c",exp:"Precisión = VP/(VP+FP) = de los predichos positivos, cuántos son correctos"},
+  {id:"ad19",ans:"b",exp:"F1 = 2×(Prec×Sens)/(Prec+Sens) = media armónica"},
+  {id:"ad20",ans:"c",exp:"Kappa > 0.8 = concordancia excelente ajustada por azar"},
+  {id:"ad21",ans:"b",exp:"MASS contiene lda() y qda()"},
+  {id:"ad22",ans:"b",exp:"pred$posterior = probabilidades de pertenecer a cada grupo"},
+  {id:"ad23",ans:"c",exp:"pred$x = puntajes discriminantes LD1, LD2"},
+  {id:"ad24",ans:"b",exp:"ROC = Sensibilidad (eje Y) vs 1-Especificidad (eje X)"},
+  {id:"ad25",ans:"c",exp:"Se predicen 3 nuevos consumidores en el caso ADL"}
+]
+};
+
+// ========== CHECK FUNCTIONS ==========
+
+function normalize(s) {
+  return s.trim().toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[()]/g,"").replace(/\s+/g," ");
+}
+
+function isCorrect(input, correctAnswer) {
+  const ni = normalize(input);
+  const nc = normalize(correctAnswer);
+  if (ni === nc) return true;
+  // Check synonyms
+  const syns = synonyms[nc];
+  if (syns) {
+    for (const s of syns) {
+      if (ni === normalize(s)) return true;
+    }
+  }
+  // Check all synonym keys
+  for (const [key, vals] of Object.entries(synonyms)) {
+    if (normalize(key) === nc || vals.map(v=>normalize(v)).includes(nc)) {
+      if (normalize(key) === ni || vals.map(v=>normalize(v)).includes(ni)) return true;
+    }
+  }
+  return false;
+}
+
+function checkQuiz(sec) {
+  const data = quizData[sec];
+  const answers = data.answers;
+  let total = Object.keys(answers).length, correct = 0;
+
+  for (const [id, ans] of Object.entries(answers)) {
+    const inp = document.getElementById(id);
+    if (!inp) continue;
+    const val = inp.value.trim();
+    const qDiv = inp.closest('.quiz-q');
+    const ansLine = qDiv.querySelector('.answer-line');
+
+    if (val && isCorrect(val, ans)) {
+      correct++;
+      inp.classList.remove('bad');
+      inp.classList.add('ok');
+      if(qDiv){qDiv.classList.remove('wrong');qDiv.classList.add('correct')}
+    } else {
+      inp.classList.remove('ok');
+      inp.classList.add('bad');
+      if(qDiv){qDiv.classList.remove('correct');qDiv.classList.add('wrong')}
+    }
+    if (ansLine) {
+      ansLine.textContent = '→ ' + ans;
+      ansLine.classList.add('show');
+    }
+  }
+
+  document.getElementById(sec+'-progress').style.width = Math.round(correct/total*100)+'%';
+  const sb = document.getElementById(sec+'-score');
+  sb.style.display = 'block';
+  document.getElementById(sec+'-score-val').textContent = correct + '/' + total;
+}
+
+function checkMC(sec) {
+  const qs = mcData[sec];
+  let total = qs.length, correct = 0;
+  qs.forEach(q => {
+    const el = document.getElementById(q.id);
+    const fb = document.getElementById(q.id + '-fb');
+    const sel = document.querySelector('input[name="' + q.id + '"]:checked');
+    const labels = el.querySelectorAll('label');
+    labels.forEach(l => {
+      l.classList.remove('mc-correct', 'mc-wrong');
+      const r = l.querySelector('input');
+      if (r.value === q.ans) l.classList.add('mc-correct');
+    });
+    if (sel && sel.value === q.ans) {
+      correct++;
+      el.className = 'mc-q mc-ok';
+      fb.className = 'mc-fb show ok';
+      fb.textContent = '✓ ' + q.exp;
+    } else {
+      el.className = 'mc-q mc-bad';
+      fb.className = 'mc-fb show nope';
+      fb.textContent = '✗ ' + q.exp;
+      if (sel) sel.parentElement.classList.add('mc-wrong');
+    }
+  });
+  document.getElementById(sec + '-mc-progress').style.width = Math.round(correct/total*100) + '%';
+  const sb = document.getElementById(sec + '-mc-score');
+  sb.style.display = 'block';
+  document.getElementById(sec + '-mc-score-val').textContent = correct + '/' + total;
+}
+
+function showSection(sec) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + sec).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.className = '';
+    if (b.id === 'btn-' + sec) b.className = 'active-' + sec;
+  });
+}
+
+function showMode(sec, mode) {
+  const p = document.getElementById('sec-' + sec);
+  p.querySelectorAll('.mode-content').forEach(m => m.classList.remove('active'));
+  p.querySelectorAll('.mode-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(sec + '-' + mode).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
