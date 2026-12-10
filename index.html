@@ -446,43 +446,41 @@ muestras &lt;- replicate(B, sample(n, round(0.8*n)), simplify=FALSE)
 
 <!-- AGNES Quiz Escribir -->
 <div id="agnes-quiz" class="mode-content">
-<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — AGNES</h3>
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — AGNES (Formato del examen)</h3>
 
-<div class="quiz-q" id="aq1"><p>1. AGNES significa <input type="text" class="blank" id="a1"> Nesting, propuesto por Kaufman y Rousseeuw en <input type="text" class="blank" id="a2">. Es un método jerárquico <input type="text" class="blank" id="a3">.</p><div class="answer-line" id="aq1-ans"></div></div>
+<div class="quiz-q" id="aq1"><p>1. El análisis AGNES (Agglomerative Nesting) fue propuesto por <input type="text" class="blank" id="a1"> y Rousseeuw en el año <input type="text" class="blank" id="a2">. Se clasifica como un método jerárquico <input type="text" class="blank" id="a3">, que pertenece a las técnicas de <input type="text" class="blank" id="a4">, dado que no establece una variable dependiente y todas las variables observadas cumplen el mismo rol.</p><div class="answer-line" id="aq1-ans"></div></div>
 
-<div class="quiz-q" id="aq2"><p>2. AGNES es un análisis <input type="text" class="blank" id="a4"> (no tiene variable dependiente) y de <input type="text" class="blank" id="a5"> (todas las variables tienen el mismo rol).</p><div class="answer-line" id="aq2-ans"></div></div>
+<div class="quiz-q" id="aq2"><p>2. En el caso NovaMarket Perú S.A.C., se dispone de una muestra de <input type="text" class="blank" id="a5"> consumidores evaluados en <input type="text" class="blank" id="a6"> variables (X1 a X15), medidas en una escala de <input type="text" class="blank" id="a7"> a 10. Con n=100, el número de fusiones que realiza AGNES es <input type="text" class="blank" id="a8">.</p><div class="answer-line" id="aq2-ans"></div></div>
 
-<div class="quiz-q" id="aq3"><p>3. En el caso NovaMarket se tienen <input type="text" class="blank" id="a6"> consumidores con <input type="text" class="blank" id="a7"> variables medidas en escala de <input type="text" class="blank" id="a8"> a 10.</p><div class="answer-line" id="aq3-ans"></div></div>
+<div class="quiz-q" id="aq3"><p>3. En la etapa de preprocesamiento, los valores faltantes se imputan con la <input type="text" class="blank" id="a9"> de cada variable. Para el tratamiento de atípicos se utiliza la técnica de <input type="text" class="blank" id="a10">, que consiste en recortar los valores extremos a los límites definidos por <input type="text" class="blank" id="a11"> veces el rango intercuartílico.</p><div class="answer-line" id="aq3-ans"></div></div>
 
-<div class="quiz-q" id="aq4"><p>4. Antes de calcular distancias, los datos se <input type="text" class="blank" id="a9"> con la función scale(X), para que tengan media <input type="text" class="blank" id="a10"> y desviación estándar <input type="text" class="blank" id="a11">.</p><div class="answer-line" id="aq4-ans"></div></div>
+<div class="quiz-q" id="aq4"><p>4. Debido a que las variables pueden estar en diferentes escalas, los datos se <input type="text" class="blank" id="a12"> con la función scale(), para que cada variable tenga media igual a <input type="text" class="blank" id="a13"> y desviación estándar igual a <input type="text" class="blank" id="a14">.</p><div class="answer-line" id="aq4-ans"></div></div>
 
-<div class="quiz-q" id="aq5"><p>5. Se calcula UNA sola matriz de distancias <input type="text" class="blank" id="a12"> con dist(Z, method="euclidean"). Con n=100, el número de pares es <input type="text" class="blank" id="a13"> y el número de fusiones es <input type="text" class="blank" id="a14">.</p><div class="answer-line" id="aq5-ans"></div></div>
+<div class="quiz-q" id="aq5"><p>5. Se calcula UNA sola matriz de distancias <input type="text" class="blank" id="a15"> que se utiliza para los tres métodos. Con n=100 consumidores, el número total de pares es <input type="text" class="blank" id="a16">.</p><div class="answer-line" id="aq5-ans"></div></div>
 
-<div class="quiz-q" id="aq6"><p>6. Los tres métodos de enlace usados son: <input type="text" class="blank" id="a15">, <input type="text" class="blank" id="a16"> y <input type="text" class="blank" id="a17">.</p><div class="answer-line" id="aq6-ans"></div></div>
+<div class="quiz-q" id="aq6"><p>6. Los tres métodos de enlace son: enlace <input type="text" class="blank" id="a17">, enlace <input type="text" class="blank" id="a18"> y método de <input type="text" class="blank" id="a19">. El enlace completo usa la distancia <input type="text" class="blank" id="a20"> entre grupos. El enlace promedio se conoce como <input type="text" class="blank" id="a21">. Ward minimiza el incremento de la <input type="text" class="blank" id="a22"> intra-grupo.</p><div class="answer-line" id="aq6-ans"></div></div>
 
-<div class="quiz-q" id="aq7"><p>7. El enlace completo usa la distancia <input type="text" class="blank" id="a18"> entre grupos. El enlace promedio se conoce también como <input type="text" class="blank" id="a19">. Ward minimiza el incremento de la <input type="text" class="blank" id="a20"> intra-grupo.</p><div class="answer-line" id="aq7-ans"></div></div>
+<div class="quiz-q" id="aq7"><p>7. El Coeficiente de Aglomeración (AC) varía entre 0 y <input type="text" class="blank" id="a23">; un valor más <input type="text" class="blank" id="a24"> indica mejor estructura. La verificación cruzada compara agnes() con <input type="text" class="blank" id="a25">(). Para Ward en hclust: method="<input type="text" class="blank" id="a26">".</p><div class="answer-line" id="aq7-ans"></div></div>
 
-<div class="quiz-q" id="aq8"><p>8. El Coeficiente de Aglomeración (AC) varía entre 0 y <input type="text" class="blank" id="a21">. Un valor más <input type="text" class="blank" id="a22"> indica mejor estructura jerárquica.</p><div class="answer-line" id="aq8-ans"></div></div>
+<div class="quiz-q" id="aq8"><p>8. La correlación cofenética mide qué tan bien el <input type="text" class="blank" id="a27"> conserva las distancias originales. Un valor mayor a <input type="text" class="blank" id="a28"> indica buena representación.</p><div class="answer-line" id="aq8-ans"></div></div>
 
-<div class="quiz-q" id="aq9"><p>9. La verificación cruzada compara agnes() con <input type="text" class="blank" id="a23">. Para Ward, en hclust se usa method="<input type="text" class="blank" id="a24">".</p><div class="answer-line" id="aq9-ans"></div></div>
+<div class="quiz-q" id="aq9"><p>9. Para determinar K se evalúan valores desde Kmin=<input type="text" class="blank" id="a29"> hasta Kmax=<input type="text" class="blank" id="a30">. Los criterios incluyen: salto, IR, R², <input type="text" class="blank" id="a31"> promedio e índice <input type="text" class="blank" id="a32">.</p><div class="answer-line" id="aq9-ans"></div></div>
 
-<div class="quiz-q" id="aq10"><p>10. La correlación cofenética mide qué tan bien el <input type="text" class="blank" id="a25"> conserva las distancias originales. Un valor mayor a <input type="text" class="blank" id="a26"> indica buena representación.</p><div class="answer-line" id="aq10-ans"></div></div>
+<div class="quiz-q" id="aq10"><p>10. R² = 1 - SCW / <input type="text" class="blank" id="a33">. SCT es la suma de cuadrados <input type="text" class="blank" id="a34"> y SCW es la suma de cuadrados <input type="text" class="blank" id="a35">. El umbral de ganancia es <input type="text" class="blank" id="a36">.</p><div class="answer-line" id="aq10-ans"></div></div>
 
-<div class="quiz-q" id="aq11"><p>11. Para determinar K se evalúan K = 2 hasta Kmax = <input type="text" class="blank" id="a27">. Los criterios son: mayor salto, incremento relativo (IR), <input type="text" class="blank" id="a28">, silueta y <input type="text" class="blank" id="a29">.</p><div class="answer-line" id="aq11-ans"></div></div>
+<div class="quiz-q" id="aq11"><p>11. IR = h[i+1]/h[i] - <input type="text" class="blank" id="a37">. CH = [(SCT-SCW)/(K-1)] / [SCW/(<input type="text" class="blank" id="a38">)]. Se busca el K que <input type="text" class="blank" id="a39"> CH.</p><div class="answer-line" id="aq11-ans"></div></div>
 
-<div class="quiz-q" id="aq12"><p>12. R² = 1 – SCW / <input type="text" class="blank" id="a30">. SCT es la suma de cuadrados <input type="text" class="blank" id="a31"> y SCW es la suma de cuadrados <input type="text" class="blank" id="a32">.</p><div class="answer-line" id="aq12-ans"></div></div>
+<div class="quiz-q" id="aq12"><p>12. La regla de <input type="text" class="blank" id="a40"> elige el K más votado. Si hay empate, se elige el K con mejor <input type="text" class="blank" id="a41"> promedio.</p><div class="answer-line" id="aq12-ans"></div></div>
 
-<div class="quiz-q" id="aq13"><p>13. Calinski-Harabasz se calcula como CH = [(SCT–SCW)/(<input type="text" class="blank" id="a33">)] / [SCW/(<input type="text" class="blank" id="a34">)]. Se busca <input type="text" class="blank" id="a35"> CH.</p><div class="answer-line" id="aq13-ans"></div></div>
+<div class="quiz-q" id="aq13"><p>13. Se corta el dendrograma con <input type="text" class="blank" id="a42">(). Los centroides son las <input type="text" class="blank" id="a43"> de cada variable por grupo. La proyección en 2D se hace con <input type="text" class="blank" id="a44">.</p><div class="answer-line" id="aq13-ans"></div></div>
 
-<div class="quiz-q" id="aq14"><p>14. La regla de <input type="text" class="blank" id="a36"> elige el K más votado. Si hay empate, se elige el K con mejor <input type="text" class="blank" id="a37">.</p><div class="answer-line" id="aq14-ans"></div></div>
+<div class="quiz-q" id="aq14"><p>14. El ARI mide la <input type="text" class="blank" id="a45"> entre dos particiones. ARI=1 significa coincidencia <input type="text" class="blank" id="a46">, ARI=0 significa <input type="text" class="blank" id="a47">.</p><div class="answer-line" id="aq14-ans"></div></div>
 
-<div class="quiz-q" id="aq15"><p>15. El ARI mide la <input type="text" class="blank" id="a38"> entre dos particiones. ARI = 1 significa coincidencia <input type="text" class="blank" id="a39"> y ARI = 0 significa <input type="text" class="blank" id="a40">.</p><div class="answer-line" id="aq15-ans"></div></div>
+<div class="quiz-q" id="aq15"><p>15. Para estabilidad se usan B=<input type="text" class="blank" id="a48"> submuestras del <input type="text" class="blank" id="a49">% con set.seed(<input type="text" class="blank" id="a50">).</p><div class="answer-line" id="aq15-ans"></div></div>
 
-<div class="quiz-q" id="aq16"><p>16. Para estabilidad se toman B=<input type="text" class="blank" id="a41"> submuestras del <input type="text" class="blank" id="a42">% de los datos. Se reporta ARI medio, ARI <input type="text" class="blank" id="a43"> y ARI mínimo.</p><div class="answer-line" id="aq16-ans"></div></div>
+<div class="quiz-q" id="aq16"><p>16. eta² mide el poder <input type="text" class="blank" id="a51"> de cada variable. Variables con eta² más <input type="text" class="blank" id="a52"> diferencian mejor. Silueta negativa = <input type="text" class="blank" id="a53"> asignada.</p><div class="answer-line" id="aq16-ans"></div></div>
 
-<div class="quiz-q" id="aq17"><p>17. eta² mide el poder <input type="text" class="blank" id="a44"> de cada variable. Variables con eta² <input type="text" class="blank" id="a45"> son las que más diferencian los grupos.</p><div class="answer-line" id="aq17-ans"></div></div>
-
-<div class="quiz-q" id="aq18"><p>18. Los centroides se calculan como la <input type="text" class="blank" id="a46"> de cada variable por grupo. La proyección en 2 componentes se hace con <input type="text" class="blank" id="a47"> (Análisis de Componentes Principales).</p><div class="answer-line" id="aq18-ans"></div></div>
+<div class="quiz-q" id="aq17"><p>17. "K común" usa un mismo K para <input type="text" class="blank" id="a54"> los métodos. "K propuesto" deja que cada <input type="text" class="blank" id="a55"> elija su K. Las funciones agnes() y silhouette() pertenecen al paquete <input type="text" class="blank" id="a56">.</p><div class="answer-line" id="aq17-ans"></div></div>
 
 <div id="agnes-score" class="score-box">Resultado: <span id="agnes-score-val"></span><div class="progress-bar"><div id="agnes-progress" class="progress-fill"></div></div></div>
 <button class="btn-check" onclick="checkQuiz('agnes')">Verificar Respuestas</button>
@@ -758,27 +756,23 @@ gap &lt;- clusGap(Z, FUN=kmeans, nstart=50, K.max=10,
 
 <!-- K-MEDIAS Quiz Escribir -->
 <div id="km-quiz" class="mode-content">
-<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — K-medias</h3>
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — K-medias (Formato del examen)</h3>
 
-<div class="quiz-q" id="kq1"><p>1. K-medias es un método no jerárquico también llamado <input type="text" class="blank" id="k1">. Es <input type="text" class="blank" id="k2"> (no tiene variable dependiente) y de <input type="text" class="blank" id="k3">.</p><div class="answer-line" id="kq1-ans"></div></div>
+<div class="quiz-q" id="kq1"><p>1. El método K-medias es un análisis de conglomerados no <input type="text" class="blank" id="k1"> (partitivo), que pertenece a las técnicas no supervisadas de <input type="text" class="blank" id="k2">. A diferencia de AGNES, K-medias requiere especificar el número de grupos <input type="text" class="blank" id="k3"> de ejecutar el algoritmo.</p><div class="answer-line" id="kq1-ans"></div></div>
 
-<div class="quiz-q" id="kq2"><p>2. El algoritmo usado es <input type="text" class="blank" id="k4"> con nstart=<input type="text" class="blank" id="k5"> e iter.max=<input type="text" class="blank" id="k6">.</p><div class="answer-line" id="kq2-ans"></div></div>
+<div class="quiz-q" id="kq2"><p>2. El algoritmo utilizado en el caso NovaMarket es <input type="text" class="blank" id="k4">, con nstart=<input type="text" class="blank" id="k5"> inicializaciones aleatorias e iter.max=<input type="text" class="blank" id="k6">. El parámetro nstart ejecuta múltiples inicializaciones y se queda con la que produce el menor valor de <input type="text" class="blank" id="k7">.</p><div class="answer-line" id="kq2-ans"></div></div>
 
-<div class="quiz-q" id="kq3"><p>3. La relación entre las sumas de cuadrados es: TSS = <input type="text" class="blank" id="k7"> + BSS. TSS es la variabilidad <input type="text" class="blank" id="k8"> y BSS es la variabilidad <input type="text" class="blank" id="k9"> los grupos.</p><div class="answer-line" id="kq3-ans"></div></div>
+<div class="quiz-q" id="kq3"><p>3. La descomposición de la variabilidad en K-medias es: TSS = <input type="text" class="blank" id="k8"> + BSS. Donde TSS es la variabilidad <input type="text" class="blank" id="k9">, WSS es la variabilidad <input type="text" class="blank" id="k10"> de los grupos y BSS es la variabilidad <input type="text" class="blank" id="k11"> los grupos. R² se calcula como R² = <input type="text" class="blank" id="k12"> / TSS.</p><div class="answer-line" id="kq3-ans"></div></div>
 
-<div class="quiz-q" id="kq4"><p>4. R² en K-medias se calcula como R² = <input type="text" class="blank" id="k10"> / TSS. Un R² cercano a <input type="text" class="blank" id="k11"> indica buena separación.</p><div class="answer-line" id="kq4-ans"></div></div>
+<div class="quiz-q" id="kq4"><p>4. Las semillas utilizadas en el caso son: set.seed(<input type="text" class="blank" id="k13">) para exploración de K, set.seed(<input type="text" class="blank" id="k14">) para el ajuste definitivo, set.seed(<input type="text" class="blank" id="k15">) para nstart=1, set.seed(<input type="text" class="blank" id="k16">) para nstart=50, y set.seed(<input type="text" class="blank" id="k17">) para submuestreo de estabilidad.</p><div class="answer-line" id="kq4-ans"></div></div>
 
-<div class="quiz-q" id="kq5"><p>5. El criterio del codo busca el K donde <input type="text" class="blank" id="k12"> deja de bajar significativamente. El Gap statistic usa B=<input type="text" class="blank" id="k13"> muestras de referencia y la regla <input type="text" class="blank" id="k14">.</p><div class="answer-line" id="kq5-ans"></div></div>
+<div class="quiz-q" id="kq5"><p>5. Los criterios para elegir K incluyen: el criterio del <input type="text" class="blank" id="k18"> (Elbow), R², silueta, CH que se debe <input type="text" class="blank" id="k19">, Davies-Bouldin (DB) que se debe <input type="text" class="blank" id="k20">, y el Gap statistic.</p><div class="answer-line" id="kq5-ans"></div></div>
 
-<div class="quiz-q" id="kq6"><p>6. La semilla para exploración de K es <input type="text" class="blank" id="k15"> y para el ajuste definitivo es <input type="text" class="blank" id="k16">.</p><div class="answer-line" id="kq6-ans"></div></div>
+<div class="quiz-q" id="kq6"><p>6. El Gap statistic compara el WSS observado con el WSS esperado bajo una distribución <input type="text" class="blank" id="k21">. Se generan B=<input type="text" class="blank" id="k22"> muestras de referencia con spaceH0="<input type="text" class="blank" id="k23">". La regla de selección utilizada es <input type="text" class="blank" id="k24">, que elige el primer K donde Gap(K) >= Gap(K+1) - SE(K+1).</p><div class="answer-line" id="kq6-ans"></div></div>
 
-<div class="quiz-q" id="kq7"><p>7. El índice de Davies-Bouldin (DB) debe ser lo más <input type="text" class="blank" id="k17"> posible. La silueta debe ser lo más <input type="text" class="blank" id="k18"> posible (cercana a <input type="text" class="blank" id="k19">).</p><div class="answer-line" id="kq7-ans"></div></div>
+<div class="quiz-q" id="kq7"><p>7. En el objeto km de R: km$cluster contiene la <input type="text" class="blank" id="k25"> de grupo de cada observación; km$centers contiene los <input type="text" class="blank" id="k26"> (medias por grupo); km$withinss contiene el WSS de <input type="text" class="blank" id="k27"> conglomerado; km$tot.withinss contiene el WSS <input type="text" class="blank" id="k28">; km$size contiene el <input type="text" class="blank" id="k29"> de cada grupo.</p><div class="answer-line" id="kq7-ans"></div></div>
 
-<div class="quiz-q" id="kq8"><p>8. Para estabilidad se compara nstart=1 (semilla=<input type="text" class="blank" id="k20">) vs nstart=50 (semilla=<input type="text" class="blank" id="k21">). El submuestreo usa B=100, 80% de datos y semilla=<input type="text" class="blank" id="k22">.</p><div class="answer-line" id="kq8-ans"></div></div>
-
-<div class="quiz-q" id="kq9"><p>9. km$tot.withinss contiene el WSS <input type="text" class="blank" id="k23">. km$withinss contiene el WSS de <input type="text" class="blank" id="k24"> conglomerado. km$betweenss es el <input type="text" class="blank" id="k25">.</p><div class="answer-line" id="kq9-ans"></div></div>
-
-<div class="quiz-q" id="kq10"><p>10. La proyección en 2 componentes principales se hace con <input type="text" class="blank" id="k26"> para visualizar los grupos. Las submuestras de estabilidad miden ARI y <input type="text" class="blank" id="k27">.</p><div class="answer-line" id="kq10-ans"></div></div>
+<div class="quiz-q" id="kq8"><p>8. La estabilidad se evalúa por submuestreo con B=<input type="text" class="blank" id="k30"> submuestras del <input type="text" class="blank" id="k31">% de los datos. Se calculan dos índices de concordancia: <input type="text" class="blank" id="k32"> y <input type="text" class="blank" id="k33">. Un ARI alto entre nstart=1 y nstart=50 indica que nstart=50 produce resultados <input type="text" class="blank" id="k34">.</p><div class="answer-line" id="kq8-ans"></div></div>
 
 <div id="km-score" class="score-box">Resultado: <span id="km-score-val"></span><div class="progress-bar"><div id="km-progress" class="progress-fill"></div></div></div>
 <button class="btn-check" onclick="checkQuiz('km')">Verificar Respuestas</button>
@@ -1045,33 +1039,31 @@ gap &lt;- clusGap(Z, FUN=kmeans, nstart=50, K.max=10,
 
 <!-- ADL Quiz Escribir -->
 <div id="adl-quiz" class="mode-content">
-<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — ADL</h3>
+<h3 style="text-align:center;margin-bottom:16px">Quiz de Escribir — ADL (Formato del examen)</h3>
 
-<div class="quiz-q" id="dq1"><p>1. ADL fue propuesto por <input type="text" class="blank" id="d1"> en 1936. Es un análisis <input type="text" class="blank" id="d2"> (tiene variable dependiente) y de <input type="text" class="blank" id="d3">.</p><div class="answer-line" id="dq1-ans"></div></div>
+<div class="quiz-q" id="dq1"><p>1. El Análisis Discriminante Lineal (ADL) fue propuesto por R.A. <input type="text" class="blank" id="d1"> en el año <input type="text" class="blank" id="d2">. Se clasifica como un análisis <input type="text" class="blank" id="d3"> de <input type="text" class="blank" id="d4">, dado que se establece una variable dependiente (el grupo) y se busca la relación entre esta variable y las predictoras.</p><div class="answer-line" id="dq1-ans"></div></div>
 
-<div class="quiz-q" id="dq2"><p>2. En el caso NovaMarket hay <input type="text" class="blank" id="d4"> grupos: Sensible al precio (n=<input type="text" class="blank" id="d5">), Digital (n=<input type="text" class="blank" id="d6">) y Fidelizado (n=<input type="text" class="blank" id="d7">).</p><div class="answer-line" id="dq2-ans"></div></div>
+<div class="quiz-q" id="dq2"><p>2. En el caso NovaMarket, los tres perfiles de consumidores son: Sensible al <input type="text" class="blank" id="d5"> (n=<input type="text" class="blank" id="d6">), <input type="text" class="blank" id="d7"> (n=<input type="text" class="blank" id="d8">) y <input type="text" class="blank" id="d9"> (n=<input type="text" class="blank" id="d10">). Las probabilidades a priori se calculan como frecuencias relativas: <input type="text" class="blank" id="d11">, 0.33 y 0.33.</p><div class="answer-line" id="dq2-ans"></div></div>
 
-<div class="quiz-q" id="dq3"><p>3. El número de funciones discriminantes es q = min(<input type="text" class="blank" id="d8">, p) = min(2, 15) = <input type="text" class="blank" id="d9"> funciones.</p><div class="answer-line" id="dq3-ans"></div></div>
+<div class="quiz-q" id="dq3"><p>3. El criterio de Fisher busca maximizar J(a) = a'Ba / a'Wa, es decir, maximizar la razón entre la variabilidad <input type="text" class="blank" id="d12"> los grupos y la variabilidad <input type="text" class="blank" id="d13"> de los grupos. El número de funciones discriminantes es q = min(g-1, <input type="text" class="blank" id="d14">). Con g=3 y p=15, q = min(<input type="text" class="blank" id="d15">, 15) = <input type="text" class="blank" id="d16">.</p><div class="answer-line" id="dq3-ans"></div></div>
 
-<div class="quiz-q" id="dq4"><p>4. Lambda de Wilks varía de 0 a 1. Un valor cercano a <input type="text" class="blank" id="d10"> indica buena discriminación. Se evalúa con chi-cuadrado de <input type="text" class="blank" id="d11">.</p><div class="answer-line" id="dq4-ans"></div></div>
+<div class="quiz-q" id="dq4"><p>4. Los supuestos incluyen: atípicos multivariados mediante la distancia de <input type="text" class="blank" id="d17"> con α=<input type="text" class="blank" id="d18">, normalidad univariada con <input type="text" class="blank" id="d19"> por grupo, normalidad multivariada con el test de <input type="text" class="blank" id="d20"> del paquete MVN, y multicolinealidad con VIF (problema si VIF > <input type="text" class="blank" id="d21">).</p><div class="answer-line" id="dq4-ans"></div></div>
 
-<div class="quiz-q" id="dq5"><p>5. Si el test de <input type="text" class="blank" id="d12"> rechaza H0, las covarianzas NO son iguales y se debe usar <input type="text" class="blank" id="d13"> en vez de LDA.</p><div class="answer-line" id="dq5-ans"></div></div>
+<div class="quiz-q" id="dq5"><p>5. La homogeneidad de covarianzas se evalúa con Box <input type="text" class="blank" id="d22"> al nivel α=<input type="text" class="blank" id="d23">. Si se rechaza H0, las covarianzas son <input type="text" class="blank" id="d24"> y se debe usar <input type="text" class="blank" id="d25"> en lugar de LDA.</p><div class="answer-line" id="dq5-ans"></div></div>
 
-<div class="quiz-q" id="dq6"><p>6. La normalidad univariada se prueba con <input type="text" class="blank" id="d14"> por grupo. La normalidad multivariada se prueba con el test de <input type="text" class="blank" id="d15">.</p><div class="answer-line" id="dq6-ans"></div></div>
+<div class="quiz-q" id="dq6"><p>6. Wilks Lambda cercano a <input type="text" class="blank" id="d26"> indica buena discriminación, cercano a <input type="text" class="blank" id="d27"> indica mala. Se contrasta con chi-cuadrado de <input type="text" class="blank" id="d28">.</p><div class="answer-line" id="dq6-ans"></div></div>
 
-<div class="quiz-q" id="dq7"><p>7. La <input type="text" class="blank" id="d16"> de estructura es la forma más confiable de interpretar qué variables son importantes. Muestra la <input type="text" class="blank" id="d17"> de cada variable con cada función discriminante.</p><div class="answer-line" id="dq7-ans"></div></div>
+<div class="quiz-q" id="dq7"><p>7. La forma más confiable de interpretar variables es la matriz de <input type="text" class="blank" id="d29">. Los coeficientes <input type="text" class="blank" id="d30"> permiten comparar importancia relativa de las variables.</p><div class="answer-line" id="dq7-ans"></div></div>
 
-<div class="quiz-q" id="dq8"><p>8. Las prior probabilities son las frecuencias <input type="text" class="blank" id="d18">: Sensible = <input type="text" class="blank" id="d19">, Digital = 0.33, Fidelizado = 0.33.</p><div class="answer-line" id="dq8-ans"></div></div>
+<div class="quiz-q" id="dq8"><p>8. La validación usa <input type="text" class="blank" id="d31">: se quita <input type="text" class="blank" id="d32"> observación, se entrena con n-1, se predice la quitada, se repite <input type="text" class="blank" id="d33"> veces. En R: CV=<input type="text" class="blank" id="d34"> en lda().</p><div class="answer-line" id="dq8-ans"></div></div>
 
-<div class="quiz-q" id="dq9"><p>9. LOOCV significa Leave-<input type="text" class="blank" id="d20">-Out Cross-Validation. Se activa con CV=<input type="text" class="blank" id="d21"> en la función lda().</p><div class="answer-line" id="dq9-ans"></div></div>
+<div class="quiz-q" id="dq9"><p>9. Sensibilidad = VP/(VP+<input type="text" class="blank" id="d35">), Especificidad = VN/(VN+<input type="text" class="blank" id="d36">), Precisión = VP/(VP+<input type="text" class="blank" id="d37">), F1 = 2×(Prec×Sens)/(Prec+<input type="text" class="blank" id="d38">).</p><div class="answer-line" id="dq9-ans"></div></div>
 
-<div class="quiz-q" id="dq10"><p>10. F1 = 2 × (<input type="text" class="blank" id="d22"> × Sensibilidad) / (Precisión + <input type="text" class="blank" id="d23">). Kappa > <input type="text" class="blank" id="d24"> se considera excelente.</p><div class="answer-line" id="dq10-ans"></div></div>
+<div class="quiz-q" id="dq10"><p>10. Kappa mide concordancia ajustada por <input type="text" class="blank" id="d39">. Kappa > <input type="text" class="blank" id="d40"> = excelente. AUC macro > <input type="text" class="blank" id="d41"> = excelente.</p><div class="answer-line" id="dq10-ans"></div></div>
 
-<div class="quiz-q" id="dq11"><p>11. El criterio de Fisher maximiza J(a) = a'<input type="text" class="blank" id="d25">a / a'Wa, donde B es la variabilidad <input type="text" class="blank" id="d26"> grupos y W es la variabilidad <input type="text" class="blank" id="d27"> de los grupos.</p><div class="answer-line" id="dq11-ans"></div></div>
+<div class="quiz-q" id="dq11"><p>11. Las curvas ROC grafican <input type="text" class="blank" id="d42"> (eje Y) vs 1 - <input type="text" class="blank" id="d43"> (eje X). La función lda() pertenece al paquete <input type="text" class="blank" id="d44"> de R.</p><div class="answer-line" id="dq11-ans"></div></div>
 
-<div class="quiz-q" id="dq12"><p>12. Un AUC macro mayor a <input type="text" class="blank" id="d28"> se considera excelente. Las curvas <input type="text" class="blank" id="d29"> muestran Sensibilidad vs 1-Especificidad.</p><div class="answer-line" id="dq12-ans"></div></div>
-
-<div class="quiz-q" id="dq13"><p>13. VIF > <input type="text" class="blank" id="d30"> indica problemas de multicolinealidad. Para atípicos multivariados se usa Mahalanobis con α = <input type="text" class="blank" id="d31">.</p><div class="answer-line" id="dq13-ans"></div></div>
+<div class="quiz-q" id="dq12"><p>12. pred$class = grupo <input type="text" class="blank" id="d45">, pred$posterior = <input type="text" class="blank" id="d46"> de pertenecer a cada grupo, pred$x = puntajes <input type="text" class="blank" id="d47"> y LD2. Se predicen <input type="text" class="blank" id="d48"> nuevos consumidores.</p><div class="answer-line" id="dq12-ans"></div></div>
 
 <div id="adl-score" class="score-box">Resultado: <span id="adl-score-val"></span><div class="progress-bar"><div id="adl-progress" class="progress-fill"></div></div></div>
 <button class="btn-check" onclick="checkQuiz('adl')">Verificar Respuestas</button>
@@ -1410,62 +1402,48 @@ predict(lda_mod, newdata=nuevos)</div>
 <script>
 // ========== QUIZ DATA (Fill-in-the-blank) ==========
 const quizData = {
-agnes: {
-  total: 47,
-  answers: {
-    a1:"Agglomerative",a2:"1990",a3:"aglomerativo",
-    a4:"no supervisado",a5:"interdependencia",
-    a6:"100",a7:"15",a8:"1",
-    a9:"estandarizan",a10:"0",a11:"1",
-    a12:"euclidianas",a13:"4950",a14:"99",
-    a15:"completo",a16:"promedio",a17:"Ward",
-    a18:"máxima",a19:"UPGMA",a20:"varianza",
-    a21:"1",a22:"alto",
-    a23:"hclust()",a24:"ward.D2",
-    a25:"dendrograma",a26:"0.7",
-    a27:"10",a28:"R²",a29:"Calinski-Harabasz",
-    a30:"SCT",a31:"total",a32:"dentro",
-    a33:"K-1",a34:"n-K",a35:"maximizar",
-    a36:"mayoría",a37:"silueta",
-    a38:"concordancia",a39:"perfecta",a40:"azar",
-    a41:"200",a42:"80",a43:"DE",
-    a44:"discriminante",a45:"alto",
-    a46:"media",a47:"PCA"
-  }
-},
-km: {
-  total: 27,
-  answers: {
-    k1:"partitivo",k2:"no supervisado",k3:"interdependencia",
-    k4:"Hartigan-Wong",k5:"50",k6:"100",
-    k7:"WSS",k8:"total",k9:"entre",
-    k10:"BSS",k11:"1",
-    k12:"WSS",k13:"100",k14:"Tibs2001SEmax",
-    k15:"101",k16:"303",
-    k17:"bajo",k18:"alto",k19:"1",
-    k20:"404",k21:"405",k22:"505",
-    k23:"total",k24:"cada",k25:"BSS",
-    k26:"PCA",k27:"Jaccard"
-  }
-},
-adl: {
-  total: 31,
-  answers: {
-    d1:"Fisher",d2:"supervisado",d3:"dependencia",
-    d4:"3",d5:"34",d6:"33",d7:"33",
-    d8:"g-1",d9:"2",
-    d10:"0",d11:"Bartlett",
-    d12:"Box M",d13:"QDA",
-    d14:"Shapiro-Wilk",d15:"Mardia",
-    d16:"matriz",d17:"correlación",
-    d18:"relativas",d19:"0.34",
-    d20:"One",d21:"TRUE",
-    d22:"Precisión",d23:"Sensibilidad",d24:"0.8",
-    d25:"B",d26:"entre",d27:"dentro",
-    d28:"0.90",d29:"ROC",
-    d30:"10",d31:"0.001"
-  }
-}
+agnes: {answers:{
+"a1":"Agglomerative","a2":"1990","a3":"aglomerativo","a4":"no supervisado","a5":"interdependencia",
+"a6":"100","a7":"15","a8":"1","a9":"mediana","a10":"winsorizacion","a11":"1.5",
+"a12":"estandarizan","a13":"0","a14":"1",
+"a15":"euclidianas","a16":"4950",
+"a17":"completo","a18":"promedio","a19":"Ward","a20":"maxima","a21":"UPGMA","a22":"varianza",
+"a23":"1","a24":"alto","a25":"hclust","a26":"ward.D2",
+"a27":"dendrograma","a28":"0.7",
+"a29":"2","a30":"10","a31":"silueta","a32":"CH",
+"a33":"SCT","a34":"total","a35":"dentro","a36":"0.03",
+"a37":"1","a38":"n-K","a39":"maximice",
+"a40":"mayoria","a41":"silueta",
+"a42":"cutree","a43":"medias","a44":"PCA",
+"a45":"concordancia","a46":"perfecta","a47":"azar",
+"a48":"200","a49":"80","a50":"2026",
+"a51":"discriminante","a52":"alto","a53":"mal",
+"a54":"todos","a55":"metodo","a56":"cluster"
+}},
+km: {answers:{
+"k1":"jerarquico","k2":"interdependencia","k3":"antes",
+"k4":"Hartigan-Wong","k5":"50","k6":"100","k7":"WSS",
+"k8":"WSS","k9":"total","k10":"dentro","k11":"entre","k12":"BSS",
+"k13":"101","k14":"303","k15":"404","k16":"405","k17":"505",
+"k18":"codo","k19":"maximizar","k20":"minimizar",
+"k21":"uniforme","k22":"100","k23":"scaledPCA","k24":"Tibs2001SEmax",
+"k25":"asignacion","k26":"centroides","k27":"cada","k28":"total","k29":"tamano",
+"k30":"100","k31":"80","k32":"ARI","k33":"Jaccard","k34":"estables"
+}},
+adl: {answers:{
+"d1":"Fisher","d2":"1936","d3":"supervisado","d4":"dependencia",
+"d5":"precio","d6":"34","d7":"Digital","d8":"33","d9":"Fidelizado","d10":"33","d11":"0.34",
+"d12":"entre","d13":"dentro","d14":"p","d15":"2","d16":"2",
+"d17":"Mahalanobis","d18":"0.001","d19":"Shapiro-Wilk","d20":"Mardia","d21":"10",
+"d22":"M","d23":"0.05","d24":"desiguales","d25":"QDA",
+"d26":"0","d27":"1","d28":"Bartlett",
+"d29":"estructura","d30":"estandarizados",
+"d31":"LOOCV","d32":"1","d33":"n","d34":"TRUE",
+"d35":"FN","d36":"FP","d37":"FP","d38":"Sensibilidad",
+"d39":"azar","d40":"0.8","d41":"0.90",
+"d42":"Sensibilidad","d43":"Especificidad","d44":"MASS",
+"d45":"predicho","d46":"probabilidades","d47":"LD1","d48":"3"
+}}
 };
 
 // Synonyms for flexible answer matching
