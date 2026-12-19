@@ -809,7 +809,22 @@ function cargarMotor(){
   promesaMotor = (async ()=>{
     if(typeof loadPyodide === 'undefined') throw new Error('No se pudo descargar Pyodide.');
     pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/npm/pyodide@314.0.7/' });
-    await pyodide.loadPackage(['numpy','pandas','matplotlib','scipy','scikit-learn']);
+    /* pandas trae numpy como dependencia (igual que en la practica que funciona) */
+    await pyodide.loadPackage(['pandas']);
+    /* micropip instala los paquetes pesados desde PyPI/CDN */
+    await pyodide.loadPackage('micropip');
+    await pyodide.runPythonAsync(`
+import micropip
+await micropip.install('matplotlib')
+try:
+    await micropip.install('scipy')
+except Exception:
+    pass
+try:
+    await micropip.install('scikit-learn')
+except Exception:
+    pass
+`);
     await pyodide.runPythonAsync(PREAMBULO);
     fijarEstado('listo');
     return pyodide;
