@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notebooks para Data Science — Glow STEM</title>
+<meta name="description" content="Curso interactivo de Data Science en formato notebook. Desde cargar datos hasta machine learning, con Python real corriendo en la página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --blanco:#FFFFFF;--rosa-fuerte:#D81B7E;--rosa:#FF5FA2;--rosa-suave:#FFF2F8;--rosa-borde:#F8D3E5;
+  --oro:#B88A1F;--oro-claro:#F3D27C;--tinta:#3B2435;--tinta-suave:#7C5E6E;
+  --exito:#1A8F6A;--exito-fondo:#EAF9F3;--error:#C62B57;--error-fondo:#FFF0F3;
+  --aviso:#A86A00;--aviso-fondo:#FFF8E8;--sombra:0 10px 30px -18px rgba(216,27,126,.55);
+  --display:'Playfair Display',Georgia,serif;--cuerpo:'Nunito','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  color-scheme:light;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blanco);color:var(--tinta);font-family:var(--cuerpo);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+img{max-width:100%;border-radius:8px;margin-top:6px}
+[hidden]{display:none!important}
+.envoltura{width:100%;max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0));padding-right:max(16px,env(safe-area-inset-right,0))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--blanco);z-index:60}
+h1,h2,h3,h4{font-family:var(--display);color:var(--rosa-fuerte);text-wrap:balance;margin:0;line-height:1.18;font-weight:700}
+h1{font-size:clamp(2rem,8vw,3.1rem)}h2{font-size:clamp(1.5rem,5.6vw,2.1rem)}h3{font-size:1.18rem}
+p{margin:0}a{color:var(--rosa-fuerte)}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px;border-radius:8px}
+.brillos{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.brillo{position:absolute;color:var(--oro-claro);opacity:.85;animation:destello 3.6s ease-in-out infinite}
+.brillo svg{display:block}
+@keyframes destello{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.brillo{animation:none;opacity:.6}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.barra{position:sticky;top:env(safe-area-inset-top,0);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rosa-borde)}
+.barra-fila{display:flex;align-items:center;gap:10px;padding-block:9px}
+.marca{font-family:var(--display);font-weight:700;color:var(--rosa-fuerte);font-size:1.05rem;white-space:nowrap}
+.marca span{color:var(--oro)}
+.progreso-caja{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.progreso-riel{flex:1;min-width:40px;height:9px;border-radius:99px;background:var(--rosa-suave);border:1px solid var(--rosa-borde);overflow:hidden}
+.progreso-barra{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--rosa),var(--rosa-fuerte) 60%,var(--oro-claro));transition:width .5s ease}
+.progreso-texto{font-size:.78rem;font-weight:800;color:var(--rosa-fuerte);font-variant-numeric:tabular-nums;white-space:nowrap}
+.riel{display:flex;gap:7px;overflow-x:auto;padding-block:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.riel::-webkit-scrollbar{height:5px}.riel::-webkit-scrollbar-thumb{background:var(--rosa-borde);border-radius:9px}
+.chip{flex:0 0 auto;border:1px solid var(--rosa-borde);background:var(--blanco);color:var(--tinta-suave);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:700;white-space:nowrap;position:relative}
+.chip[aria-current="true"]{background:var(--rosa-fuerte);border-color:var(--rosa-fuerte);color:#fff}
+.chip.hecho::after{content:"✓";margin-left:6px;color:var(--oro);font-weight:800}
+.chip[aria-current="true"].hecho::after{color:var(--oro-claro)}
+.portada{position:relative;padding-block:28px 22px;text-align:center}
+.portada .contenido{position:relative;z-index:1}
+.cinta{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);background:#FFFBF0;border:1px solid #F3E3BE;border-radius:99px;padding:5px 14px}
+.portada h1{margin-block:14px 10px}
+.portada h1 em{font-style:italic;color:var(--oro)}
+.bajada{color:var(--tinta-suave);max-width:52ch;margin:0 auto;font-size:1.02rem}
+.portada-acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.tarjetas-ruta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px;text-align:left}
+.ruta-item{border:1px solid var(--rosa-borde);border-radius:16px;padding:12px 14px;background:var(--rosa-suave)}
+.ruta-item .n{font-family:var(--display);font-size:1.5rem;color:var(--oro);line-height:1}
+.ruta-item b{display:block;color:var(--rosa-fuerte);font-size:.95rem;margin-top:2px}
+.ruta-item small{color:var(--tinta-suave);font-size:.84rem;line-height:1.4;display:block}
+.btn{border-radius:99px;border:1px solid var(--rosa-fuerte);background:var(--rosa-fuerte);color:#fff;padding:10px 18px;font-weight:800;font-size:.92rem;box-shadow:var(--sombra);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn.fantasma{background:var(--blanco);color:var(--rosa-fuerte);box-shadow:none}
+.btn.oro{background:linear-gradient(135deg,#F7E2AE,#E8C06A);border-color:#DDB055;color:#6A4A05}
+.btn.chico{padding:7px 13px;font-size:.82rem;font-weight:700}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.modulo{padding-block:22px 8px;position:relative}
+.modulo-cab{position:relative;padding-block:6px 14px}
+.ojal{font-size:.73rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--oro)}
+.meta-modulo{color:var(--tinta-suave);font-size:.9rem;margin-top:8px}
+.bloque{margin-top:18px}.bloque > p + p{margin-top:12px}
+.lista{margin:10px 0 0;padding-left:0;list-style:none;display:grid;gap:9px}
+.lista li{position:relative;padding-left:24px;color:var(--tinta)}
+.lista li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--oro);font-size:.85rem}
+.lista.numerada{counter-reset:paso}.lista.numerada li{counter-increment:paso}
+.lista.numerada li::before{content:counter(paso);font-family:var(--display);font-weight:700;color:var(--rosa-fuerte);font-size:.95rem;left:2px}
+.nota{border-left:4px solid var(--oro-claro);background:#FFFBF0;border-radius:0 14px 14px 0;padding:12px 14px;margin-top:16px;font-size:.95rem}
+.nota b{color:var(--oro)}.nota.rosa{border-left-color:var(--rosa);background:var(--rosa-suave)}.nota.rosa b{color:var(--rosa-fuerte)}
+code.en-linea{font-family:var(--mono);font-size:.88em;background:var(--rosa-suave);border:1px solid var(--rosa-borde);border-radius:6px;padding:1px 5px;color:var(--rosa-fuerte);white-space:nowrap}
+.tabla-envoltura{overflow-x:auto;border:1px solid var(--rosa-borde);border-radius:14px;margin-top:12px;background:var(--blanco)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:min-content}
+th,td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--rosa-borde);white-space:nowrap}
+th{background:var(--rosa-suave);color:var(--rosa-fuerte);font-weight:800;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
+td{font-variant-numeric:tabular-nums;color:var(--tinta)}
+tr:last-child td{border-bottom:none}
+</style>
+<style>
+.codigo{position:relative;margin-top:14px;border:1px solid var(--rosa-borde);border-radius:16px;overflow:hidden;background:#FFF9FC}
+.codigo-cab{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--rosa-suave);border-bottom:1px solid var(--rosa-borde)}
+.codigo-cab span.et{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa-fuerte)}
+.codigo-cab .acciones{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+pre{margin:0;padding:13px 14px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.7;color:var(--tinta);tab-size:4}
+pre code{font-family:inherit}
+.k{color:var(--rosa-fuerte);font-weight:700}.f{color:var(--oro);font-weight:700}.s{color:#1A8F6A}.n{color:#B5367A}.c{color:#A98FA0;font-style:italic}
+.lab{border:1px solid var(--rosa-borde);border-radius:18px;overflow:hidden;margin-top:14px;background:var(--blanco);box-shadow:var(--sombra)}
+.lab-cab{display:flex;align-items:center;gap:8px;padding:9px 13px;background:linear-gradient(90deg,var(--rosa-suave),#FFFBF0);border-bottom:1px solid var(--rosa-borde)}
+.lab-cab b{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa-fuerte)}
+textarea.editor{width:100%;border:none;border-top:1px solid var(--rosa-borde);padding:12px 13px;font-family:var(--mono);font-size:.86rem;line-height:1.7;color:var(--tinta);background:#FFFDFE;resize:vertical;min-height:120px;display:block;tab-size:4}
+textarea.editor:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--rosa-borde)}
+.lab-acciones{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-top:1px solid var(--rosa-borde);background:#FFFCFD}
+.salida{border-top:1px solid var(--rosa-borde);padding:12px}
+.salida .resumen{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-bottom:6px}
+pre.consola{background:#FFFBFD;border:1px solid var(--rosa-borde);border-radius:12px;padding:11px 13px;font-size:.84rem;white-space:pre-wrap;word-break:break-word;color:var(--tinta);max-height:330px;overflow-y:auto}
+pre.consola.vacia{color:var(--tinta-suave);font-style:italic}
+pre.consola.rota{background:var(--error-fondo);border-color:#F7C9D5;color:var(--error)}
+.mensaje{border-radius:12px;padding:10px 13px;font-size:.9rem;margin-top:10px}
+.mensaje.ok{background:var(--exito-fondo);color:var(--exito);border:1px solid #BCE8D8}
+.mensaje.mal{background:var(--error-fondo);color:var(--error);border:1px solid #F7C9D5}
+.mensaje.info{background:var(--aviso-fondo);color:var(--aviso);border:1px solid #F3E3BE}
+.mensaje b{font-weight:800}
+.ayuda{margin-top:10px;border:1px dashed var(--rosa-borde);border-radius:14px;padding:11px 13px;background:var(--rosa-suave);font-size:.92rem}
+.ayuda h5{margin:0 0 6px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);font-family:var(--cuerpo);font-weight:800}
+.ayuda pre{padding:0;background:none;font-size:.82rem}
+.consigna{border:1px solid var(--rosa-borde);border-left:5px solid var(--rosa);border-radius:0 16px 16px 0;padding:13px 15px;background:var(--rosa-suave)}
+.consigna .et{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--rosa-fuerte);display:block;margin-bottom:4px}
+.ejercicio{margin-top:20px}
+.insignia{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;color:var(--exito);background:var(--exito-fondo);border:1px solid #BCE8D8;border-radius:99px;padding:3px 10px;margin-left:8px}
+.motor{display:flex;align-items:center;gap:9px;font-size:.84rem;padding:10px 14px;border-radius:14px;border:1px solid #F3E3BE;background:var(--aviso-fondo);color:var(--aviso);margin-top:12px}
+.motor.listo{border-color:#BCE8D8;background:var(--exito-fondo);color:var(--exito)}
+.motor.falla{border-color:#F7C9D5;background:var(--error-fondo);color:var(--error)}
+.girando{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:girar .8s linear infinite;flex-shrink:0}
+@keyframes girar{to{transform:rotate(360deg)}}
+.quiz{border:1px solid var(--rosa-borde);border-radius:18px;padding:15px;margin-top:18px;background:#FFFDFE;position:relative;overflow:hidden}
+.quiz h4{color:var(--rosa-fuerte);font-family:var(--display);font-size:1.05rem;font-weight:700}
+.quiz .pregunta{font-weight:700;margin-top:4px}
+.opciones{display:grid;gap:8px;margin-top:11px}
+.opcion{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--rosa-borde);background:var(--blanco);border-radius:13px;padding:10px 12px;font-size:.93rem;color:var(--tinta);transition:all .15s}
+.opcion .letra{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--rosa-suave);color:var(--rosa-fuerte);font-weight:800;font-size:.76rem;display:grid;place-items:center;font-family:var(--mono)}
+.opcion:hover:not(:disabled){border-color:var(--rosa);background:var(--rosa-suave)}
+.opcion.correcta{border-color:#9BDFC6;background:var(--exito-fondo);color:var(--exito);font-weight:700}
+.opcion.correcta .letra{background:#C8EFE1;color:var(--exito)}
+.opcion.incorrecta{border-color:#F3B9C9;background:var(--error-fondo);color:var(--error)}
+.opcion.incorrecta .letra{background:#F9D5DF;color:var(--error)}
+.opcion:disabled{cursor:default}
+.nav-modulo{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px;padding-block:16px;border-top:1px solid var(--rosa-borde)}
+.pie{text-align:center;color:var(--tinta-suave);font-size:.82rem;padding-block:26px 34px;border-top:1px solid var(--rosa-borde);margin-top:20px;position:relative}
+.oculto{display:none!important}
+.grafico-salida{margin-top:8px;border:1px solid var(--rosa-borde);border-radius:12px;overflow:hidden;background:#fff}
+.grafico-salida img{display:block;width:100%;border-radius:0}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="envoltura">
+    <div class="barra-fila">
+      <div class="marca">Data Science <span>✦</span> Notebooks</div>
+      <div class="progreso-caja">
+        <div class="progreso-riel" role="progressbar" aria-label="Progreso del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barraProgreso">
+          <div class="progreso-barra" id="progresoRelleno"></div>
+        </div>
+        <span class="progreso-texto" id="progresoTexto">0%</span>
+      </div>
+    </div>
+    <nav class="riel" id="riel" aria-label="Módulos del curso"></nav>
+  </div>
+</header>
+<main>
+  <section class="portada envoltura" id="portada">
+    <div class="brillos" id="brillosPortada" aria-hidden="true"></div>
+    <div class="contenido">
+      <span class="cinta">✦ 20 módulos ✦ De cero a machine learning</span>
+      <h1>Notebooks para <em>Data Science</em></h1>
+      <p class="bajada">Tu laboratorio completo: cargas datos, los limpias, los visualizas, haces estadística y construyes modelos de machine learning. Todo con Python real corriendo aquí mismo.</p>
+      <div id="estadoMotor" class="motor" style="max-width:580px;margin:18px auto 0">
+        <span class="girando"></span>
+        <span id="estadoMotorTexto">Preparando Python + pandas + matplotlib + scipy + sklearn… (la primera vez tarda 30-45 segundos)</span>
+      </div>
+      <div class="portada-acciones">
+        <button class="btn" id="btnEmpezar">Empezar por el módulo 1</button>
+        <button class="btn fantasma" id="btnSeguir">Continuar donde quedé</button>
+      </div>
+      <div class="tarjetas-ruta">
+        <div class="ruta-item"><div class="n">01-05</div><b>Datos y visualización</b><small>Cargar, limpiar, explorar, visualizar.</small></div>
+        <div class="ruta-item"><div class="n">06-10</div><b>Estadística</b><small>Descriptiva, probabilidad, distribuciones, intervalos, hipótesis.</small></div>
+        <div class="ruta-item"><div class="n">11-16</div><b>Correlación y ML</b><small>Correlación, variables, regresión, clasificación.</small></div>
+        <div class="ruta-item"><div class="n">17-20</div><b>Modelos y proyecto</b><small>Árboles, validación, clustering, proyecto final.</small></div>
+      </div>
+    </div>
+  </section>
+  <div class="envoltura" id="contenedorModulo">
+    <article class="modulo" id="vista" tabindex="-1"></article>
+    <div class="nav-modulo">
+      <button class="btn fantasma chico" id="btnAnterior">← Anterior</button>
+      <span class="progreso-texto" id="posicionTexto"></span>
+      <button class="btn chico" id="btnSiguiente">Siguiente →</button>
+    </div>
+  </div>
+</main>
+<footer class="pie envoltura">
+  <div class="brillos" id="brillosPie" aria-hidden="true"></div>
+  <p style="position:relative;z-index:1">Notebooks para Data Science — Glow STEM<br>Hecho con 💖 para que aprendas haciendo.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@314.0.7/pyodide.js"></script>
+<script>
+const PREAMBULO = `
+import numpy as np
+import pandas as pd
+pd.set_option('display.max_columns', 10)
+pd.set_option('display.width', 100)
+pd.set_option('display.max_rows', 30)
+
+import matplotlib
+matplotlib.use('AGG')
+import matplotlib.pyplot as plt
+plt.rcParams['figure.figsize'] = (7, 3.8)
+plt.rcParams['figure.dpi'] = 110
+plt.rcParams['font.size'] = 11
+plt.rcParams['axes.spines.top'] = False
+plt.rcParams['axes.spines.right'] = False
+
+import io, base64
+_graficos_ = []
+
+def mostrar(fig=None):
+    """Guarda el grafico actual para mostrarlo en la pagina."""
+    if fig is None: fig = plt.gcf()
+    buf = io.BytesIO()
+    fig.savefig(buf, format='png', dpi=110, bbox_inches='tight', facecolor='white', edgecolor='none')
+    buf.seek(0)
+    _graficos_.append(base64.b64encode(buf.read()).decode())
+    plt.close(fig)
+    print('[Grafico generado ✓]')
+
+np.random.seed(42)
+_n = 150
+clientes = pd.DataFrame({
+    'edad': np.random.randint(18, 58, _n),
+    'ciudad': np.random.choice(['Lima','Arequipa','Cusco','Trujillo','Piura'], _n, p=[.35,.20,.15,.15,.15]),
+    'plan': np.random.choice(['basico','pro','premium'], _n, p=[.45,.35,.20]),
+    'meses_activo': np.random.randint(1, 37, _n),
+    'gasto_mensual': np.round(np.abs(np.random.normal(85, 35, _n)), 2),
+    'satisfaccion': np.clip(np.round(np.random.normal(7.2, 1.8, _n), 1), 1, 10),
+    'soporte_tickets': np.random.poisson(2, _n),
+    'cancelado': np.random.choice([0, 1], _n, p=[.72, .28])
+})
+_mask1 = np.random.random(_n) < 0.08
+clientes.loc[_mask1, 'satisfaccion'] = np.nan
+_mask2 = np.random.random(_n) < 0.05
+clientes.loc[_mask2, 'gasto_mensual'] = np.nan
+`;
+
+
+const MODULOS = [
+/* ===== MÓDULO 1: Qué es un notebook ===== */
+{id:'m1',nivel:'Fundamentos',titulo:'¿Qué es un notebook?',
+ meta:'Tu primer paso: escribir código, ver resultados y entender variables. Sin miedo.',
+ bloques:[
+  {t:'nota',html:'<b>¿Primera vez programando?</b> No te preocupes. Vamos paso a paso, como si estuviéramos conversando. Cada cosa nueva la vamos a explicar con ejemplos de la vida real antes de ver el código.'},
+  {t:'p',html:'Un <b>notebook</b> es como un cuaderno digital donde puedes escribir instrucciones (código) y ver el resultado inmediatamente abajo. Es como una calculadora súper poderosa: tú escribes qué quieres hacer, le das "Ejecutar", y te muestra la respuesta.'},
+  {t:'p',html:'En el mundo real, los notebooks se usan en herramientas como Jupyter, Google Colab o Databricks. Aquí tenemos uno simplificado para que practiques sin instalar nada.'},
+  {t:'p',html:'El flujo siempre es el mismo: <b>escribes código → le das a Ejecutar → ves el resultado abajo</b>. Así de simple.'},
+  {t:'codigo',titulo:'Tu primera línea de código — ¡dale a Ejecutar!',ejecutable:true,py:'# Todo lo que empieza con # es un comentario.\n# Python lo ignora. Es solo para ti, para explicarte las cosas.\n\n# print() es una orden que dice "muestra esto en pantalla"\nprint("¡Hola! Acabas de ejecutar tu primer código.")\nprint("2 + 2 =", 2 + 2)   # Python sabe sumar solito'},
+  {t:'nota',html:'<b>¿Qué es <code class="en-linea">print()</code>?</b> Es como decirle a Python: "Muéstrame esto en la pantalla". Todo lo que pongas dentro de los paréntesis, Python te lo muestra abajo. Es la herramienta que más vas a usar.'},
+  {t:'h',txt:'Variables: ponerle nombre a las cosas'},
+  {t:'p',html:'Imagina que tienes cajas y les pones etiquetas. Una caja dice "nombre" y adentro tiene "Milagros". Otra dice "edad" y adentro tiene 22. Eso es una <b>variable</b>: un nombre que guarda un valor.'},
+  {t:'codigo',titulo:'Creando tus primeras variables',ejecutable:true,py:'# Creamos variables con el signo =\n# El nombre va a la izquierda, el valor a la derecha\n\nnombre = "Milagros"      # Texto va entre comillas\nedad = 22                # Números van sin comillas\npromedio = 8.7            # Decimales usan punto, no coma\nes_becaria = True        # True = sí, False = no\n\n# Ahora mostramos lo que guardamos\nprint("Nombre:", nombre)\nprint("Edad:", edad)\nprint("Promedio:", promedio)\nprint("¿Es becaria?:", es_becaria)'},
+  {t:'nota',html:'<b>Tipos de datos — hay 4 principales:</b><br>• <code class="en-linea">str</code> (texto) = va entre comillas: <code class="en-linea">"hola"</code><br>• <code class="en-linea">int</code> (número entero) = sin comillas: <code class="en-linea">22</code><br>• <code class="en-linea">float</code> (número con decimales) = con punto: <code class="en-linea">8.7</code><br>• <code class="en-linea">bool</code> (sí o no) = <code class="en-linea">True</code> o <code class="en-linea">False</code>'},
+  {t:'codigo',titulo:'¿De qué tipo es cada cosa? — type() te lo dice',ejecutable:true,py:'# type() te dice qué tipo de dato es algo\nprint(type("Hola"))    # str = texto\nprint(type(22))        # int = número entero\nprint(type(8.7))       # float = número decimal\nprint(type(True))      # bool = verdadero o falso'},
+  {t:'h',txt:'Listas: guardar varias cosas juntas'},
+  {t:'p',html:'Una <b>lista</b> es como una fila de cajones numerados. El primero es el cajón 0 (sí, en programación empezamos a contar desde cero), el segundo es el 1, y así. Se crean con corchetes <code class="en-linea">[]</code>.'},
+  {t:'codigo',titulo:'Listas — una colección de cosas',ejecutable:true,py:'# Creamos una lista con corchetes []\nciudades = ["Lima", "Arequipa", "Cusco"]\n\nprint("Todas las ciudades:", ciudades)\nprint("La primera (posición 0):", ciudades[0])  # Lima\nprint("La segunda (posición 1):", ciudades[1])  # Arequipa\nprint("¿Cuántas hay?:", len(ciudades))          # 3'},
+  {t:'h',txt:'Diccionarios: guardar cosas con nombre'},
+  {t:'p',html:'Un <b>diccionario</b> es como una ficha con campos. En vez de acceder por número (posición 0, 1, 2...), accedes por nombre: "dame el nombre", "dame la carrera". Se crean con llaves <code class="en-linea">{}</code>.'},
+  {t:'codigo',titulo:'Diccionarios — datos con etiqueta',ejecutable:true,py:'# Creamos un diccionario con llaves {}\n# Cada dato tiene un nombre (clave) y un valor\nalumna = {\n    "nombre": "Valeria",        # clave: valor\n    "carrera": "Estadística",\n    "semestre": 5\n}\n\n# Accedemos por nombre, no por número\nprint("Nombre:", alumna["nombre"])\nprint("Carrera:", alumna["carrera"])\nprint("Semestre:", alumna["semestre"])'},
+ ],
+ quiz:[
+  {p:'¿Qué es una variable en programación?',ops:['Una fórmula matemática complicada','Un nombre que guarda un valor (como una caja con etiqueta)','Un tipo de error','Un programa completo'],ok:1,exp:'Una variable es simplemente un nombre que guarda un valor. Como ponerle una etiqueta a una caja: nombre = "Milagros" guarda el texto "Milagros" en una caja llamada nombre.'},
+  {p:'¿Qué hace print("hola")?',ops:['Imprime en papel','Muestra "hola" en la pantalla','Guarda "hola" en una variable','Borra "hola"'],ok:1,exp:'print() muestra en la pantalla lo que le pongas dentro de los paréntesis. Es la forma de ver resultados en Python.'},
+ ],
+ ejercicios:[
+  {id:'dsm1e1',consigna:'Crea una variable llamada dataset con el valor "clientes" y otra llamada filas con el valor 150. Muestra ambas con print.',
+   pista:'Paso 1: escribe dataset = "clientes" (el texto va entre comillas). Paso 2: escribe filas = 150 (el número va sin comillas). Paso 3: escribe print(dataset) y en la siguiente línea print(filas).',
+   sintaxis:'dataset = "clientes"\nfilas = 150\nprint(dataset)\nprint(filas)',
+   solucion:'dataset = "clientes"\nfilas = 150\nprint(dataset)\nprint(filas)',inicial:''},
+  {id:'dsm1e2',consigna:'Crea una lista llamada columnas con estos textos: "edad", "ciudad", "plan". Muestra la lista y luego muestra cuántos elementos tiene con len().',
+   pista:'Paso 1: columnas = ["edad", "ciudad", "plan"] — los textos van entre comillas, separados por comas, todo dentro de []. Paso 2: print(columnas) para ver la lista. Paso 3: print(len(columnas)) para ver cuántos hay.',
+   sintaxis:'columnas = ["edad", "ciudad", "plan"]\nprint(columnas)\nprint(len(columnas))',
+   solucion:'columnas = ["edad", "ciudad", "plan"]\nprint(columnas)\nprint(len(columnas))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 2: Cargar datos ===== */
+{id:'m2',nivel:'Fundamentos',titulo:'Cargar y explorar datos',
+ meta:'Tu primer contacto con una tabla de datos: ver las primeras filas, contar columnas y detectar problemas.',
+ bloques:[
+  {t:'p',html:'En data science todo empieza con datos. Imagina una <b>hoja de Excel</b> con filas (cada fila es un cliente) y columnas (cada columna es una información: edad, ciudad, plan...). En Python, esa hoja se llama <b>DataFrame</b>.'},
+  {t:'nota',html:'<b>¿Qué es un DataFrame?</b> Es exactamente como una tabla de Excel o Google Sheets, pero dentro de Python. Tiene filas (registros) y columnas (campos). La librería que lo maneja se llama <b>pandas</b> — no el animal, sino una herramienta de Python para trabajar con tablas de datos.'},
+  {t:'p',html:'En este curso ya tienes una tabla lista para usar: se llama <code class="en-linea">clientes</code>. Tiene 150 filas (150 clientes de un servicio de suscripción) y 8 columnas con su información.'},
+  {t:'nota',html:'<b>En la vida real</b> cargarías datos de un archivo así:<br><code class="en-linea">df = pd.read_csv("archivo.csv")</code> para archivos CSV<br><code class="en-linea">df = pd.read_excel("archivo.xlsx")</code> para archivos Excel<br>Aquí los datos ya están cargados para que te enfoques en aprender a explorarlos.'},
+  {t:'h',txt:'Paso 1: Ver las primeras filas'},
+  {t:'p',html:'Lo primero que haces cuando recibes datos es mirarlos. <code class="en-linea">head()</code> te muestra las primeras 5 filas para que veas cómo se ven.'},
+  {t:'codigo',titulo:'head() — "Déjame ver las primeras filas"',ejecutable:true,py:'# head() muestra las primeras 5 filas de tu tabla\n# Es lo primero que siempre haces con datos nuevos\nprint(clientes.head())'},
+  {t:'h',txt:'Paso 2: ¿Cuántas filas y columnas tiene?'},
+  {t:'codigo',titulo:'shape — "¿Qué tan grande es mi tabla?"',ejecutable:true,py:'# shape te dice (filas, columnas)\n# Es como preguntar: ¿cuántas filas y cuántas columnas tiene mi Excel?\nprint("Tamaño de la tabla:", clientes.shape)\nprint("Número de filas (clientes):", clientes.shape[0])    # El primer número\nprint("Número de columnas (campos):", clientes.shape[1])   # El segundo número'},
+  {t:'h',txt:'Paso 3: ¿Qué tipo de dato tiene cada columna?'},
+  {t:'p',html:'Algunas columnas tienen números (edad, gasto), otras tienen texto (ciudad, plan). Es importante saber qué tipo tiene cada una porque eso determina qué puedes hacer con ella.'},
+  {t:'codigo',titulo:'dtypes — "¿Qué tipo de dato tiene cada columna?"',ejecutable:true,py:'# dtypes te dice el tipo de cada columna\n# int64 = número entero\n# float64 = número con decimales\n# object = texto\nprint(clientes.dtypes)'},
+  {t:'h',txt:'Paso 4: El resumen completo'},
+  {t:'codigo',titulo:'info() — "Cuéntame todo sobre esta tabla"',ejecutable:true,py:'# info() es el resumen completo: columnas, tipos, y si hay datos faltantes\n# Si una columna tiene menos de 150 "non-null", tiene datos vacíos\nprint(clientes.info())'},
+  {t:'nota',html:'<b>¿Qué son los "non-null"?</b> Si una columna dice "148 non-null" en vez de "150 non-null", significa que 2 celdas están vacías (como celdas vacías en Excel). Esos datos faltantes se llaman <b>NaN</b>. En el próximo módulo aprenderemos a arreglarlos.'},
+  {t:'h',txt:'Bonus: Ver más cosas'},
+  {t:'codigo',titulo:'tail() y sample() — ver otras filas',ejecutable:true,py:'# tail() = las últimas filas (lo opuesto de head)\nprint("=== Últimas 3 filas ===")\nprint(clientes.tail(3))\n\n# sample() = filas al azar (como sacar 3 papelitos de una bolsa)\nprint("\\n=== 3 filas al azar ===")\nprint(clientes.sample(3))'},
+ ],
+ quiz:[
+  {p:'¿Qué es un DataFrame?',ops:['Un tipo de archivo de Excel','Una tabla de datos dentro de Python (como una hoja de Excel)','Un programa para hacer gráficos','Un tipo de base de datos'],ok:1,exp:'Un DataFrame es como una hoja de Excel dentro de Python: tiene filas y columnas. Lo manejas con la librería pandas.'},
+  {p:'Si clientes.shape dice (150, 8), ¿qué significa?',ops:['150 columnas y 8 filas','8 tablas con 150 datos cada una','150 filas (clientes) y 8 columnas (campos de información)','Un error'],ok:2,exp:'shape te da (filas, columnas). Así que tenemos 150 clientes (filas) y 8 campos de información por cada uno (columnas).'},
+ ],
+ ejercicios:[
+  {id:'dsm2e1',consigna:'Muestra las primeras 8 filas del dataset clientes.',
+   pista:'head() acepta un número dentro de los paréntesis. Si pones head(8) te muestra 8 filas en vez de las 5 que muestra por defecto.',
+   sintaxis:'print(clientes.head(8))',
+   solucion:'print(clientes.head(8))',inicial:''},
+  {id:'dsm2e2',consigna:'Muestra la lista de nombres de las columnas del dataset clientes.',
+   pista:'Escribe: print(list(clientes.columns)) — ".columns" te da los nombres y "list()" los convierte en una lista legible.',
+   sintaxis:'print(list(clientes.columns))',
+   solucion:'print(list(clientes.columns))',inicial:''},
+  {id:'dsm2e3',consigna:'Muestra cuántos valores nulos (vacíos) hay en cada columna del dataset.',
+   pista:'Escribe: print(clientes.isna().sum()) — ".isna()" detecta los vacíos y ".sum()" los cuenta por columna.',
+   sintaxis:'print(clientes.isna().sum())',
+   solucion:'print(clientes.isna().sum())',inicial:''},
+ ]
+},
+/* ===== MÓDULO 3: Limpiar datos ===== */
+{id:'m3',nivel:'Fundamentos',titulo:'Limpiar datos',
+ meta:'Datos vacíos, duplicados y tipos equivocados: los problemas más comunes y cómo arreglarlos.',
+ bloques:[
+  {t:'p',html:'Imagina que recibes una hoja de Excel donde algunas celdas están vacías, hay filas repetidas, y una columna que debería tener números tiene texto. Eso pasa siempre con datos reales. Antes de analizar, hay que <b>limpiar</b>.'},
+  {t:'nota',html:'<b>Dato importante:</b> Los profesionales de datos pasan casi el 60% de su tiempo limpiando datos. No es la parte más emocionante, pero es la más importante. Si tus datos están sucios, tus resultados serán incorrectos.'},
+  {t:'h',txt:'Problema 1: Celdas vacías (nulos)'},
+  {t:'p',html:'Una celda vacía en la tabla se llama <b>NaN</b> (Not a Number = no es un número). Es como cuando en un formulario alguien no llena un campo. Python necesita que le digas qué hacer con esos espacios vacíos.'},
+  {t:'codigo',titulo:'Paso 1: Encontrar los vacíos',ejecutable:true,py:'# isna() detecta las celdas vacías\n# sum() cuenta cuántas hay por columna\nprint("Celdas vacías por columna:")\nprint(clientes.isna().sum())\n\n# Total de celdas vacías en toda la tabla\ntotal = clientes.isna().sum().sum()\nprint(f"\\nTotal de celdas vacías: {total}")'},
+  {t:'p',html:'¿Qué hacemos con las celdas vacías? La opción más común es rellenarlas con un valor razonable. Por ejemplo, si falta la satisfacción de un cliente, podemos poner el valor más típico (la mediana).'},
+  {t:'nota',html:'<b>¿Qué es la mediana?</b> Si ordenas todos los números de menor a mayor, la mediana es el que queda en el medio. Es mejor que el promedio (media) porque no se distorsiona con valores extremos. Ejemplo: en [1, 2, 3, 4, 100], el promedio es 22 (engañoso), pero la mediana es 3 (más representativo).'},
+  {t:'codigo',titulo:'Paso 2: Rellenar los vacíos con fillna()',ejecutable:true,py:'# IMPORTANTE: siempre trabajamos sobre una copia\n# para no dañar los datos originales\ncopia = clientes.copy()\n\n# Rellenar satisfaccion con la mediana (el valor del medio)\nmediana_sat = copia["satisfaccion"].median()   # Calculamos la mediana\nprint(f"Mediana de satisfacción: {mediana_sat}")\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(mediana_sat)  # Rellenamos\n\n# Rellenar gasto_mensual con la media (el promedio)\nmedia_gasto = copia["gasto_mensual"].mean()    # Calculamos la media\nprint(f"Media de gasto: {media_gasto:.2f}")\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(media_gasto)  # Rellenamos\n\n# Verificar que ya no hay vacíos\nprint("\\nVacíos después de limpiar:")\nprint(copia.isna().sum())'},
+  {t:'h',txt:'Problema 2: Filas repetidas (duplicados)'},
+  {t:'p',html:'A veces un mismo registro aparece dos veces (alguien lo ingresó doble, o el sistema falló). Necesitamos detectar y eliminar esos duplicados.'},
+  {t:'codigo',titulo:'Detectar y eliminar duplicados',ejecutable:true,py:'# Creamos un ejemplo con duplicados para que se vea claro\nejemplo = pd.DataFrame({\n    "nombre": ["Ana", "Bea", "Ana", "Caro", "Bea"],\n    "edad":   [25,    30,    25,    28,     30]\n})\nprint("Tabla original:")\nprint(ejemplo)\n\n# duplicated() marca True las filas repetidas\nprint(f"\\n¿Cuántas filas están repetidas? {ejemplo.duplicated().sum()}")\n\n# drop_duplicates() elimina las repetidas\nsin_dup = ejemplo.drop_duplicates()\nprint(f"\\nTabla sin duplicados:")\nprint(sin_dup)'},
+  {t:'h',txt:'Problema 3: Tipos de dato equivocados'},
+  {t:'p',html:'La columna "cancelado" tiene 0 y 1, pero Python la trata como número. En realidad es un Sí/No (True/False). Podemos convertirla al tipo correcto con <code class="en-linea">astype()</code>.'},
+  {t:'codigo',titulo:'Cambiar tipos con astype()',ejecutable:true,py:'copia = clientes.copy()\n\n# Vemos qué tipo tiene "cancelado"\nprint("Tipo original:", copia["cancelado"].dtype)  # int64 (número)\n\n# Lo convertimos a bool (verdadero/falso)\ncopia["cancelado"] = copia["cancelado"].astype(bool)\nprint("Tipo nuevo:", copia["cancelado"].dtype)     # bool\n\n# Ahora se ve como True/False en vez de 1/0\nprint("\\nAsí se ve ahora:")\nprint(copia[["edad", "cancelado"]].head())'},
+ ],
+ quiz:[
+  {p:'¿Qué hace fillna(0)?',ops:['Elimina las filas que tienen celdas vacías','Rellena las celdas vacías con el valor 0','Cuenta cuántas celdas vacías hay','Marca las celdas vacías con color rojo'],ok:1,exp:'fillna() rellena las celdas vacías (NaN) con el valor que le pases dentro de los paréntesis. fillna(0) las rellena con cero.'},
+  {p:'¿Por qué es mejor rellenar con la mediana que con el promedio?',ops:['Porque la mediana es siempre más grande','Porque la mediana no se distorsiona con valores extremos','Porque el promedio siempre es incorrecto','No hay diferencia'],ok:1,exp:'Si tienes los valores [1, 2, 3, 4, 100], el promedio es 22 (inflado por el 100), pero la mediana es 3 (el valor del medio, más representativo).'},
+ ],
+ ejercicios:[
+  {id:'dsm3e1',consigna:'Haz una copia del dataset clientes. Rellena los nulos de "gasto_mensual" con 0 y los de "satisfaccion" con 5. Muestra cuántos nulos quedan.',
+   pista:'Paso 1: copia = clientes.copy() — Paso 2: copia["gasto_mensual"] = copia["gasto_mensual"].fillna(0) — Paso 3: haz lo mismo con "satisfaccion" pero usando 5 — Paso 4: print(copia.isna().sum())',
+   sintaxis:'copia = clientes.copy()\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(0)\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(5)\nprint(copia.isna().sum())',
+   solucion:'copia = clientes.copy()\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(0)\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(5)\nprint(copia.isna().sum())',inicial:''},
+  {id:'dsm3e2',consigna:'Muestra cuántas filas tienen la columna "cancelado" igual a 1 (clientes que cancelaron).',
+   pista:'Paso 1: filtra con clientes[clientes["cancelado"] == 1] — esto te da solo las filas donde cancelado es 1. Paso 2: usa len() para contar cuántas filas hay.',
+   sintaxis:'cancelaron = clientes[clientes["cancelado"] == 1]\nprint(len(cancelaron))',
+   solucion:'cancelaron = clientes[clientes["cancelado"] == 1]\nprint(len(cancelaron))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 4: EDA ===== */
+{id:'m4',nivel:'Fundamentos',titulo:'Explorar datos (EDA)',
+ meta:'Hacerle preguntas a tus datos: ¿cuántos hay? ¿cómo se comparan? ¿hay patrones?',
+ bloques:[
+  {t:'p',html:'<b>EDA</b> significa "Explorar los datos antes de hacer cualquier otra cosa". Piensa en ello como ser detective: antes de sacar conclusiones, primero miras las pistas. Las preguntas clave son: ¿cuántos hay de cada tipo? ¿los grupos se comportan diferente? ¿hay algo raro?'},
+  {t:'nota',html:'<b>Regla de oro:</b> Nunca saltes directo a hacer modelos o predicciones. Primero entiende tus datos. Un buen EDA te ahorra horas de trabajo después.'},
+  {t:'h',txt:'Pregunta 1: ¿Cómo se ven los números en general?'},
+  {t:'p',html:'<code class="en-linea">describe()</code> te da un resumen estadístico de todas las columnas numéricas: cuántos datos hay, el promedio, el mínimo, el máximo, y más.'},
+  {t:'codigo',titulo:'describe() — "Dame un resumen de los números"',ejecutable:true,py:'# describe() calcula automáticamente:\n# count = cuántos datos hay\n# mean = promedio (media)\n# std = qué tan dispersos están\n# min = el valor más bajo\n# 25%, 50%, 75% = valores en esas posiciones\n# max = el valor más alto\nprint(clientes.describe().round(2))'},
+  {t:'h',txt:'Pregunta 2: ¿Cuántos hay de cada tipo?'},
+  {t:'p',html:'Para columnas con categorías (como "plan" o "ciudad"), queremos saber cuántos hay en cada categoría. <code class="en-linea">value_counts()</code> cuenta y ordena de mayor a menor.'},
+  {t:'codigo',titulo:'value_counts() — "¿Cuántos hay de cada uno?"',ejecutable:true,py:'# ¿Cuántos clientes hay con cada plan?\nprint("=== Clientes por plan ===")\nprint(clientes["plan"].value_counts())\n\n# ¿Cuántos clientes hay en cada ciudad?\nprint("\\n=== Clientes por ciudad ===")\nprint(clientes["ciudad"].value_counts())'},
+  {t:'h',txt:'Pregunta 3: ¿Hay relación entre dos categorías?'},
+  {t:'p',html:'Una <b>tabla cruzada</b> es como cruzar dos preguntas: "De los clientes con plan básico, ¿cuántos cancelaron?". Combina dos columnas categóricas en una tabla.'},
+  {t:'codigo',titulo:'crosstab() — "Cruzar dos preguntas"',ejecutable:true,py:'# ¿Cuántos cancelaron en cada tipo de plan?\ntabla = pd.crosstab(clientes["plan"], clientes["cancelado"])\ntabla.columns = ["Sigue activo", "Canceló"]  # Renombramos para que se entienda\nprint(tabla)'},
+  {t:'h',txt:'Pregunta 4: ¿Los grupos se comportan diferente?'},
+  {t:'p',html:'<code class="en-linea">groupby()</code> agrupa los datos por una categoría y calcula algo para cada grupo. Es como decir: "Separa los clientes por plan y dime el gasto promedio de cada grupo".'},
+  {t:'codigo',titulo:'groupby() — "Compara los grupos"',ejecutable:true,py:'# Agrupar por plan y calcular el promedio de gasto y satisfacción\nresumen = clientes.groupby("plan")[["gasto_mensual", "satisfaccion"]].mean().round(2)\nprint("Promedio por tipo de plan:")\nprint(resumen)'},
+ ],
+ quiz:[
+  {p:'¿Qué hace value_counts()?',ops:['Calcula el promedio de una columna','Cuenta cuántas veces aparece cada valor en una columna y ordena de mayor a menor','Elimina los valores repetidos','Muestra las primeras filas'],ok:1,exp:'value_counts() cuenta las repeticiones de cada valor. Si la columna "plan" tiene 68 veces "basico", 52 veces "pro" y 30 veces "premium", te lo muestra ordenado.'},
+  {p:'¿Para qué sirve groupby()?',ops:['Para eliminar grupos de datos','Para separar los datos en grupos y calcular algo para cada grupo (como el promedio)','Para crear nuevas columnas','Para ordenar la tabla'],ok:1,exp:'groupby("plan") separa los datos en grupos (básico, pro, premium) y luego puedes calcular cosas como el promedio, la suma o el conteo de cada grupo.'},
+ ],
+ ejercicios:[
+  {id:'dsm4e1',consigna:'Muestra cuántos clientes hay en cada ciudad, ordenados de mayor a menor.',
+   pista:'Escribe: print(clientes["ciudad"].value_counts()) — value_counts() ya ordena de mayor a menor automáticamente.',
+   sintaxis:'print(clientes["ciudad"].value_counts())',
+   solucion:'print(clientes["ciudad"].value_counts())',inicial:''},
+  {id:'dsm4e2',consigna:'Calcula el gasto mensual promedio por ciudad. Redondea a 2 decimales.',
+   pista:'Escribe: print(clientes.groupby("ciudad")["gasto_mensual"].mean().round(2)) — groupby separa por ciudad, ["gasto_mensual"] elige la columna, .mean() calcula el promedio, .round(2) redondea.',
+   sintaxis:'print(clientes.groupby("ciudad")["gasto_mensual"].mean().round(2))',
+   solucion:'print(clientes.groupby("ciudad")["gasto_mensual"].mean().round(2))',inicial:''},
+  {id:'dsm4e3',consigna:'Crea una tabla cruzada entre "ciudad" y "plan". Muéstrala.',
+   pista:'Escribe: print(pd.crosstab(clientes["ciudad"], clientes["plan"])) — crosstab cruza dos columnas categóricas.',
+   sintaxis:'print(pd.crosstab(clientes["ciudad"], clientes["plan"]))',
+   solucion:'print(pd.crosstab(clientes["ciudad"], clientes["plan"]))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 5: Visualizar ===== */
+{id:'m5',nivel:'Visualización',titulo:'Visualizar datos',
+ meta:'Hacer gráficos para contar historias con datos: barras, histogramas, puntos y cajas.',
+ bloques:[
+  {t:'p',html:'Un gráfico vale más que mil filas de números. Cuando muestras un gráfico, la gente entiende el mensaje en segundos. <b>matplotlib</b> es la librería estándar de Python para hacer gráficos.'},
+  {t:'nota',html:'<b>Importante:</b> Al final de cada gráfico usamos <code class="en-linea">mostrar()</code> para que aparezca en la página. Si se te olvida, el gráfico no se mostrará.'},
+  {t:'h',txt:'Gráfico de barras: comparar cantidades'},
+  {t:'p',html:'Un <b>gráfico de barras</b> compara cantidades entre categorías. Ejemplo: ¿qué ciudad tiene más clientes?'},
+  {t:'codigo',titulo:'Barras — "¿Cuántos hay de cada uno?"',ejecutable:true,py:'# Paso 1: Contar cuántos hay de cada ciudad\nconteo = clientes["ciudad"].value_counts()\n\n# Paso 2: Crear el gráfico\nplt.figure(figsize=(7, 3.5))                    # Tamaño del gráfico\nplt.bar(conteo.index, conteo.values, color="#D81B7E")  # Barras\nplt.title("Clientes por ciudad")                 # Título\nplt.ylabel("Cantidad")                           # Etiqueta eje Y\nplt.tight_layout()                               # Que no se corte nada\nmostrar()                                        # ¡Mostrar el gráfico!'},
+  {t:'h',txt:'Histograma: ver cómo se distribuyen los números'},
+  {t:'p',html:'Un <b>histograma</b> responde: "¿la mayoría de los clientes tienen 20 años o 50?". Divide los valores en rangos y cuenta cuántos caen en cada rango.'},
+  {t:'codigo',titulo:'Histograma — "¿Cómo se reparten las edades?"',ejecutable:true,py:'plt.figure(figsize=(7, 3.5))\n# bins=15 divide las edades en 15 rangos\nplt.hist(clientes["edad"].dropna(), bins=15, color="#FF5FA2", edgecolor="white")\nplt.title("Distribución de edades")\nplt.xlabel("Edad")           # Etiqueta eje X\nplt.ylabel("Frecuencia")     # Etiqueta eje Y (cuántos hay en cada rango)\nplt.tight_layout()\nmostrar()'},
+  {t:'h',txt:'Scatter plot: ver si dos cosas van juntas'},
+  {t:'p',html:'Un <b>scatter plot</b> (gráfico de puntos) pone un punto por cada persona. Cada punto tiene dos coordenadas: una variable en el eje X y otra en el eje Y. Sirve para ver si hay relación entre dos números.'},
+  {t:'codigo',titulo:'Scatter — "¿Más meses activo = más gasto?"',ejecutable:true,py:'# Quitamos los que tienen gasto vacío\nlimpio = clientes.dropna(subset=["gasto_mensual"])\n\nplt.figure(figsize=(7, 3.5))\nplt.scatter(limpio["meses_activo"], limpio["gasto_mensual"],\n            alpha=0.5, color="#B88A1F", s=30)   # alpha = transparencia\nplt.title("Meses activo vs Gasto mensual")\nplt.xlabel("Meses activo")\nplt.ylabel("Gasto mensual (S/)")\nplt.tight_layout()\nmostrar()'},
+  {t:'h',txt:'Boxplot: comparar distribuciones entre grupos'},
+  {t:'p',html:'Un <b>boxplot</b> (diagrama de caja) muestra en una sola imagen: el valor mínimo, el valor del medio (mediana), y el máximo. La caja muestra dónde está la mayoría de los datos. Los puntos fuera de la caja son valores raros (outliers).'},
+  {t:'codigo',titulo:'Boxplot — "¿Quién gasta más según su plan?"',ejecutable:true,py:'# Separar los gastos por plan\ndatos_por_plan = [\n    clientes[clientes["plan"]=="basico"]["gasto_mensual"].dropna(),\n    clientes[clientes["plan"]=="pro"]["gasto_mensual"].dropna(),\n    clientes[clientes["plan"]=="premium"]["gasto_mensual"].dropna()\n]\n\nplt.figure(figsize=(7, 3.5))\nplt.boxplot(datos_por_plan, labels=["Básico", "Pro", "Premium"],\n            patch_artist=True,\n            boxprops=dict(facecolor="#FFF2F8", edgecolor="#D81B7E"),\n            medianprops=dict(color="#D81B7E", linewidth=2))\nplt.title("Gasto mensual por plan")\nplt.ylabel("Gasto (S/)")\nplt.tight_layout()\nmostrar()'},
+  {t:'nota',html:'<b>Regla de oro para gráficos:</b> Siempre pon título, etiquetas en los ejes, y mantén todo simple. Si alguien no entiende tu gráfico en 5 segundos, necesita simplificarse.'},
+ ],
+ quiz:[
+  {p:'¿Qué tipo de gráfico usas para ver cómo se reparten las edades de los clientes?',ops:['Gráfico de barras','Histograma','Gráfico de líneas','Tabla cruzada'],ok:1,exp:'El histograma divide los valores en rangos y muestra cuántos caen en cada rango. Es la forma estándar de ver cómo se distribuye una variable numérica.'},
+  {p:'¿Para qué sirve un boxplot?',ops:['Para ver tendencias en el tiempo','Para comparar cómo se distribuye un número en diferentes grupos','Para mostrar porcentajes','Para contar frecuencias'],ok:1,exp:'El boxplot te muestra la mediana, dónde está la mayoría de los datos, y los valores raros. Es ideal para comparar grupos.'},
+ ],
+ ejercicios:[
+  {id:'dsm5e1',consigna:'Haz un histograma del gasto_mensual (sin nulos) con 20 bins y color "#1A8F6A". Ponle título "Distribución del gasto mensual".',
+   pista:'Paso 1: plt.figure(figsize=(7, 3.5)) — Paso 2: plt.hist(clientes["gasto_mensual"].dropna(), bins=20, color="#1A8F6A", edgecolor="white") — Paso 3: plt.title("Distribución del gasto mensual") — Paso 4: mostrar()',
+   sintaxis:'plt.figure(figsize=(7, 3.5))\nplt.hist(clientes["gasto_mensual"].dropna(), bins=20, color="#1A8F6A", edgecolor="white")\nplt.title("Distribución del gasto mensual")\nmostrar()',
+   solucion:'plt.figure(figsize=(7, 3.5))\nplt.hist(clientes["gasto_mensual"].dropna(), bins=20, color="#1A8F6A", edgecolor="white")\nplt.title("Distribución del gasto mensual")\nplt.xlabel("Gasto (S/)")\nplt.ylabel("Frecuencia")\nplt.tight_layout()\nmostrar()',inicial:''},
+  {id:'dsm5e2',consigna:'Haz un gráfico de barras horizontal que muestre el gasto promedio por plan. Usa plt.barh().',
+   pista:'Paso 1: promedio = clientes.groupby("plan")["gasto_mensual"].mean() — Paso 2: plt.figure(figsize=(7, 3)) — Paso 3: plt.barh(promedio.index, promedio.values, color="#D81B7E") — Paso 4: plt.title("Gasto promedio por plan") — Paso 5: mostrar()',
+   sintaxis:'promedio = clientes.groupby("plan")["gasto_mensual"].mean()\nplt.figure(figsize=(7, 3))\nplt.barh(promedio.index, promedio.values, color="#D81B7E")\nplt.title("Gasto promedio por plan")\nmostrar()',
+   solucion:'promedio = clientes.groupby("plan")["gasto_mensual"].mean()\nplt.figure(figsize=(7, 3))\nplt.barh(promedio.index, promedio.values, color="#D81B7E")\nplt.title("Gasto promedio por plan")\nplt.xlabel("Gasto promedio (S/)")\nplt.tight_layout()\nmostrar()',inicial:''},
+ ]
+},
+/* ===== MÓDULO 6: Estadística descriptiva ===== */
+{id:'m6',nivel:'Estadística',titulo:'Estadística descriptiva',
+ meta:'Resumir tus datos con unos pocos números: promedio, mediana, dispersión y valores raros.',
+ bloques:[
+  {t:'p',html:'La estadística descriptiva responde una pregunta simple: <b>"¿Cómo puedo resumir miles de datos en unos pocos números?"</b>. Es como cuando alguien te pregunta "¿Cuánto ganan los clientes?" y no puedes leer las 150 filas — necesitas un resumen.'},
+  {t:'h',txt:'¿Cuál es el valor típico? (Tendencia central)'},
+  {t:'p',html:'Hay tres formas de decir cuál es el valor "típico" de un grupo de números:'},
+  {t:'lista',items:['<b>Media (promedio):</b> Sumar todo y dividir entre cuántos son. Fácil de entender, pero se distorsiona con valores extremos.','<b>Mediana:</b> El valor que queda en el medio al ordenar de menor a mayor. No le afectan los extremos.','<b>Moda:</b> El valor que más se repite.']},
+  {t:'codigo',titulo:'Media, mediana y moda — tres formas de decir "el valor típico"',ejecutable:true,py:'gasto = clientes["gasto_mensual"].dropna()  # Quitamos vacíos\n\nprint(f"Media (promedio):  {gasto.mean():.2f}")  # Suma total / cantidad\nprint(f"Mediana (el del medio): {gasto.median():.2f}")  # El valor central\nprint(f"Moda (el más repetido):  {gasto.mode().values[0]:.2f}")  # El más frecuente\n\n# Si la media es mayor que la mediana, hay valores altos que "jalan" el promedio\nif gasto.mean() > gasto.median():\n    print("\\n→ La media es mayor que la mediana.")\n    print("  Eso sugiere que hay algunos gastos altos que inflan el promedio.")'},
+  {t:'h',txt:'¿Qué tan dispersos están? (Dispersión)'},
+  {t:'p',html:'No basta con saber el promedio. Si el promedio de gasto es S/85, ¿todos gastan cerca de 85 o hay unos que gastan 10 y otros 200? La <b>desviación estándar</b> te dice qué tan dispersos están.'},
+  {t:'nota',html:'<b>Desviación estándar en palabras simples:</b> Si es <b>baja</b>, casi todos están cerca del promedio (datos concentrados). Si es <b>alta</b>, los datos están muy repartidos (hay mucha variedad).'},
+  {t:'codigo',titulo:'¿Qué tan repartidos están los datos?',ejecutable:true,py:'gasto = clientes["gasto_mensual"].dropna()\n\nprint(f"Desviación estándar: {gasto.std():.2f}")  # Qué tan dispersos\nprint(f"Valor más bajo:  {gasto.min():.2f}")\nprint(f"Valor más alto:  {gasto.max():.2f}")\nprint(f"Rango (max - min): {gasto.max() - gasto.min():.2f}")'},
+  {t:'h',txt:'¿Hay valores raros? (Outliers)'},
+  {t:'p',html:'Un <b>outlier</b> es un valor que se aleja mucho del resto. Imagina que todos gastan entre S/50 y S/150, pero un cliente gasta S/500. Ese es un outlier. Pueden ser errores o casos reales especiales.'},
+  {t:'codigo',titulo:'Detectar outliers con el método IQR',ejecutable:true,py:'gasto = clientes["gasto_mensual"].dropna()\n\n# IQR = Rango Intercuartil = diferencia entre el 75% y el 25%\nQ1 = gasto.quantile(0.25)   # 25% de los datos está por debajo de este valor\nQ3 = gasto.quantile(0.75)   # 75% de los datos está por debajo de este valor\nIQR = Q3 - Q1               # La "zona central" donde está la mayoría\n\n# Los límites: todo lo que esté fuera es un outlier\nlimite_bajo = Q1 - 1.5 * IQR\nlimite_alto = Q3 + 1.5 * IQR\n\nprint(f"Rango normal: [{limite_bajo:.2f}, {limite_alto:.2f}]")\n\n# Buscar los que están fuera del rango\noutliers = gasto[(gasto < limite_bajo) | (gasto > limite_alto)]\nprint(f"Outliers encontrados: {len(outliers)}")\nif len(outliers) > 0:\n    print("Valores:", outliers.values)'},
+ ],
+ quiz:[
+  {p:'Si tienes los datos [2, 3, 4, 5, 100], ¿cuál es más representativo del grupo?',ops:['La media (promedio = 22.8)','La mediana (valor del medio = 4)','La moda','No se puede saber'],ok:1,exp:'La media es 22.8 (inflada por el 100), pero la mediana es 4, que representa mucho mejor al grupo. Cuando hay valores extremos, la mediana es más confiable.'},
+  {p:'¿Qué es un outlier?',ops:['Un dato que falta','Un dato repetido','Un dato que se aleja mucho del resto de los valores','La mediana'],ok:2,exp:'Un outlier es un valor inusualmente alto o bajo. Puede ser un error de ingreso o un caso especial real.'},
+ ],
+ ejercicios:[
+  {id:'dsm6e1',consigna:'Calcula la media, mediana y desviación estándar de la columna "edad". Muestra los tres valores redondeados a 1 decimal.',
+   pista:'Escribe: edad = clientes["edad"], luego usa edad.mean(), edad.median() y edad.std(). Usa f"...{valor:.1f}" para redondear.',
+   sintaxis:'edad = clientes["edad"]\nprint(f"Media: {edad.mean():.1f}")\nprint(f"Mediana: {edad.median():.1f}")\nprint(f"Desv: {edad.std():.1f}")',
+   solucion:'edad = clientes["edad"]\nprint(f"Media: {edad.mean():.1f}")\nprint(f"Mediana: {edad.median():.1f}")\nprint(f"Desv: {edad.std():.1f}")',inicial:''},
+  {id:'dsm6e2',consigna:'Muestra los percentiles 10, 25, 50, 75 y 90 del gasto_mensual.',
+   pista:'Escribe: print(clientes["gasto_mensual"].dropna().quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(2)) — quantile acepta una lista de percentiles como decimales.',
+   sintaxis:'print(clientes["gasto_mensual"].dropna().quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(2))',
+   solucion:'print(clientes["gasto_mensual"].dropna().quantile([0.1, 0.25, 0.5, 0.75, 0.9]).round(2))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 7: Probabilidad ===== */
+{id:'m7',nivel:'Estadística',titulo:'Probabilidad',
+ meta:'¿Qué tan probable es que algo pase? Aprende a calcularlo con tus datos.',
+ bloques:[
+  {t:'p',html:'La <b>probabilidad</b> responde preguntas como: "¿Qué tan probable es que un cliente cancele?" o "¿Qué chance hay de que sea de Lima?". Es un número entre 0 (imposible) y 1 (seguro). Un 0.3 significa 30% de probabilidad.'},
+  {t:'nota',html:'<b>Fórmula más simple del mundo:</b><br>Probabilidad = lo que quiero contar ÷ el total<br><br>Ejemplo: Si 42 de 150 clientes cancelaron → P(cancelar) = 42/150 = 0.28 = 28%'},
+  {t:'h',txt:'Probabilidad básica: contar y dividir'},
+  {t:'codigo',titulo:'¿Qué probabilidad tiene de cancelar?',ejecutable:true,py:'total = len(clientes)                              # Total de clientes\ncancelaron = len(clientes[clientes["cancelado"] == 1])  # Los que cancelaron\n\n# Probabilidad = los que cancelaron / total\nprob_cancelar = cancelaron / total\nprint(f"Cancelaron: {cancelaron} de {total}")\nprint(f"Probabilidad de cancelar: {prob_cancelar:.3f} ({prob_cancelar*100:.1f}%)")\nprint(f"Probabilidad de NO cancelar: {1 - prob_cancelar:.3f} ({(1-prob_cancelar)*100:.1f}%)")\n\n# Probabilidad de ser premium\npremium = len(clientes[clientes["plan"] == "premium"])\nprint(f"\\nProbabilidad de ser premium: {premium/total:.3f} ({premium/total*100:.1f}%)")'},
+  {t:'h',txt:'Probabilidad condicional: "dado que..."'},
+  {t:'p',html:'La probabilidad <b>condicional</b> agrega una condición: "Dado que el cliente tiene plan básico, ¿qué probabilidad tiene de cancelar?". Es como filtrar primero y luego calcular.'},
+  {t:'codigo',titulo:'¿Qué plan cancela más?',ejecutable:true,py:'# Para cada plan: filtrar ese grupo y calcular la probabilidad\nfor plan in ["basico", "pro", "premium"]:\n    grupo = clientes[clientes["plan"] == plan]        # Solo los de este plan\n    cancel = len(grupo[grupo["cancelado"] == 1])      # De esos, cuántos cancelaron\n    prob = cancel / len(grupo)                         # Probabilidad\n    print(f"P(cancelar | plan {plan:>7s}) = {cancel}/{len(grupo)} = {prob:.3f} ({prob*100:.1f}%)")'},
+  {t:'h',txt:'La ley de los grandes números: más datos = mejor estimación'},
+  {t:'p',html:'Si lanzas una moneda 10 veces, puedes obtener 7 caras (70%). Pero si la lanzas 10,000 veces, te acercarás mucho al 50%. Eso es la <b>ley de los grandes números</b>: mientras más datos tienes, más confiable es tu estimación.'},
+  {t:'codigo',titulo:'Simulación: lanzar un dado miles de veces',ejecutable:true,py:'# Un dado justo debería promediar 3.5 (el promedio de 1,2,3,4,5,6)\nfor n in [10, 100, 1000, 10000, 100000]:\n    lanzamientos = np.random.randint(1, 7, n)   # Lanzar un dado n veces\n    promedio = lanzamientos.mean()                # Calcular el promedio\n    print(f"Con {n:>6d} lanzamientos: promedio = {promedio:.4f}  (esperado: 3.5000)")\n\nprint("\\n→ Mientras más lanzamientos, más cerca del 3.5. ¡Eso es la ley!")'},
+ ],
+ quiz:[
+  {p:'Si P(cancelar) = 0.3, ¿cuánto es P(no cancelar)?',ops:['0.3','0.7','0.03','No se puede saber'],ok:1,exp:'La probabilidad de que NO pase algo es 1 menos la probabilidad de que sí pase. P(no cancelar) = 1 - 0.3 = 0.7 (70%).'},
+  {p:'¿Qué dice la ley de los grandes números?',ops:['Que necesitas millones de datos siempre','Que mientras más datos tienes, tu estimación se acerca más al valor real','Que la probabilidad siempre es 0.5','Que los datos grandes siempre son mejores'],ok:1,exp:'Con pocos datos puedes tener resultados engañosos. Con muchos datos, el promedio se estabiliza y se acerca al valor verdadero.'},
+ ],
+ ejercicios:[
+  {id:'dsm7e1',consigna:'Calcula la probabilidad de que un cliente sea de Lima Y tenga plan premium. Muestra el resultado como porcentaje con 1 decimal.',
+   pista:'Paso 1: filtra con dos condiciones usando & → clientes[(clientes["ciudad"]=="Lima") & (clientes["plan"]=="premium")]. Paso 2: cuenta con len(). Paso 3: divide entre el total len(clientes). Paso 4: multiplica por 100 para porcentaje.',
+   sintaxis:'ambos = len(clientes[(clientes["ciudad"]=="Lima") & (clientes["plan"]=="premium")])\nprob = ambos / len(clientes)\nprint(f"{prob*100:.1f}%")',
+   solucion:'ambos = len(clientes[(clientes["ciudad"]=="Lima") & (clientes["plan"]=="premium")])\nprob = ambos / len(clientes)\nprint(f"{prob*100:.1f}%")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 8: Distribuciones ===== */
+{id:'m8',nivel:'Estadística',titulo:'Distribuciones',
+ meta:'Las tres formas más comunes en que se reparten los datos: normal, binomial y Poisson.',
+ bloques:[
+  {t:'p',html:'Una <b>distribución</b> es la "forma" que tienen los datos cuando los graficas. Imagina que mides la estatura de 1000 personas: la mayoría estará en el medio (1.60-1.75m) y pocos serán muy bajitos o muy altos. Eso forma una campana — la distribución <b>normal</b>.'},
+  {t:'h',txt:'La distribución Normal (la campana)'},
+  {t:'p',html:'La distribución <b>normal</b> (o campana de Gauss) es la más famosa. Muchas cosas en la naturaleza siguen esta forma: estaturas, notas de examen, temperaturas. Se define con dos números: la <b>media</b> (el centro) y la <b>desviación estándar</b> (qué tan ancha es).'},
+  {t:'codigo',titulo:'Dibujando la campana de Gauss',ejecutable:true,py:'from scipy import stats\n\nmu = 85       # Media: el centro de la campana\nsigma = 35    # Desviación estándar: qué tan ancha es\n\n# Crear puntos para la curva\nx = np.linspace(mu - 4*sigma, mu + 4*sigma, 200)\ny = stats.norm.pdf(x, mu, sigma)   # La fórmula de la campana\n\nplt.figure(figsize=(7, 3.5))\nplt.plot(x, y, color="#D81B7E", linewidth=2)\nplt.fill_between(x, y, alpha=0.15, color="#FF5FA2")  # Rellenar con color suave\nplt.title("Distribución Normal (campana)")\nplt.xlabel("Valor")\nplt.ylabel("Densidad")\nplt.tight_layout()\nmostrar()'},
+  {t:'nota',html:'<b>La regla 68-95-99.7:</b><br>• El <b>68%</b> de los datos cae a 1 desviación de la media<br>• El <b>95%</b> cae a 2 desviaciones<br>• El <b>99.7%</b> cae a 3 desviaciones<br>Casi todo está dentro de 3 desviaciones de la media.'},
+  {t:'h',txt:'La distribución Binomial: éxitos y fracasos'},
+  {t:'p',html:'La <b>binomial</b> cuenta éxitos en intentos independientes. Ejemplo: si cada cliente tiene 28% de chance de cancelar, y miras 20 clientes, ¿cuántos cancelarán? Puede ser 3, o 7, o 5... la binomial te da la probabilidad de cada caso.'},
+  {t:'codigo',titulo:'¿Cuántos de 20 clientes cancelarán?',ejecutable:true,py:'from scipy import stats\n\nn = 20     # Número de clientes que miramos\np = 0.28   # Probabilidad de que cada uno cancele\n\n# Calcular la probabilidad para cada resultado posible (0 a 20)\nx = np.arange(0, n+1)\ny = stats.binom.pmf(x, n, p)  # Probabilidad de exactamente x cancelaciones\n\nplt.figure(figsize=(7, 3.5))\nplt.bar(x, y, color="#B88A1F", edgecolor="white")\nplt.title(f"De 20 clientes (28% de chance de cancelar), ¿cuántos cancelan?")\nplt.xlabel("Número que cancelan")\nplt.ylabel("Probabilidad")\nplt.tight_layout()\nmostrar()\n\n# Algunos cálculos útiles\nprint(f"Lo más probable: {n*p:.0f} cancelaciones")\nprint(f"P(exactamente 5 cancelen) = {stats.binom.pmf(5, n, p):.4f}")\nprint(f"P(8 o más cancelen) = {1 - stats.binom.cdf(7, n, p):.4f}")'},
+  {t:'h',txt:'La distribución Poisson: eventos raros'},
+  {t:'p',html:'La <b>Poisson</b> cuenta eventos poco frecuentes en un periodo. Ejemplo: ¿cuántos tickets de soporte abre un cliente por mes? La mayoría abre 0 o 1, algunos abren 3-4, y muy pocos abren 7+.'},
+  {t:'codigo',titulo:'Tickets de soporte: eventos raros',ejecutable:true,py:'from scipy import stats\n\n# Promedio de tickets por cliente\nlambda_val = clientes["soporte_tickets"].mean()\nprint(f"Promedio de tickets por cliente: {lambda_val:.2f}")\n\n# Graficar la distribución Poisson\nx = np.arange(0, 12)\ny = stats.poisson.pmf(x, lambda_val)\n\nplt.figure(figsize=(7, 3.5))\nplt.bar(x, y, color="#1A8F6A", edgecolor="white")\nplt.title(f"Distribución de tickets de soporte")\nplt.xlabel("Número de tickets")\nplt.ylabel("Probabilidad")\nplt.tight_layout()\nmostrar()'},
+ ],
+ quiz:[
+  {p:'¿Cuándo se usa la distribución binomial?',ops:['Para datos continuos como el peso','Cuando cuentas éxitos en varios intentos (ej: de 20 clientes, cuántos cancelan)','Para datos que siempre siguen una campana perfecta','Solo para datos muy grandes'],ok:1,exp:'La binomial cuenta éxitos en n intentos independientes, cada uno con la misma probabilidad. Ejemplo: de 20 clientes (cada uno con 28% de chance de cancelar), ¿cuántos cancelarán?'},
+ ],
+ ejercicios:[
+  {id:'dsm8e1',consigna:'Genera 1000 valores aleatorios de una distribución normal con media 100 y desviación estándar 15. Haz un histograma con 30 bins.',
+   pista:'Paso 1: datos = np.random.normal(100, 15, 1000) genera los 1000 valores. Paso 2: plt.figure(figsize=(7, 3.5)) — Paso 3: plt.hist(datos, bins=30, color="#D81B7E", edgecolor="white") — Paso 4: plt.title("...") — Paso 5: mostrar()',
+   sintaxis:'datos = np.random.normal(100, 15, 1000)\nplt.figure(figsize=(7, 3.5))\nplt.hist(datos, bins=30, color="#D81B7E", edgecolor="white")\nplt.title("Normal(media=100, desv=15) — 1000 valores")\nplt.tight_layout()\nmostrar()',
+   solucion:'datos = np.random.normal(100, 15, 1000)\nplt.figure(figsize=(7, 3.5))\nplt.hist(datos, bins=30, color="#D81B7E", edgecolor="white")\nplt.title("Normal(μ=100, σ=15) — 1000 muestras")\nplt.tight_layout()\nmostrar()',inicial:''},
+ ]
+},
+/* ===== MÓDULO 9: Teorema Central del Límite ===== */
+{id:'m9',nivel:'Estadística',titulo:'Teorema central del límite',
+ meta:'El superpoder de la estadística: por qué los promedios siempre forman una campana.',
+ bloques:[
+  {t:'p',html:'Este es probablemente el concepto más importante de la estadística. El <b>Teorema Central del Límite (TCL)</b> dice algo sorprendente:'},
+  {t:'nota',html:'<b>El TCL en palabras simples:</b> Si tomas muchos grupos al azar de tus datos y calculas el promedio de cada grupo, esos promedios SIEMPRE formarán una campana (distribución normal), sin importar cómo se veían los datos originales. ¡Funciona con cualquier tipo de datos!'},
+  {t:'p',html:'¿Por qué importa? Porque gracias a esto podemos usar fórmulas de la campana normal para hacer cosas como intervalos de confianza y pruebas de hipótesis (que veremos en los próximos módulos), aunque los datos originales no sigan una campana.'},
+  {t:'h',txt:'Demostración: de datos NO normales a promedios normales'},
+  {t:'codigo',titulo:'El TCL en acción — ¡mira cómo se forma la campana!',ejecutable:true,py:'# Las edades de los clientes NO tienen forma de campana perfecta\n# Pero si sacamos muchos grupos de 30 y calculamos el promedio de cada uno...\n\npromedios_30 = [clientes["edad"].sample(30, replace=True).mean() for _ in range(2000)]\npromedios_5 = [clientes["edad"].sample(5, replace=True).mean() for _ in range(2000)]\n\nfig, axes = plt.subplots(1, 3, figsize=(10, 3))\n\n# Datos originales: NO son campana perfecta\naxes[0].hist(clientes["edad"], bins=15, color="#B88A1F", edgecolor="white")\naxes[0].set_title("Datos originales")\n\n# Promedios de grupos de 5: empiezan a verse como campana\naxes[1].hist(promedios_5, bins=25, color="#FF5FA2", edgecolor="white")\naxes[1].set_title("Promedios (n=5)")\n\n# Promedios de grupos de 30: ¡campana casi perfecta!\naxes[2].hist(promedios_30, bins=25, color="#D81B7E", edgecolor="white")\naxes[2].set_title("Promedios (n=30)")\n\nplt.suptitle("Teorema Central del Límite", fontsize=13, fontweight="bold")\nplt.tight_layout()\nmostrar()'},
+  {t:'nota',html:'<b>Regla práctica:</b> Con grupos de 30 o más, el TCL funciona muy bien. Por eso en estadística el número 30 aparece mucho como tamaño mínimo de muestra.'},
+  {t:'h',txt:'Error estándar: qué tan preciso es tu promedio'},
+  {t:'p',html:'El <b>error estándar</b> te dice qué tan preciso es el promedio que calculaste. Mientras más datos tengas, más preciso (menor error). La fórmula es simple: desviación estándar ÷ raíz cuadrada de n.'},
+  {t:'codigo',titulo:'Más datos = menos error',ejecutable:true,py:'std_original = clientes["edad"].std()\nprint(f"Desviación estándar de las edades: {std_original:.2f}")\nprint()\nprint("Error estándar según el tamaño de muestra:")\nfor n in [5, 10, 30, 50, 100]:\n    error = std_original / np.sqrt(n)    # Fórmula del error estándar\n    print(f"  Con n={n:>3d} datos: error estándar = {error:.2f}")\nprint("\\n→ Mientras más datos, menor error. ¡Tu estimación se vuelve más precisa!")'},
+ ],
+ quiz:[
+  {p:'¿Qué dice el Teorema Central del Límite?',ops:['Que todos los datos siempre son normales','Que los promedios de muestras grandes tienden a formar una distribución normal (campana)','Que necesitas datos normales para hacer estadística','Que la media siempre es igual a la mediana'],ok:1,exp:'El TCL dice que si tomas muchas muestras y calculas el promedio de cada una, esos promedios seguirán una campana. No importa cómo sean los datos originales.'},
+ ],
+ ejercicios:[
+  {id:'dsm9e1',consigna:'Calcula el error estándar de la media del gasto_mensual para nuestra muestra de 150 clientes. Fórmula: desviación estándar / raíz de n.',
+   pista:'Paso 1: gasto = clientes["gasto_mensual"].dropna(). Paso 2: error = gasto.std() / np.sqrt(len(gasto)). Paso 3: print(f"Error estándar: {error:.2f}")',
+   sintaxis:'gasto = clientes["gasto_mensual"].dropna()\nerror = gasto.std() / np.sqrt(len(gasto))\nprint(f"Error estándar: {error:.2f}")',
+   solucion:'gasto = clientes["gasto_mensual"].dropna()\nerror = gasto.std() / np.sqrt(len(gasto))\nprint(f"Error estándar: {error:.2f}")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 10: Intervalos de confianza ===== */
+{id:'m10',nivel:'Estadística',titulo:'Intervalos de confianza',
+ meta:'En vez de dar un solo número, dar un rango: "Estoy 95% segura de que el valor está entre A y B".',
+ bloques:[
+  {t:'p',html:'Cuando calculas el promedio de una muestra, sabes que no es exactamente el valor real de toda la población. Pero puedes decir: <b>"Estoy 95% segura de que el valor real está entre A y B"</b>. Ese rango es un <b>intervalo de confianza</b>.'},
+  {t:'nota',html:'<b>Analogía:</b> Imagina que estimas cuánto tarda tu ruta al trabajo. No dirías "exactamente 32 minutos" — dirías "entre 25 y 40 minutos". Eso es un intervalo de confianza: un rango que tiene buena probabilidad de contener el valor real.'},
+  {t:'h',txt:'Calculando un intervalo de confianza al 95%'},
+  {t:'codigo',titulo:'IC al 95% — paso a paso',ejecutable:true,py:'from scipy import stats\n\ngasto = clientes["gasto_mensual"].dropna()\nn = len(gasto)                              # Cuántos datos tenemos\nmedia = gasto.mean()                        # El promedio de la muestra\nerror_est = gasto.std() / np.sqrt(n)        # Error estándar\n\n# Para 95% de confianza, el margen es 1.96 veces el error estándar\nmargen = 1.96 * error_est\nic_bajo = media - margen                    # Límite inferior\nic_alto = media + margen                    # Límite superior\n\nprint(f"Promedio de nuestra muestra: S/{media:.2f}")\nprint(f"Margen de error: ±S/{margen:.2f}")\nprint(f"\\nIntervalo de confianza al 95%: [S/{ic_bajo:.2f}, S/{ic_alto:.2f}]")\nprint(f"\\nEn español: Estamos 95% seguros de que el gasto mensual")\nprint(f"promedio REAL de todos los clientes está entre S/{ic_bajo:.2f} y S/{ic_alto:.2f}.")'},
+  {t:'codigo',titulo:'Usando scipy (el atajo)',ejecutable:true,py:'from scipy import stats\n\ngasto = clientes["gasto_mensual"].dropna()\n\n# scipy tiene una función que calcula todo automáticamente\nic = stats.t.interval(\n    confidence=0.95,          # 95% de confianza\n    df=len(gasto)-1,          # Grados de libertad\n    loc=gasto.mean(),         # Media de la muestra\n    scale=stats.sem(gasto)    # Error estándar\n)\nprint(f"IC 95%: [S/{ic[0]:.2f}, S/{ic[1]:.2f}]")'},
+  {t:'nota',html:'<b>¿95% o 99%?</b><br>• <b>95%</b> es el estándar — rango moderado, buena confianza<br>• <b>99%</b> = más confianza pero rango más ancho (menos preciso)<br>• <b>90%</b> = rango más angosto pero menos confianza'},
+ ],
+ quiz:[
+  {p:'Un IC 95% de [S/80, S/120] para el gasto promedio significa:',ops:['Que el 95% de los clientes gasta entre S/80 y S/120','Que estamos 95% seguros de que el promedio REAL de TODOS los clientes está entre S/80 y S/120','Que la media muestral es S/100','Que el error es del 95%'],ok:1,exp:'El intervalo se refiere al promedio de toda la población, no a los valores individuales. Estamos 95% seguros de que el verdadero promedio poblacional cae en ese rango.'},
+ ],
+ ejercicios:[
+  {id:'dsm10e1',consigna:'Calcula el intervalo de confianza al 95% para la edad promedio de los clientes usando scipy.stats.t.interval(). Muestra el resultado.',
+   pista:'Escribe exactamente esto cambiando gasto por edad: from scipy import stats → edad = clientes["edad"] → ic = stats.t.interval(0.95, df=len(edad)-1, loc=edad.mean(), scale=stats.sem(edad)) → print(f"IC 95%: [{ic[0]:.2f}, {ic[1]:.2f}]")',
+   sintaxis:'from scipy import stats\nedad = clientes["edad"]\nic = stats.t.interval(0.95, df=len(edad)-1, loc=edad.mean(), scale=stats.sem(edad))\nprint(f"IC 95%: [{ic[0]:.2f}, {ic[1]:.2f}]")',
+   solucion:'from scipy import stats\nedad = clientes["edad"]\nic = stats.t.interval(0.95, df=len(edad)-1, loc=edad.mean(), scale=stats.sem(edad))\nprint(f"IC 95%: [{ic[0]:.2f}, {ic[1]:.2f}]")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 11: Pruebas de hipótesis I ===== */
+{id:'m11',nivel:'Estadística',titulo:'Pruebas de hipótesis I',
+ meta:'¿Esa diferencia que ves es real o pura casualidad? El p-valor te da la respuesta.',
+ bloques:[
+  {t:'p',html:'Supón que ves que los clientes que cancelaron gastan un poco menos. Pero, ¿esa diferencia es real o es pura casualidad de tu muestra? Una <b>prueba de hipótesis</b> te da la respuesta.'},
+  {t:'nota',html:'<b>La idea en palabras simples:</b><br>1. Asumes que NO hay diferencia (hipótesis nula, H₀)<br>2. Miras qué tan probable es ver esos datos si no hubiera diferencia<br>3. Si es MUY poco probable (p-valor < 0.05), concluyes que SÍ hay diferencia real'},
+  {t:'h',txt:'El framework: H₀, H₁ y el p-valor'},
+  {t:'lista',items:['<b>H₀ (hipótesis nula):</b> "No hay diferencia, lo que ves es casualidad"','<b>H₁ (hipótesis alternativa):</b> "Sí hay una diferencia real"','<b>p-valor < 0.05:</b> La diferencia es REAL → rechazas H₀','<b>p-valor ≥ 0.05:</b> No hay evidencia suficiente → no puedes decir que haya diferencia']},
+  {t:'nota',html:'<b>¿Qué es el p-valor?</b> Es la probabilidad de ver una diferencia tan grande (o mayor) SI no hubiera diferencia real. Si es menor a 0.05 (5%), decimos "es demasiado raro para ser casualidad" y concluimos que la diferencia es real.'},
+  {t:'h',txt:'t-test: ¿dos grupos son realmente diferentes?'},
+  {t:'codigo',titulo:'¿Los que cancelan gastan diferente que los que no?',ejecutable:true,py:'from scipy import stats\n\n# Separar en dos grupos\ngasto_activos = clientes[clientes["cancelado"]==0]["gasto_mensual"].dropna()\ngasto_cancelaron = clientes[clientes["cancelado"]==1]["gasto_mensual"].dropna()\n\nprint(f"Gasto promedio de activos:    S/{gasto_activos.mean():.2f} ({len(gasto_activos)} clientes)")\nprint(f"Gasto promedio de cancelados: S/{gasto_cancelaron.mean():.2f} ({len(gasto_cancelaron)} clientes)")\n\n# El t-test compara los dos grupos\nt_stat, p_valor = stats.ttest_ind(gasto_activos, gasto_cancelaron)\nprint(f"\\np-valor: {p_valor:.4f}")\n\n# Interpretar el resultado\nif p_valor < 0.05:\n    print("\\n→ La diferencia es ESTADÍSTICAMENTE SIGNIFICATIVA (p < 0.05)")\n    print("  Es muy poco probable que sea casualidad.")\nelse:\n    print("\\n→ La diferencia NO es significativa (p ≥ 0.05)")\n    print("  No hay evidencia suficiente para decir que gastan diferente.")'},
+  {t:'h',txt:'t-test de una muestra: ¿es diferente de un valor específico?'},
+  {t:'codigo',titulo:'¿La satisfacción promedio es diferente de 7?',ejecutable:true,py:'from scipy import stats\n\nsat = clientes["satisfaccion"].dropna()\n\n# Pregunta: ¿el promedio de satisfacción es diferente de 7?\nt_stat, p_valor = stats.ttest_1samp(sat, 7)  # Comparar contra 7\n\nprint(f"Satisfacción promedio: {sat.mean():.2f}")\nprint(f"p-valor: {p_valor:.4f}")\n\nif p_valor < 0.05:\n    print("→ Sí, es significativamente diferente de 7")\nelse:\n    print("→ No hay evidencia de que sea diferente de 7")'},
+ ],
+ quiz:[
+  {p:'Un p-valor de 0.03 significa:',ops:['Hay un 3% de probabilidad de que la hipótesis sea verdadera','Si NO hubiera diferencia real, habría solo un 3% de chance de ver estos datos — muy raro, así que probablemente SÍ hay diferencia','La diferencia es del 3%','Necesitas más datos'],ok:1,exp:'El p-valor dice: "Si no hubiera diferencia, ¿qué tan raro es lo que observé?". 0.03 = 3% de chance, muy raro. Como es menor a 0.05, concluimos que la diferencia probablemente es real.'},
+ ],
+ ejercicios:[
+  {id:'dsm11e1',consigna:'Haz un t-test para ver si la edad promedio de los clientes premium es diferente de la de los clientes básicos. Muestra las medias y el p-valor.',
+   pista:'Paso 1: premium = clientes[clientes["plan"]=="premium"]["edad"] — Paso 2: basico = clientes[clientes["plan"]=="basico"]["edad"] — Paso 3: t, p = stats.ttest_ind(premium, basico) — Paso 4: Muestra las medias con .mean() y el p-valor.',
+   sintaxis:'from scipy import stats\npremium = clientes[clientes["plan"]=="premium"]["edad"]\nbasico = clientes[clientes["plan"]=="basico"]["edad"]\nprint(f"Media premium: {premium.mean():.1f}")\nprint(f"Media basico: {basico.mean():.1f}")\nt, p = stats.ttest_ind(premium, basico)\nprint(f"p-valor: {p:.4f}")\nprint("Significativa" if p < 0.05 else "No significativa")',
+   solucion:'from scipy import stats\npremium = clientes[clientes["plan"]=="premium"]["edad"]\nbasico = clientes[clientes["plan"]=="basico"]["edad"]\nprint(f"Media premium: {premium.mean():.1f}")\nprint(f"Media basico:  {basico.mean():.1f}")\nt, p = stats.ttest_ind(premium, basico)\nprint(f"p-valor: {p:.4f}")\nprint("Significativa" if p < 0.05 else "No significativa")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 12: Pruebas de hipótesis II ===== */
+{id:'m12',nivel:'Estadística',titulo:'Pruebas de hipótesis II',
+ meta:'Dos herramientas más: chi-cuadrado para categorías y ANOVA para comparar 3 o más grupos.',
+ bloques:[
+  {t:'p',html:'El t-test compara 2 grupos. Pero, ¿y si quieres comparar 3 grupos (básico vs pro vs premium)? ¿O ver si dos categorías están relacionadas (plan y cancelación)? Para eso tienes <b>ANOVA</b> y <b>chi-cuadrado</b>.'},
+  {t:'h',txt:'Chi-cuadrado: ¿dos categorías están relacionadas?'},
+  {t:'p',html:'El test <b>chi-cuadrado</b> responde: "¿El tipo de plan influye en si el cliente cancela o no?". Cruza dos categorías y ve si los números son los que esperarías si NO hubiera relación.'},
+  {t:'codigo',titulo:'¿El plan influye en la cancelación?',ejecutable:true,py:'from scipy import stats\n\n# Tabla cruzada: plan vs cancelado\ntabla = pd.crosstab(clientes["plan"], clientes["cancelado"])\nprint("Tabla cruzada:")\nprint(tabla)\n\n# Test chi-cuadrado\nchi2, p, dof, expected = stats.chi2_contingency(tabla)\nprint(f"\\np-valor: {p:.4f}")\n\nif p < 0.05:\n    print("→ SÍ hay relación significativa entre el plan y la cancelación")\nelse:\n    print("→ NO hay evidencia de relación entre plan y cancelación")'},
+  {t:'h',txt:'ANOVA: ¿los promedios de 3+ grupos son diferentes?'},
+  {t:'p',html:'<b>ANOVA</b> es como un t-test pero para 3 o más grupos. Responde: "¿El gasto promedio es diferente entre básico, pro y premium?".'},
+  {t:'codigo',titulo:'¿El gasto varía según el plan? (ANOVA)',ejecutable:true,py:'from scipy import stats\n\n# Separar el gasto por plan\nbasico = clientes[clientes["plan"]=="basico"]["gasto_mensual"].dropna()\npro = clientes[clientes["plan"]=="pro"]["gasto_mensual"].dropna()\npremium = clientes[clientes["plan"]=="premium"]["gasto_mensual"].dropna()\n\nprint("Gasto promedio por plan:")\nfor nombre, grupo in [("Básico",basico), ("Pro",pro), ("Premium",premium)]:\n    print(f"  {nombre:>7s}: S/{grupo.mean():.2f}")\n\n# ANOVA compara los 3 grupos a la vez\nf_stat, p_valor = stats.f_oneway(basico, pro, premium)\nprint(f"\\np-valor: {p_valor:.4f}")\n\nif p_valor < 0.05:\n    print("→ Al menos un grupo gasta significativamente diferente")\nelse:\n    print("→ No hay diferencia significativa entre los grupos")'},
+  {t:'tabla',cols:['Prueba','¿Cuándo usarla?','Ejemplo'],filas:[
+    ['t-test','Comparar 2 grupos numéricos','¿Activos gastan más que cancelados?'],
+    ['Chi-cuadrado','Ver si 2 categorías están relacionadas','¿El plan afecta la cancelación?'],
+    ['ANOVA','Comparar 3+ grupos numéricos','¿El gasto varía entre basico, pro y premium?'],
+  ]},
+ ],
+ quiz:[
+  {p:'¿Cuándo usas chi-cuadrado en vez de t-test?',ops:['Cuando tienes datos numéricos','Cuando quieres ver si dos variables CATEGÓRICAS (como plan y cancelación) están relacionadas','Cuando tienes más de 100 datos','Cuando quieres predecir un número'],ok:1,exp:'Chi-cuadrado es para dos variables categóricas (texto, no números). t-test es para comparar números entre dos grupos.'},
+ ],
+ ejercicios:[
+  {id:'dsm12e1',consigna:'Usa chi-cuadrado para ver si hay relación entre "ciudad" y "cancelado". Muestra la tabla cruzada y el p-valor.',
+   pista:'Paso 1: from scipy import stats. Paso 2: tabla = pd.crosstab(clientes["ciudad"], clientes["cancelado"]). Paso 3: print(tabla). Paso 4: chi2, p, dof, exp = stats.chi2_contingency(tabla). Paso 5: print(f"p-valor: {p:.4f}").',
+   sintaxis:'from scipy import stats\ntabla = pd.crosstab(clientes["ciudad"], clientes["cancelado"])\nprint(tabla)\nchi2, p, dof, exp = stats.chi2_contingency(tabla)\nprint(f"\\np-valor: {p:.4f}")\nprint("Hay relación" if p < 0.05 else "No hay relación significativa")',
+   solucion:'from scipy import stats\ntabla = pd.crosstab(clientes["ciudad"], clientes["cancelado"])\nprint(tabla)\nchi2, p, dof, exp = stats.chi2_contingency(tabla)\nprint(f"\\nChi-cuadrado: {chi2:.4f}")\nprint(f"p-valor: {p:.4f}")\nprint("Hay relación" if p < 0.05 else "No hay relación significativa")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 13: Correlación ===== */
+{id:'m13',nivel:'Estadística',titulo:'Correlación',
+ meta:'¿Dos cosas van juntas? Medir la relación entre variables y recordar que eso no significa causalidad.',
+ bloques:[
+  {t:'p',html:'La <b>correlación</b> mide si dos cosas se mueven juntas. Va de <b>-1</b> a <b>+1</b>:'},
+  {t:'lista',items:['<b>+1</b> = relación perfecta directa: cuando una sube, la otra también sube','<b>0</b> = no hay relación: una no dice nada de la otra','<b>-1</b> = relación perfecta inversa: cuando una sube, la otra baja']},
+  {t:'nota',html:'<b>Ejemplo cotidiano:</b> Horas de estudio y nota del examen probablemente tienen correlación positiva (~0.7). Horas viendo Netflix y nota del examen probablemente tienen correlación negativa (~-0.5). Tu color de ojos y tu nota: correlación cercana a 0.'},
+  {t:'h',txt:'Calcular la correlación entre todas las variables'},
+  {t:'codigo',titulo:'Tabla de correlaciones',ejecutable:true,py:'# Quitamos filas con datos vacíos\nlimpio = clientes.dropna()\n\n# Correlación entre todas las variables numéricas\ncorr = limpio[["edad", "meses_activo", "gasto_mensual", "satisfaccion", "soporte_tickets"]].corr().round(3)\nprint(corr)'},
+  {t:'h',txt:'Heatmap: ver las correlaciones con colores'},
+  {t:'codigo',titulo:'Mapa de calor — lo más fuerte se ve más oscuro',ejecutable:true,py:'limpio = clientes.dropna()\ncols_num = ["edad", "meses_activo", "gasto_mensual", "satisfaccion", "soporte_tickets"]\ncorr = limpio[cols_num].corr()\n\nfig, ax = plt.subplots(figsize=(7, 5))\nim = ax.imshow(corr, cmap="RdPu", vmin=-1, vmax=1)\nax.set_xticks(range(len(cols_num)))\nax.set_yticks(range(len(cols_num)))\nax.set_xticklabels([c[:8] for c in cols_num], rotation=45, ha="right", fontsize=9)\nax.set_yticklabels([c[:8] for c in cols_num], fontsize=9)\n\nfor i in range(len(cols_num)):\n    for j in range(len(cols_num)):\n        ax.text(j, i, f"{corr.iloc[i,j]:.2f}", ha="center", va="center",\n                fontsize=9, color="white" if abs(corr.iloc[i,j]) > 0.5 else "black")\n\nplt.colorbar(im, shrink=0.8)\nplt.title("Correlaciones entre variables")\nplt.tight_layout()\nmostrar()'},
+  {t:'nota',estilo:'rosa',html:'<b>IMPORTANTE: Correlación ≠ Causalidad</b><br>Que dos cosas se muevan juntas NO significa que una cause la otra. Ejemplo famoso: las ventas de helado y los ahogamientos en la playa están correlacionados. ¿El helado causa ahogamientos? No. La causa real es el verano (hace calor → la gente compra helado Y va a la playa).'},
+  {t:'h',txt:'Pearson vs Spearman'},
+  {t:'p',html:'<b>Pearson</b> mide relaciones en línea recta. <b>Spearman</b> mide relaciones que suben o bajan pero no necesariamente en línea recta. Si tus datos no son lineales, Spearman puede ser mejor.'},
+  {t:'codigo',titulo:'Comparar Pearson y Spearman',ejecutable:true,py:'from scipy import stats\n\nlimpio = clientes.dropna()\nx = limpio["soporte_tickets"]\ny = limpio["satisfaccion"]\n\npearson_r, pearson_p = stats.pearsonr(x, y)\nspearman_r, spearman_p = stats.spearmanr(x, y)\n\nprint(f"Pearson (relación lineal):    r = {pearson_r:.4f}, p = {pearson_p:.4f}")\nprint(f"Spearman (relación general):  r = {spearman_r:.4f}, p = {spearman_p:.4f}")'},
+ ],
+ quiz:[
+  {p:'Una correlación de -0.85 entre horas de estudio y errores en el examen significa:',ops:['No hay relación','Los que estudian más tienen más errores','Los que estudian más tienen menos errores — fuerte relación inversa','Error en los datos'],ok:2,exp:'Un valor cercano a -1 indica una relación inversa fuerte: cuando una variable sube (horas de estudio), la otra baja (errores).'},
+ ],
+ ejercicios:[
+  {id:'dsm13e1',consigna:'Calcula la correlación de Pearson entre "meses_activo" y "gasto_mensual" (sin nulos). Muestra el coeficiente y el p-valor.',
+   pista:'Paso 1: from scipy import stats. Paso 2: limpio = clientes.dropna(). Paso 3: r, p = stats.pearsonr(limpio["meses_activo"], limpio["gasto_mensual"]). Paso 4: print con f-string.',
+   sintaxis:'from scipy import stats\nlimpio = clientes.dropna()\nr, p = stats.pearsonr(limpio["meses_activo"], limpio["gasto_mensual"])\nprint(f"Pearson r: {r:.4f}")\nprint(f"p-valor: {p:.4f}")\nprint("Significativa" if p < 0.05 else "No significativa")',
+   solucion:'from scipy import stats\nlimpio = clientes.dropna()\nr, p = stats.pearsonr(limpio["meses_activo"], limpio["gasto_mensual"])\nprint(f"Pearson r: {r:.4f}")\nprint(f"p-valor: {p:.4f}")\nprint("Significativa" if p < 0.05 else "No significativa")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 14: Selección de variables ===== */
+{id:'m14',nivel:'Machine Learning',titulo:'Selección de variables',
+ meta:'No todo sirve para predecir: elegir las columnas más útiles y descartar el ruido.',
+ bloques:[
+  {t:'p',html:'Imagina que quieres predecir si un cliente va a cancelar. Tienes 5 columnas de información. ¿Todas son igual de útiles? Probablemente no. La <b>selección de variables</b> (feature selection) elige las más útiles y descarta las que no aportan nada.'},
+  {t:'nota',html:'<b>¿Por qué importa?</b> Un modelo con variables inútiles puede ser PEOR que uno con pocas variables buenas. Las variables innecesarias agregan ruido y confunden al modelo. Es como estudiar para un examen leyendo cosas irrelevantes — mejor enfocarte en lo importante.'},
+  {t:'h',txt:'Método 1: ¿Qué tan correlacionada está cada variable con lo que quieres predecir?'},
+  {t:'codigo',titulo:'¿Qué variables se relacionan más con la cancelación?',ejecutable:true,py:'limpio = clientes.dropna()\nnumericas = limpio.select_dtypes(include="number")  # Solo columnas numéricas\n\n# Correlación de cada variable con "cancelado"\n# abs() = valor absoluto (nos importa la fuerza, no la dirección)\ncorr_con_target = numericas.corrwith(limpio["cancelado"]).abs().sort_values(ascending=False)\nprint("¿Qué tan relacionada está cada variable con la cancelación?")\nprint("(Más alto = más útil para predecir)")\nprint(corr_con_target.round(4))'},
+  {t:'h',txt:'Método 2: SelectKBest — las K mejores automáticamente'},
+  {t:'p',html:'<code class="en-linea">SelectKBest</code> de scikit-learn evalúa todas las variables y te dice cuáles son las K más útiles para predecir tu objetivo.'},
+  {t:'codigo',titulo:'Las 3 mejores variables para predecir cancelación',ejecutable:true,py:'from sklearn.feature_selection import SelectKBest, f_classif\n\nlimpio = clientes.dropna()\nX = limpio[["edad", "meses_activo", "gasto_mensual", "satisfaccion", "soporte_tickets"]]\ny = limpio["cancelado"]\n\n# Seleccionar las 3 mejores\nselector = SelectKBest(score_func=f_classif, k=3)\nselector.fit(X, y)\n\n# Ver los puntajes de cada variable\nscores = pd.Series(selector.scores_, index=X.columns).sort_values(ascending=False)\nprint("Puntaje de cada variable (más alto = más útil):")\nprint(scores.round(2))\n\n# ¿Cuáles quedaron seleccionadas?\nseleccionadas = list(X.columns[selector.get_support()])\nprint(f"\\nLas 3 mejores: {seleccionadas}")'},
+ ],
+ quiz:[
+  {p:'¿Por qué es importante seleccionar variables antes de hacer un modelo?',ops:['Para hacer la tabla más pequeña y que se vea mejor','Para reducir ruido y que el modelo funcione mejor — menos variables innecesarias = mejores predicciones','Para cambiar los tipos de dato','Para eliminar duplicados'],ok:1,exp:'Variables inútiles agregan ruido al modelo. Seleccionar solo las mejores lo hace más simple y a menudo más preciso.'},
+ ],
+ ejercicios:[
+  {id:'dsm14e1',consigna:'Calcula la correlación (valor absoluto) de cada variable numérica con "satisfaccion" (sin nulos). Muestra las 3 más correlacionadas.',
+   pista:'Mismo patrón que el ejemplo pero cambiando "cancelado" por "satisfaccion": limpio = clientes.dropna() → numericas = limpio.select_dtypes(include="number") → corr = numericas.corrwith(limpio["satisfaccion"]).abs().sort_values(ascending=False) → print(corr.head(3).round(4))',
+   sintaxis:'limpio = clientes.dropna()\nnumericas = limpio.select_dtypes(include="number")\ncorr = numericas.corrwith(limpio["satisfaccion"]).abs().sort_values(ascending=False)\nprint(corr.head(3).round(4))',
+   solucion:'limpio = clientes.dropna()\nnumericas = limpio.select_dtypes(include="number")\ncorr = numericas.corrwith(limpio["satisfaccion"]).abs().sort_values(ascending=False)\nprint(corr.head(3).round(4))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 15: Regresión lineal ===== */
+{id:'m15',nivel:'Machine Learning',titulo:'Regresión lineal',
+ meta:'Tu primer modelo de machine learning: predecir un número con una línea recta.',
+ bloques:[
+  {t:'p',html:'<b>Machine learning</b> suena intimidante, pero la idea es simple: le das datos al modelo, el modelo aprende patrones, y después puede predecir cosas nuevas. La <b>regresión lineal</b> es el modelo más simple: busca la mejor línea recta que conecte tus datos.'},
+  {t:'nota',html:'<b>Analogía:</b> Imagina que quieres predecir cuánto gastará un cliente nuevo. La regresión lineal busca la fórmula: gasto ≈ a×edad + b×meses + c×tickets + d. Encuentra los mejores valores de a, b, c, d para que la predicción sea lo más cercana posible a la realidad.'},
+  {t:'h',txt:'El flujo de machine learning (siempre es igual)'},
+  {t:'lista',num:true,items:['<b>Preparar los datos:</b> Elegir las columnas de entrada (X) y lo que quieres predecir (y)','<b>Dividir:</b> 70% para entrenar el modelo, 30% para probarlo con datos que no ha visto','<b>Entrenar:</b> El modelo aprende los patrones del 70%','<b>Predecir:</b> Le pides al modelo que prediga el 30% que no vio','<b>Evaluar:</b> Comparas sus predicciones con los valores reales']},
+  {t:'codigo',titulo:'Predecir el gasto mensual — paso a paso',ejecutable:true,py:'from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import mean_squared_error, r2_score\n\n# 1. Preparar datos\nlimpio = clientes.dropna()\nX = limpio[["edad", "meses_activo", "soporte_tickets", "satisfaccion"]]  # Entrada\ny = limpio["gasto_mensual"]                                               # Lo que queremos predecir\n\n# 2. Dividir: 70% entrena, 30% prueba\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nprint(f"Datos de entrenamiento: {len(X_train)} filas")\nprint(f"Datos de prueba: {len(X_test)} filas")\n\n# 3. Entrenar el modelo\nmodelo = LinearRegression()\nmodelo.fit(X_train, y_train)       # El modelo aprende del 70%\n\n# 4. Predecir con el 30% que no vio\ny_pred = modelo.predict(X_test)\n\n# 5. Evaluar: ¿qué tan bien predice?\nprint(f"\\nR² (1.0 = perfecto, 0 = no predice nada): {r2_score(y_test, y_pred):.4f}")\nprint(f"Error promedio (RMSE): S/{mean_squared_error(y_test, y_pred)**0.5:.2f}")\n\n# ¿Qué variables importan más?\nprint(f"\\n¿Cuánto pesa cada variable en la predicción?")\nfor col, coef in zip(X.columns, modelo.coef_):\n    print(f"  {col}: {coef:+.4f}")'},
+  {t:'nota',html:'<b>¿Qué es R²?</b> Va de 0 a 1. Un R² de 0.7 significa que el modelo explica el 70% de la variación en los datos. Un R² de 0.1 significa que casi no predice nada — las variables elegidas probablemente no sirven para predecir eso.<br><br><b>¿Qué es RMSE?</b> Es el error promedio en las mismas unidades que tu variable. Si RMSE = S/35, significa que las predicciones se equivocan en promedio por S/35.'},
+  {t:'h',txt:'Visualizar: ¿qué tan bien predice?'},
+  {t:'codigo',titulo:'Gráfico: predicho vs real',ejecutable:true,py:'from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import r2_score\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","soporte_tickets","satisfaccion"]]\ny = limpio["gasto_mensual"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LinearRegression()\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\n\n# Si los puntos caen sobre la línea diagonal, la predicción es perfecta\nplt.figure(figsize=(6, 5))\nplt.scatter(y_test, y_pred, alpha=0.5, color="#D81B7E", s=25)\nplt.plot([y.min(), y.max()], [y.min(), y.max()], "--", color="#B88A1F", linewidth=2)\nplt.xlabel("Gasto REAL")\nplt.ylabel("Gasto PREDICHO por el modelo")\nplt.title(f"¿Qué tan bien predice? (R²={r2_score(y_test, y_pred):.3f})")\nplt.tight_layout()\nmostrar()\nprint("Si los puntos están cerca de la línea diagonal, el modelo predice bien.")'},
+ ],
+ quiz:[
+  {p:'Un R² de 0.15 significa:',ops:['El modelo es excelente','El modelo solo explica el 15% de la variación — es bastante débil','El error es del 15%','Hay un 15% de probabilidad de error'],ok:1,exp:'R²=0.15 es bajo. El modelo solo captura el 15% de la variación. Probablemente las variables elegidas no sirven bien para predecir eso.'},
+ ],
+ ejercicios:[
+  {id:'dsm15e1',consigna:'Entrena una regresión lineal para predecir "satisfaccion" usando "edad", "gasto_mensual" y "soporte_tickets". Muestra R² y los coeficientes.',
+   pista:'Mismo patrón que el ejemplo: 1) limpio = clientes.dropna() — 2) X = limpio[["edad","gasto_mensual","soporte_tickets"]] — 3) y = limpio["satisfaccion"] — 4) split, fit, predict, r2_score.',
+   sintaxis:'from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import r2_score\nlimpio = clientes.dropna()\nX = limpio[["edad","gasto_mensual","soporte_tickets"]]\ny = limpio["satisfaccion"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LinearRegression()\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\nprint(f"R²: {r2_score(y_test, y_pred):.4f}")\nfor col, coef in zip(X.columns, modelo.coef_):\n    print(f"  {col}: {coef:+.4f}")',
+   solucion:'from sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import r2_score\nlimpio = clientes.dropna()\nX = limpio[["edad","gasto_mensual","soporte_tickets"]]\ny = limpio["satisfaccion"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LinearRegression()\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\nprint(f"R²: {r2_score(y_test, y_pred):.4f}")\nfor col, coef in zip(X.columns, modelo.coef_):\n    print(f"  {col}: {coef:+.4f}")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 16: Regresión logística ===== */
+{id:'m16',nivel:'Machine Learning',titulo:'Regresión logística',
+ meta:'Predecir sí o no: ¿cancelará? ¿comprará? La versión de machine learning del "cara o cruz".',
+ bloques:[
+  {t:'p',html:'La regresión lineal predice un número (¿cuánto gastará?). La <b>regresión logística</b> predice una categoría: <b>sí o no</b>. ¿Cancelará o no? ¿Comprará o no? ¿Aprobará o no? Es el modelo más usado para <b>clasificación binaria</b>.'},
+  {t:'nota',html:'<b>¿Por qué se llama "logística" si predice sí/no?</b> Porque internamente calcula una probabilidad entre 0 y 1. Si la probabilidad es mayor a 0.5, dice "sí" (cancelará). Si es menor, dice "no".'},
+  {t:'h',txt:'Clasificar: ¿cancelará este cliente?'},
+  {t:'codigo',titulo:'Entrenar un clasificador de cancelación',ejecutable:true,py:'from sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, classification_report\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]    # 0 = no canceló, 1 = sí canceló\n\n# Dividir y entrenar\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LogisticRegression(max_iter=1000)\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\n\nprint(f"Accuracy (% de aciertos): {accuracy_score(y_test, y_pred)*100:.1f}%")\nprint(f"\\nReporte detallado:")\nprint(classification_report(y_test, y_pred, target_names=["Activo","Canceló"]))'},
+  {t:'nota',html:'<b>¿Qué son Precision y Recall?</b><br>• <b>Precision:</b> De todos los que el modelo dijo "cancelará", ¿cuántos de verdad cancelaron? (Evitar falsas alarmas)<br>• <b>Recall:</b> De todos los que de verdad cancelaron, ¿cuántos identificó el modelo? (No dejarse escapar ninguno)<br><br>En negocios, el recall suele importar más: preferimos detectar a TODOS los que van a cancelar, aunque tengamos algunas falsas alarmas.'},
+  {t:'h',txt:'Curva ROC: ¿qué tan bueno es el modelo en general?'},
+  {t:'p',html:'La <b>curva ROC</b> y el <b>AUC</b> (área bajo la curva) te dicen qué tan bueno es el modelo en general. AUC va de 0.5 (no sirve, es como lanzar una moneda) a 1.0 (perfecto).'},
+  {t:'codigo',titulo:'Curva ROC y AUC',ejecutable:true,py:'from sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import roc_curve, roc_auc_score\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\n\nmodelo = LogisticRegression(max_iter=1000)\nmodelo.fit(X_train, y_train)\ny_prob = modelo.predict_proba(X_test)[:, 1]  # Probabilidad de cancelar\n\n# Calcular la curva ROC\nfpr, tpr, _ = roc_curve(y_test, y_prob)\nauc = roc_auc_score(y_test, y_prob)\n\nplt.figure(figsize=(6, 5))\nplt.plot(fpr, tpr, color="#D81B7E", linewidth=2, label=f"Modelo (AUC = {auc:.3f})")\nplt.plot([0,1],[0,1], "--", color="#999", label="Azar (AUC = 0.5)")\nplt.xlabel("Falsas alarmas")\nplt.ylabel("Detecciones correctas")\nplt.title("Curva ROC")\nplt.legend()\nplt.tight_layout()\nmostrar()\n\nprint(f"AUC = {auc:.3f}")\nprint("AUC > 0.7 = modelo aceptable, > 0.8 = bueno, > 0.9 = excelente")'},
+ ],
+ quiz:[
+  {p:'Un AUC de 0.5 en la curva ROC significa:',ops:['El modelo es perfecto','El modelo no es mejor que adivinar al azar (lanzar una moneda)','El modelo tiene 50% de acierto','El error es del 50%'],ok:1,exp:'AUC=0.5 es la línea diagonal: el modelo no sabe distinguir entre clases. Es como adivinar al azar. Un buen modelo tiene AUC > 0.7.'},
+ ],
+ ejercicios:[
+  {id:'dsm16e1',consigna:'Entrena una regresión logística para predecir "cancelado" usando solo "satisfaccion" y "soporte_tickets". Muestra el accuracy y el AUC.',
+   pista:'Mismo patrón pero con solo 2 variables: X = limpio[["satisfaccion","soporte_tickets"]]. Para AUC: y_prob = modelo.predict_proba(X_test)[:, 1] y luego roc_auc_score(y_test, y_prob).',
+   sintaxis:'from sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, roc_auc_score\nlimpio = clientes.dropna()\nX = limpio[["satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LogisticRegression(max_iter=1000)\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\ny_prob = modelo.predict_proba(X_test)[:, 1]\nprint(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")\nprint(f"AUC: {roc_auc_score(y_test, y_prob):.4f}")',
+   solucion:'from sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, roc_auc_score\nlimpio = clientes.dropna()\nX = limpio[["satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nmodelo = LogisticRegression(max_iter=1000)\nmodelo.fit(X_train, y_train)\ny_pred = modelo.predict(X_test)\ny_prob = modelo.predict_proba(X_test)[:, 1]\nprint(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")\nprint(f"AUC: {roc_auc_score(y_test, y_prob):.4f}")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 17: Árboles y Random Forest ===== */
+{id:'m17',nivel:'Machine Learning',titulo:'Árboles y Random Forest',
+ meta:'Un modelo que piensa como tú: si esto pasa Y eso otro pasa → entonces probablemente cancela.',
+ bloques:[
+  {t:'p',html:'Un <b>árbol de decisión</b> toma decisiones como tú lo harías: "Si la satisfacción es menor a 5 Y tiene más de 3 tickets de soporte → probablemente cancela". Un <b>Random Forest</b> combina 100 árboles diferentes y toma el voto de la mayoría para ser más preciso.'},
+  {t:'nota',html:'<b>Analogía:</b> Imagina que preguntas a 100 personas (cada una con información parcial) si un cliente cancelará. Cada persona da su opinión (sí o no). La respuesta final es lo que diga la mayoría. Eso es un Random Forest: 100 árboles de decisión votando.'},
+  {t:'h',txt:'Random Forest: muchos árboles = mejor predicción'},
+  {t:'codigo',titulo:'Predecir cancelación con Random Forest',ejecutable:true,py:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, classification_report\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\n\n# Crear un bosque de 100 árboles\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nrf.fit(X_train, y_train)\ny_pred = rf.predict(X_test)\n\nprint(f"Accuracy: {accuracy_score(y_test, y_pred)*100:.1f}%")\nprint(f"\\n{classification_report(y_test, y_pred, target_names=[\'Activo\',\'Canceló\'])}")'},
+  {t:'h',txt:'Feature importance: ¿qué variables usa más el modelo?'},
+  {t:'p',html:'Una ventaja del Random Forest es que te dice qué variables fueron más útiles para hacer las predicciones. Esto se llama <b>feature importance</b> (importancia de cada variable).'},
+  {t:'codigo',titulo:'¿Qué variables le importan más al bosque?',ejecutable:true,py:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nrf.fit(X_train, y_train)\n\n# Importancia de cada variable (suman 1.0)\nimportancias = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=True)\n\nplt.figure(figsize=(7, 3.5))\nplt.barh(importancias.index, importancias.values, color="#D81B7E")\nplt.title("¿Qué variable importa más para predecir cancelación?")\nplt.xlabel("Importancia")\nplt.tight_layout()\nmostrar()'},
+  {t:'nota',html:'<b>¿Qué es overfitting?</b> Un solo árbol sin límites puede "memorizar" los datos de entrenamiento (como aprenderse de memoria las respuestas de un examen viejo). Funciona perfecto con esos datos, pero falla con datos nuevos. Random Forest combate esto al crear muchos árboles diferentes y promediar sus votos.'},
+ ],
+ quiz:[
+  {p:'¿Por qué Random Forest es mejor que un solo árbol de decisión?',ops:['Es más rápido','Es más fácil de entender','Reduce el overfitting al combinar muchos árboles diferentes y promediar sus votos','Siempre tiene 100% de accuracy'],ok:2,exp:'Random Forest crea muchos árboles, cada uno viendo datos diferentes y variables diferentes. Al promediar, se reducen los errores individuales y el modelo generaliza mejor.'},
+ ],
+ ejercicios:[
+  {id:'dsm17e1',consigna:'Entrena un RandomForestClassifier con 50 árboles para predecir "cancelado". Muestra el accuracy y las 3 variables más importantes.',
+   pista:'Mismo patrón: n_estimators=50 en el modelo. Para importancia: pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False).head(3).',
+   sintaxis:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nrf = RandomForestClassifier(n_estimators=50, random_state=42)\nrf.fit(X_train, y_train)\nprint(f"Accuracy: {accuracy_score(y_test, rf.predict(X_test)):.4f}")\nimp = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False)\nprint("\\nTop 3 variables:")\nprint(imp.head(3).round(4))',
+   solucion:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nrf = RandomForestClassifier(n_estimators=50, random_state=42)\nrf.fit(X_train, y_train)\nprint(f"Accuracy: {accuracy_score(y_test, rf.predict(X_test)):.4f}")\nimp = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=False)\nprint("\\nTop 3 variables:")\nprint(imp.head(3).round(4))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 18: Validación de modelos ===== */
+{id:'m18',nivel:'Machine Learning',titulo:'Validación de modelos',
+ meta:'¿Tu modelo funciona de verdad o tuvo suerte? Cross-validation te da la respuesta honesta.',
+ bloques:[
+  {t:'p',html:'Un modelo puede sacar buen accuracy por casualidad (si los datos de prueba son fáciles). La <b>cross-validation</b> (validación cruzada) te da una evaluación mucho más honesta al probar el modelo múltiples veces con diferentes particiones de los datos.'},
+  {t:'nota',html:'<b>Analogía:</b> Imagina que haces un examen de práctica y sacas 90. ¿Eres bueno o solo tuviste suerte con esas preguntas? La cross-validation es como hacer 5 exámenes diferentes y promediar tus notas. Si sacas 90 en promedio con 5 exámenes, definitivamente eres bueno.'},
+  {t:'h',txt:'Cross-validation: 5 pruebas en vez de 1'},
+  {t:'p',html:'La <b>5-fold cross-validation</b> divide los datos en 5 partes iguales. Entrena con 4 y prueba con 1, luego rota. Repite 5 veces y promedia los resultados.'},
+  {t:'codigo',titulo:'K-Fold Cross Validation',ejecutable:true,py:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\n\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\n\n# 5-fold: divide en 5, entrena con 4, prueba con 1, rota 5 veces\nscores = cross_val_score(rf, X, y, cv=5, scoring="accuracy")\n\nprint("Accuracy en cada prueba:")\nfor i, s in enumerate(scores):\n    print(f"  Prueba {i+1}: {s*100:.1f}%")\nprint(f"\\nPromedio: {scores.mean()*100:.1f}% ± {scores.std()*100:.1f}%")\nprint(f"\\nEl ± te dice qué tan estable es. Menor = más confiable.")'},
+  {t:'h',txt:'Comparar modelos: ¿cuál es mejor?'},
+  {t:'codigo',titulo:'¿Qué modelo funciona mejor?',ejecutable:true,py:'from sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\n\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\n\n# Tres modelos para comparar\nmodelos = {\n    "Logística":     LogisticRegression(max_iter=1000),\n    "Árbol (1 solo)": DecisionTreeClassifier(random_state=42),\n    "Random Forest":  RandomForestClassifier(n_estimators=100, random_state=42),\n}\n\nprint("Comparación de modelos (5-fold CV):")\nfor nombre, modelo in modelos.items():\n    scores = cross_val_score(modelo, X, y, cv=5, scoring="accuracy")\n    print(f"  {nombre:>16s}: {scores.mean()*100:.1f}% ± {scores.std()*100:.1f}%")'},
+ ],
+ quiz:[
+  {p:'¿Por qué cross-validation es mejor que dividir los datos una sola vez?',ops:['Porque entrena con más datos','Porque evalúa el modelo 5 veces con diferentes datos, dando un resultado más confiable y estable','Porque es más rápido','Porque siempre da accuracy más alto'],ok:1,exp:'Cross-validation repite la evaluación 5 veces con diferentes particiones. El promedio es más confiable que un solo número, y el desvío estándar te dice qué tan estable es el modelo.'},
+ ],
+ ejercicios:[
+  {id:'dsm18e1',consigna:'Haz cross-validation con 5 folds para un RandomForestClassifier con 50 árboles. Usa scoring="roc_auc". Muestra la media y desviación estándar del AUC.',
+   pista:'Paso 1: Crear el modelo con n_estimators=50. Paso 2: scores = cross_val_score(rf, X, y, cv=5, scoring="roc_auc"). Paso 3: print(f"AUC: {scores.mean():.4f} ± {scores.std():.4f}").',
+   sintaxis:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nrf = RandomForestClassifier(n_estimators=50, random_state=42)\nscores = cross_val_score(rf, X, y, cv=5, scoring="roc_auc")\nprint(f"AUC: {scores.mean():.4f} ± {scores.std():.4f}")',
+   solucion:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\nlimpio = clientes.dropna()\nX = limpio[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = limpio["cancelado"]\nrf = RandomForestClassifier(n_estimators=50, random_state=42)\nscores = cross_val_score(rf, X, y, cv=5, scoring="roc_auc")\nprint(f"AUC: {scores.mean():.4f} ± {scores.std():.4f}")',inicial:''},
+ ]
+},
+/* ===== MÓDULO 19: Clustering ===== */
+{id:'m19',nivel:'Machine Learning',titulo:'Clustering',
+ meta:'Agrupar clientes automáticamente sin etiquetas: descubrir segmentos que no sabías que existían.',
+ bloques:[
+  {t:'p',html:'Hasta ahora le decíamos al modelo qué predecir (cancelado = sí/no). El <b>clustering</b> es diferente: NO le dices qué buscar. El modelo encuentra <b>grupos naturales</b> por sí solo. Es como decir: "Mira estos clientes y dime si ves grupos diferentes".'},
+  {t:'nota',html:'<b>Analogía:</b> Imagina que tienes fotos de 150 animales y no sabes nada de biología. Un algoritmo de clustering miraría las fotos y diría: "Veo 3 grupos: unos con plumas, unos con pelo, y unos con escamas". Tú no le dijiste qué buscar — lo descubrió solo.'},
+  {t:'h',txt:'K-means: el algoritmo de clustering más famoso'},
+  {t:'p',html:'<b>K-means</b> agrupa los datos en K grupos (tú eliges cuántos). Los puntos más cercanos entre sí terminan en el mismo grupo.'},
+  {t:'nota',html:'<b>IMPORTANTE: Normalizar primero.</b> K-means usa distancias. Si "gasto" va de 0 a 200 y "satisfacción" de 1 a 10, el gasto domina por su escala más grande. Normalizar pone todo en la misma escala para que cada variable tenga el mismo peso.'},
+  {t:'codigo',titulo:'Segmentar clientes en 3 grupos',ejecutable:true,py:'from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nlimpio = clientes.dropna()\nX = limpio[["gasto_mensual", "satisfaccion", "meses_activo"]]\n\n# Normalizar: poner todo en la misma escala\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\n\n# K-means con 3 grupos\nkm = KMeans(n_clusters=3, random_state=42, n_init=10)\nlimpio = limpio.copy()\nlimpio["segmento"] = km.fit_predict(X_scaled)  # Asignar cada cliente a un grupo\n\nprint("¿Cuántos clientes hay en cada grupo?")\nprint(limpio["segmento"].value_counts().sort_index())\nprint("\\n¿Cómo es cada grupo en promedio?")\nprint(limpio.groupby("segmento")[["gasto_mensual","satisfaccion","meses_activo","cancelado"]].mean().round(2))'},
+  {t:'h',txt:'¿Cuántos grupos elegir? El método del codo'},
+  {t:'p',html:'¿Cómo sabes si necesitas 2, 3 o 5 grupos? El <b>método del codo</b> prueba varios valores de K y grafica la "inercia" (qué tan apretados están los grupos). Buscas el punto donde la curva deja de bajar rápido — ese es el "codo".'},
+  {t:'codigo',titulo:'Método del codo para elegir K',ejecutable:true,py:'from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nlimpio = clientes.dropna()\nX = limpio[["gasto_mensual", "satisfaccion", "meses_activo"]]\nX_scaled = StandardScaler().fit_transform(X)\n\n# Probar con K=1 hasta K=8\ninercias = []\nfor k in range(1, 9):\n    km = KMeans(n_clusters=k, random_state=42, n_init=10)\n    km.fit(X_scaled)\n    inercias.append(km.inertia_)  # Inercia = qué tan dispersos están dentro del grupo\n\nplt.figure(figsize=(7, 3.5))\nplt.plot(range(1, 9), inercias, "o-", color="#D81B7E", linewidth=2)\nplt.xlabel("Número de grupos (K)")\nplt.ylabel("Inercia (menor = grupos más compactos)")\nplt.title("Método del codo — busca donde la curva se aplana")\nplt.tight_layout()\nmostrar()'},
+  {t:'h',txt:'Visualizar los grupos'},
+  {t:'codigo',titulo:'Scatter de los segmentos de clientes',ejecutable:true,py:'from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nlimpio = clientes.dropna().copy()\nX = limpio[["gasto_mensual","satisfaccion","meses_activo"]]\nX_scaled = StandardScaler().fit_transform(X)\nlimpio["segmento"] = KMeans(n_clusters=3, random_state=42, n_init=10).fit_predict(X_scaled)\n\ncolores = ["#D81B7E", "#B88A1F", "#1A8F6A"]\nplt.figure(figsize=(7, 4))\nfor seg in sorted(limpio["segmento"].unique()):\n    grupo = limpio[limpio["segmento"]==seg]\n    plt.scatter(grupo["gasto_mensual"], grupo["satisfaccion"],\n                alpha=0.6, s=30, color=colores[seg], label=f"Segmento {seg}")\nplt.xlabel("Gasto mensual")\nplt.ylabel("Satisfacción")\nplt.title("Segmentos de clientes encontrados por K-means")\nplt.legend()\nplt.tight_layout()\nmostrar()'},
+ ],
+ quiz:[
+  {p:'¿Por qué hay que normalizar los datos antes de usar K-means?',ops:['Para que corra más rápido','Porque K-means usa distancias — si una variable tiene números mucho más grandes, domina los grupos','Para eliminar valores raros','Para convertir texto a números'],ok:1,exp:'K-means agrupa por distancia. Si "gasto" va de 0 a 200 y "satisfacción" de 1 a 10, el gasto domina. Normalizar pone todas las variables en la misma escala para que tengan el mismo peso.'},
+ ],
+ ejercicios:[
+  {id:'dsm19e1',consigna:'Haz K-means con 4 clusters usando "edad" y "gasto_mensual" (normalizados). Muestra cuántos clientes hay en cada cluster y la media de edad y gasto por cluster.',
+   pista:'Paso 1: limpio = clientes.dropna().copy() — Paso 2: X = limpio[["edad","gasto_mensual"]] — Paso 3: X_scaled = StandardScaler().fit_transform(X) — Paso 4: limpio["cluster"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X_scaled) — Paso 5: print con value_counts() y groupby().',
+   sintaxis:'from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nlimpio = clientes.dropna().copy()\nX = limpio[["edad","gasto_mensual"]]\nX_scaled = StandardScaler().fit_transform(X)\nlimpio["cluster"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X_scaled)\nprint(limpio["cluster"].value_counts().sort_index())\nprint("\\nPerfil:")\nprint(limpio.groupby("cluster")[["edad","gasto_mensual"]].mean().round(1))',
+   solucion:'from sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nlimpio = clientes.dropna().copy()\nX = limpio[["edad","gasto_mensual"]]\nX_scaled = StandardScaler().fit_transform(X)\nlimpio["cluster"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X_scaled)\nprint(limpio["cluster"].value_counts().sort_index())\nprint("\\nPerfil:")\nprint(limpio.groupby("cluster")[["edad","gasto_mensual"]].mean().round(1))',inicial:''},
+ ]
+},
+/* ===== MÓDULO 20: Proyecto final ===== */
+{id:'reto',nivel:'Proyecto',titulo:'Proyecto final',
+ meta:'Todo junto: limpiar → explorar → visualizar → modelar → evaluar. Tu primer proyecto completo de data science.',
+ bloques:[
+  {t:'p',html:'¡Llegaste al final! Este es tu proyecto integrador: vas a hacer un análisis completo del dataset de clientes, desde la limpieza hasta el modelo predictivo. Cada ejercicio es un paso del <b>pipeline de data science</b> que acabas de aprender.'},
+  {t:'nota',estilo:'rosa',html:'<b>Consejo:</b> Estos ejercicios son más libres. No hay una sola forma correcta de resolverlos. Lo importante es que sigas el flujo: limpiar → explorar → visualizar → modelar → evaluar. Usa los módulos anteriores como referencia si necesitas recordar algo.'},
+ ],
+ quiz:[],
+ ejercicios:[
+  {id:'rp1',consigna:'1. Limpieza: haz una copia del dataset, rellena los nulos de satisfaccion con la mediana y los de gasto_mensual con la media. Muestra que ya no hay nulos.',
+   pista:'Este es igual al módulo 3: copia = clientes.copy(), luego fillna() para cada columna con .median() y .mean(), y al final print(copia.isna().sum()) para verificar.',
+   sintaxis:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(copia["gasto_mensual"].mean())\nprint(copia.isna().sum())',
+   solucion:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(copia["gasto_mensual"].mean())\nprint(copia.isna().sum())',inicial:''},
+  {id:'rp2',consigna:'2. EDA: muestra la tabla cruzada de plan vs cancelado, y el gasto promedio por plan. ¿Qué plan tiene más cancelaciones?',
+   pista:'Usa pd.crosstab(copia["plan"], copia["cancelado"]) para la tabla cruzada. Luego copia.groupby("plan")["gasto_mensual"].mean().round(2) para el gasto promedio. Recuerda limpiar los datos primero (paso 1).',
+   sintaxis:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(copia["gasto_mensual"].mean())\nprint(pd.crosstab(copia["plan"], copia["cancelado"]))\nprint("\\nGasto promedio por plan:")\nprint(copia.groupby("plan")["gasto_mensual"].mean().round(2))',
+   solucion:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ncopia["gasto_mensual"] = copia["gasto_mensual"].fillna(copia["gasto_mensual"].mean())\nprint(pd.crosstab(copia["plan"], copia["cancelado"]))\nprint("\\nGasto promedio por plan:")\nprint(copia.groupby("plan")["gasto_mensual"].mean().round(2))',inicial:''},
+  {id:'rp3',consigna:'3. Visualización: haz un boxplot que compare la satisfaccion por plan (basico, pro, premium). Ponle título.',
+   pista:'Paso 1: Limpia los datos. Paso 2: datos = [copia[copia["plan"]==p]["satisfaccion"] for p in ["basico","pro","premium"]]. Paso 3: plt.boxplot(datos, labels=["Básico","Pro","Premium"]). No olvides mostrar().',
+   sintaxis:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ndatos = [copia[copia["plan"]==p]["satisfaccion"] for p in ["basico","pro","premium"]]\nplt.figure(figsize=(7, 3.5))\nplt.boxplot(datos, labels=["Básico","Pro","Premium"])\nplt.title("Satisfacción por plan")\nmostrar()',
+   solucion:'copia = clientes.copy()\ncopia["satisfaccion"] = copia["satisfaccion"].fillna(copia["satisfaccion"].median())\ndatos = [copia[copia["plan"]==p]["satisfaccion"] for p in ["basico","pro","premium"]]\nplt.figure(figsize=(7, 3.5))\nplt.boxplot(datos, labels=["Básico","Pro","Premium"], patch_artist=True,\n            boxprops=dict(facecolor="#FFF2F8", edgecolor="#D81B7E"),\n            medianprops=dict(color="#D81B7E", linewidth=2))\nplt.title("Satisfacción por plan")\nplt.ylabel("Satisfacción")\nplt.tight_layout()\nmostrar()',inicial:''},
+  {id:'rp4',consigna:'4. Modelo: entrena un RandomForestClassifier (100 árboles) para predecir "cancelado". Usa cross_val_score con 5 folds y scoring="accuracy". Muestra la media y desviación estándar.',
+   pista:'Paso 1: from sklearn... Paso 2: copia = clientes.dropna(). Paso 3: X = copia[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]], y = copia["cancelado"]. Paso 4: scores = cross_val_score(rf, X, y, cv=5, scoring="accuracy"). Paso 5: print(f"Accuracy: {scores.mean():.4f} ± {scores.std():.4f}").',
+   sintaxis:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\ncopia = clientes.dropna()\nX = copia[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = copia["cancelado"]\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nscores = cross_val_score(rf, X, y, cv=5, scoring="accuracy")\nprint(f"Accuracy: {scores.mean():.4f} ± {scores.std():.4f}")',
+   solucion:'from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import cross_val_score\ncopia = clientes.dropna()\nX = copia[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = copia["cancelado"]\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nscores = cross_val_score(rf, X, y, cv=5, scoring="accuracy")\nprint(f"Accuracy: {scores.mean():.4f} ± {scores.std():.4f}")',inicial:''},
+  {id:'rp5',consigna:'5. Feature importance: muestra las variables ordenadas de más a menos importante según el Random Forest. Haz un gráfico de barras horizontal.',
+   pista:'Paso 1: Entrena el modelo con rf.fit(X, y). Paso 2: importancias = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=True). Paso 3: plt.barh(importancias.index, importancias.values). No olvides mostrar().',
+   sintaxis:'from sklearn.ensemble import RandomForestClassifier\ncopia = clientes.dropna()\nX = copia[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = copia["cancelado"]\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nrf.fit(X, y)\nimportancias = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=True)\nplt.figure(figsize=(7, 3.5))\nplt.barh(importancias.index, importancias.values, color="#D81B7E")\nplt.title("Importancia de variables")\nmostrar()',
+   solucion:'from sklearn.ensemble import RandomForestClassifier\ncopia = clientes.dropna()\nX = copia[["edad","meses_activo","gasto_mensual","satisfaccion","soporte_tickets"]]\ny = copia["cancelado"]\nrf = RandomForestClassifier(n_estimators=100, random_state=42)\nrf.fit(X, y)\nimportancias = pd.Series(rf.feature_importances_, index=X.columns).sort_values(ascending=True)\nplt.figure(figsize=(7, 3.5))\nplt.barh(importancias.index, importancias.values, color="#D81B7E")\nplt.title("Importancia de variables")\nplt.xlabel("Importancia")\nplt.tight_layout()\nmostrar()',inicial:''},
+ ]
+}
+];
+/* ================= utilidades ================= */
+const $ = (s,c)=> (c||document).querySelector(s);
+const crear = (tag,cls,html)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;};
+const esc = t => String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+const PALABRAS = ['False','None','True','and','as','assert','async','await','break','class','continue','def','del','elif','else','except','finally','for','from','global','if','import','in','is','lambda','nonlocal','not','or','pass','raise','return','try','while','with','yield'];
+const FUNCIONES = ['print','len','range','sum','min','max','round','sorted','enumerate','type','str','int','float','bool','list','dict','set','tuple','abs','zip','map','filter','append','remove','insert','pop','keys','values','items','get','upper','lower','strip','replace','title','split','join','format','merge','groupby','sort_values','head','tail','describe','value_counts','dropna','fillna','isna','notna','apply','agg','reset_index','rename','copy','unique','nunique','nlargest','nsmallest','concat','isin','contains','startswith','endswith','to_datetime','transform','size','count','mean','median','std','var','quantile','corr','corrwith','sample','select_dtypes','fit','predict','predict_proba','fit_transform','fit_predict','score','cross_val_score','mostrar','figure','scatter','hist','bar','barh','boxplot','plot','xlabel','ylabel','suptitle','tight_layout','legend','colorbar','imshow','fill_between','subplots','set_title','set_xlabel','set_ylabel'];
+
+function resaltar(codigo){
+  let t = esc(codigo);
+  const guardadas = [];
+  const apartar = (envoltura) => (m) => {
+    guardadas.push('<span class="'+envoltura+'">'+m+'</span>');
+    return '\u0001' + String.fromCharCode(0xE000 + guardadas.length - 1) + '\u0001';
+  };
+  t = t.replace(/(#[^\n]*)/g, apartar('c'));
+  t = t.replace(/(f?"""[\s\S]*?"""|f?"[^"\n]*"|f?'[^'\n]*')/g, apartar('s'));
+  t = t.replace(new RegExp('\\b('+PALABRAS.join('|')+')\\b','g'), '<span class="k">$1</span>');
+  t = t.replace(new RegExp('\\b('+FUNCIONES.join('|')+')(?=\\s*\\()','g'), '<span class="f">$1</span>');
+  t = t.replace(/\b(\d+\.?\d*)\b/g, '<span class="n">$1</span>');
+  t = t.replace(/\u0001([-])\u0001/g, (m,ch)=> guardadas[ch.charCodeAt(0) - 0xE000]);
+  return t;
+}
+
+function brillitos(caja,n){
+  if(!caja) return;
+  const pos=[[6,12],[22,72],[48,8],[70,58],[88,22],[36,88],[58,34],[12,46],[80,80],[94,52]];
+  for(let i=0;i<n;i++){
+    const [x,y]=pos[i%pos.length];
+    const b=crear('span','brillo');
+    const tam=[9,12,15,8,11][i%5];
+    b.style.left=x+'%'; b.style.top=y+'%'; b.style.animationDelay=(i*0.45)+'s';
+    b.innerHTML='<svg width="'+tam+'" height="'+tam+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 7 4.4 10.8 12 12-7.6 1.2-11.4 5-12 12-.6-7-4.4-10.8-12-12C7.6 10.8 11.4 7 12 0z" fill="currentColor"/></svg>';
+    caja.appendChild(b);
+  }
+}
+
+/* ================= motor de Python ================= */
+let pyodide = null;
+let estadoMotor = 'cargando';
+let promesaMotor = null;
+const avisosMotor = [];
+let actual = 0;
+
+function alCambiarMotor(fn){ avisosMotor.push(fn); fn(estadoMotor); }
+function fijarEstado(nuevo, detalle){
+  estadoMotor = nuevo;
+  const caja = $('#estadoMotor');
+  if(caja){
+    caja.classList.toggle('listo', nuevo==='listo');
+    caja.classList.toggle('falla', nuevo==='falla');
+    const giro = $('.girando', caja);
+    if(giro && nuevo!=='cargando') giro.remove();
+    const txt = $('#estadoMotorTexto');
+    if(txt){
+      if(nuevo==='listo') txt.innerHTML = '<b>Python + todas las librerías listos.</b> Ya puedes ejecutar código.';
+      else if(nuevo==='falla') txt.innerHTML = '<b>No se pudo cargar Python.</b> ' + esc(detalle||'') + ' Revisa tu conexión y recarga. El curso se puede leer igual.';
+    }
+  }
+  avisosMotor.forEach(f=>{ try{ f(nuevo); }catch(e){} });
+}
+
+function cargarMotor(){
+  if(promesaMotor) return promesaMotor;
+  promesaMotor = (async ()=>{
+    if(typeof loadPyodide === 'undefined') throw new Error('No se pudo descargar Pyodide.');
+    pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/npm/pyodide@314.0.7/' });
+    await pyodide.loadPackage(['pandas','matplotlib','scipy','scikit-learn']);
+    await pyodide.runPythonAsync(PREAMBULO);
+    fijarEstado('listo');
+    return pyodide;
+  })().catch(e=>{
+    fijarEstado('falla', String(e && e.message || e));
+    throw e;
+  });
+  return promesaMotor;
+}
+
+async function correrPython(codigo){
+  await cargarMotor();
+  let salida = '';
+  pyodide.setStdout({ batched: t => { salida += t + '\n'; } });
+  pyodide.setStderr({ batched: t => { salida += t + '\n'; } });
+  const espacio = pyodide.globals.get('dict')();
+  try{
+    await pyodide.runPythonAsync(PREAMBULO, { globals: espacio });
+    await pyodide.runPythonAsync(codigo, { globals: espacio });
+    // Retrieve any generated plots
+    let graficos = [];
+    try{
+      const g = espacio.get('_graficos_');
+      if(g && g.length > 0){
+        for(let i = 0; i < g.length; i++) graficos.push(g.get(i));
+      }
+    }catch(e){}
+    return { salida: salida.replace(/\n+$/,''), error: null, graficos };
+  }catch(e){
+    return { salida: salida.replace(/\n+$/,''), error: traducirError(String(e && e.message || e)), graficos: [] };
+  }finally{
+    try{ espacio.destroy(); }catch(e){}
+    pyodide.setStdout({}); pyodide.setStderr({});
+  }
+}
+
+function traducirError(texto){
+  const lineas = String(texto).trim().split('\n');
+  let ultima = lineas[lineas.length-1] || texto;
+  const pistas = [
+    [/SyntaxError/,       'Error de escritura: revisa comillas, paréntesis o dos puntos.'],
+    [/IndentationError/,  'Error de sangría: necesitas 4 espacios al inicio.'],
+    [/NameError/,         'Nombre no existe. Revisa que esté bien escrito e importado.'],
+    [/TypeError/,         'Tipos incompatibles o argumentos equivocados.'],
+    [/IndexError/,        'Posición fuera de rango.'],
+    [/KeyError/,          'Columna o clave no existe. Revisa la escritura.'],
+    [/ZeroDivisionError/, 'División entre cero.'],
+    [/ValueError/,        'Valor inválido para esa operación.'],
+    [/AttributeError/,    'Ese objeto no tiene ese método.'],
+    [/ModuleNotFoundError/,'Módulo no encontrado. ¿Lo importaste?'],
+    [/ImportError/,       'No se pudo importar. Revisa el nombre.'],
+  ];
+  let pista = '';
+  for(const [re, texto2] of pistas){ if(re.test(ultima)){ pista = texto2; break; } }
+  return { mensaje: ultima.trim(), pista, completo: lineas.slice(-12).join('\n') };
+}
+
+/* ================= progreso ================= */
+const CLAVE = 'glowds.progreso.notebooks.v1';
+let PROGRESO = {};
+function cargarProgreso(){ try{ const c = localStorage.getItem(CLAVE); PROGRESO = c ? JSON.parse(c) : {}; }catch(e){ PROGRESO = {}; } if(typeof PROGRESO !== 'object' || !PROGRESO) PROGRESO = {}; }
+function guardarProgreso(){ try{ localStorage.setItem(CLAVE, JSON.stringify(PROGRESO)); }catch(e){} }
+function marcar(id){ if(!PROGRESO[id]){ PROGRESO[id]=1; guardarProgreso(); pintarProgreso(); } }
+function totalItems(){ return MODULOS.reduce((a,m)=> a + (m.ejercicios||[]).length + (m.quiz||[]).length, 0); }
+function hechosDe(m){ const ids = (m.ejercicios||[]).map(e=>e.id).concat((m.quiz||[]).map((q,i)=> m.id+'q'+i)); return ids.filter(i=>PROGRESO[i]).length; }
+function moduloCompleto(m){ const tot = (m.ejercicios||[]).length + (m.quiz||[]).length; return tot>0 && hechosDe(m)===tot; }
+function pintarProgreso(){
+  const hechos = Object.keys(PROGRESO).length;
+  const pct = Math.min(100, Math.round(100*hechos/totalItems()));
+  $('#progresoRelleno').style.width = pct+'%';
+  $('#progresoTexto').textContent = pct+'%';
+  $('#barraProgreso').setAttribute('aria-valuenow', pct);
+  document.querySelectorAll('.chip[data-i]').forEach((ch,i)=>{
+    if(MODULOS[i]) ch.classList.toggle('hecho', moduloCompleto(MODULOS[i]));
+  });
+}
+
+/* ================= comparar salidas ================= */
+function normalizar(texto){
+  return String(texto==null?'':texto).replace(/\r/g,'').split('\n').map(l=> l.replace(/\s+$/,'')).filter((l,i,a)=> !(l==='' && i===a.length-1)).join('\n').trim();
+}
+
+/* ================= consola de salida ================= */
+function pintarSalida(caja, res, etiqueta){
+  caja.classList.remove('oculto');
+  caja.innerHTML = '';
+  caja.appendChild(crear('div','resumen', etiqueta || 'Resultado'));
+  if(res.error){
+    const pre = crear('pre','consola rota');
+    pre.textContent = res.error.completo;
+    caja.appendChild(pre);
+    if(res.error.pista) caja.appendChild(crear('p','mensaje info','<b>Qué suele significar:</b> '+esc(res.error.pista)));
+    if(res.salida) {
+      caja.appendChild(crear('p','','Alcanzó a mostrar esto:'));
+      const antes = crear('pre','consola');
+      antes.textContent = res.salida;
+      caja.appendChild(antes);
+    }
+    return;
+  }
+  const pre = crear('pre','consola');
+  if(res.salida === '' && (!res.graficos || res.graficos.length===0)){
+    pre.classList.add('vacia');
+    pre.textContent = 'El código se ejecutó bien, pero no mostró nada. ¿Te faltó un print o mostrar()?';
+  }else{
+    pre.textContent = res.salida;
+  }
+  caja.appendChild(pre);
+  // Render any plots
+  if(res.graficos && res.graficos.length > 0){
+    res.graficos.forEach(b64 => {
+      const wrap = crear('div','grafico-salida');
+      const img = document.createElement('img');
+      img.src = 'data:image/png;base64,' + b64;
+      img.alt = 'Gráfico generado';
+      wrap.appendChild(img);
+      caja.appendChild(wrap);
+    });
+  }
+}
+
+/* ================= bloque de código ================= */
+function bloqueCodigo(b){
+  const caja = crear('div','codigo');
+  const cab = crear('div','codigo-cab','<span class="et">'+esc(b.titulo||'Python')+'</span>');
+  const acc = crear('div','acciones');
+  cab.appendChild(acc);
+  caja.appendChild(cab);
+  const pre = crear('pre','', '<code>'+resaltar(b.py)+'</code>');
+  caja.appendChild(pre);
+  const salida = crear('div','salida oculto');
+  if(b.ejecutable){
+    const bEj = crear('button','btn chico','▶ Ejecutar'); bEj.type='button';
+    const bEd = crear('button','btn fantasma chico','✎ Editar'); bEd.type='button';
+    acc.appendChild(bEj); acc.appendChild(bEd);
+    let ta = null;
+    alCambiarMotor(estado=>{
+      bEj.disabled = (estado !== 'listo');
+      if(estado==='cargando') bEj.textContent = '▶ Cargando…';
+      else if(estado==='falla') bEj.textContent = '▶ No disponible';
+      else bEj.textContent = '▶ Ejecutar';
+    });
+    bEj.addEventListener('click', async ()=>{
+      bEj.disabled = true; bEj.textContent = '▶ Ejecutando…';
+      const res = await correrPython(ta ? ta.value : b.py);
+      pintarSalida(salida, res, 'Resultado');
+      bEj.disabled = false; bEj.textContent = '▶ Ejecutar';
+    });
+    bEd.addEventListener('click',()=>{
+      if(ta) return;
+      ta = crear('textarea','editor');
+      ta.value = b.py; ta.spellcheck=false;
+      ta.setAttribute('autocapitalize','off'); ta.setAttribute('autocorrect','off');
+      ta.rows = Math.min(16, b.py.split('\n').length + 1);
+      pre.replaceWith(ta);
+      bEd.remove();
+      permitirTab(ta);
+    });
+    caja.appendChild(salida);
+  }
+  return caja;
+}
+
+function permitirTab(ta){
+  ta.addEventListener('keydown', ev=>{
+    if(ev.key !== 'Tab') return;
+    ev.preventDefault();
+    const ini = ta.selectionStart, fin = ta.selectionEnd;
+    ta.value = ta.value.slice(0,ini) + '    ' + ta.value.slice(fin);
+    ta.selectionStart = ta.selectionEnd = ini + 4;
+  });
+}
+
+/* ================= ejercicios ================= */
+function bloqueEjercicio(ej, indice){
+  const caja = crear('div','ejercicio');
+  const titulo = crear('div','consigna');
+  titulo.innerHTML = '<span class="et">Ejercicio '+(indice+1)+'</span>' + esc(ej.consigna);
+  if(PROGRESO[ej.id]) titulo.innerHTML += '<span class="insignia">✓ resuelto</span>';
+  caja.appendChild(titulo);
+  const lab = crear('div','lab');
+  lab.innerHTML = '<div class="lab-cab"><b>Tu código</b></div>';
+  const ta = crear('textarea','editor');
+  ta.value = ej.inicial || ''; ta.spellcheck = false; ta.rows = 7;
+  ta.setAttribute('autocapitalize','off'); ta.setAttribute('autocorrect','off');
+  ta.id = 'ed_' + ej.id;
+  permitirTab(ta);
+  lab.appendChild(ta);
+  const acciones = crear('div','lab-acciones');
+  lab.appendChild(acciones);
+  const salida = crear('div','salida oculto');
+  lab.appendChild(salida);
+  caja.appendChild(lab);
+  const ayudas = crear('div','');
+  const panel = (etiqueta, contenido, esCodigo)=>{
+    const p = crear('div','ayuda oculto');
+    p.innerHTML = '<h5>'+etiqueta+'</h5>' + (esCodigo ? '<pre><code>'+resaltar(contenido)+'</code></pre>' : '<p>'+contenido+'</p>');
+    ayudas.appendChild(p); return p;
+  };
+  const pPista = panel('Pista', esc(ej.pista));
+  const pSintaxis = panel('Forma de la solución', ej.sintaxis, true);
+  const pSolucion = panel('Solución', ej.solucion, true);
+  const bEj = crear('button','btn fantasma chico','▶ Ejecutar'); bEj.type='button';
+  const bRev = crear('button','btn chico','✓ Revisar'); bRev.type='button';
+  alCambiarMotor(estado=>{
+    const ok = estado==='listo';
+    bEj.disabled = !ok; bRev.disabled = !ok;
+    if(estado==='cargando'){ bEj.textContent='▶ Cargando…'; bRev.textContent='✓ Cargando…'; }
+    else if(estado==='falla'){ bEj.textContent='▶ No disponible'; bRev.textContent='✓ No disponible'; }
+    else { bEj.textContent='▶ Ejecutar'; bRev.textContent='✓ Revisar'; }
+  });
+  bEj.addEventListener('click', async ()=>{
+    bEj.disabled=true;
+    const res = await correrPython(ta.value);
+    pintarSalida(salida, res, 'Lo que muestra tu código');
+    bEj.disabled=false;
+  });
+  bRev.addEventListener('click', async ()=>{
+    bRev.disabled=true; bRev.textContent='✓ Revisando…';
+    const mia = await correrPython(ta.value);
+    pintarSalida(salida, mia, 'Lo que muestra tu código');
+    if(!mia.error){
+      const buena = await correrPython(ej.solucion);
+      if(normalizar(mia.salida) === normalizar(buena.salida) && normalizar(buena.salida) !== ''){
+        salida.appendChild(crear('p','mensaje ok','<b>¡Correcto!</b> Tu código da el resultado esperado.'));
+        marcar(ej.id);
+        if(!$('.insignia',titulo)) titulo.appendChild(crear('span','insignia','✓ resuelto'));
+      }else{
+        salida.appendChild(crear('p','mensaje mal', comparar(mia.salida, buena.salida)));
+      }
+    }
+    bRev.disabled=false; bRev.textContent='✓ Revisar';
+  });
+  const bPista = crear('button','btn fantasma chico','💡 Pista'); bPista.type='button';
+  bPista.addEventListener('click',()=> pPista.classList.toggle('oculto'));
+  const bSin = crear('button','btn fantasma chico','📐 Sintaxis'); bSin.type='button';
+  bSin.addEventListener('click',()=> pSintaxis.classList.toggle('oculto'));
+  const bSol = crear('button','btn oro chico','✨ Solución'); bSol.type='button';
+  bSol.addEventListener('click',()=>{
+    pSolucion.classList.toggle('oculto');
+    if(!pSolucion.classList.contains('oculto') && !$('.copiar',pSolucion)){
+      const bc = crear('button','btn fantasma chico copiar','Copiar al editor'); bc.type='button';
+      bc.style.marginTop='8px';
+      bc.addEventListener('click',()=>{ ta.value = ej.solucion; ta.focus(); });
+      pSolucion.appendChild(bc);
+    }
+  });
+  [bEj,bRev,bPista,bSin,bSol].forEach(b=> acciones.appendChild(b));
+  caja.appendChild(ayudas);
+  return caja;
+}
+
+function comparar(mia, buena){
+  const a = normalizar(mia).split('\n').filter(l=>l!=='');
+  const b = normalizar(buena).split('\n').filter(l=>l!=='');
+  if(normalizar(mia) === '') return '<b>Todavía no.</b> Tu código no mostró nada. ¿Te faltó el print?';
+  if(a.length !== b.length) return '<b>Todavía no.</b> Tu código muestra '+a.length+' línea(s) y se esperaban '+b.length+'. Revisa si te falta o te sobra algo.';
+  for(let i=0;i<a.length;i++){
+    if(a[i] !== b[i]) return '<b>Casi.</b> La línea '+(i+1)+' no coincide. Revisa los datos y el formato.';
+  }
+  return '<b>Todavía no.</b> Revisa el orden de las líneas.';
+}
+
+/* ================= quiz ================= */
+function bloqueQuiz(preguntas, moduloId){
+  const caja = crear('section','quiz');
+  caja.appendChild(crear('div','brillos'));
+  brillitos($('.brillos',caja),3);
+  caja.appendChild(crear('h4','','Repaso rápido'));
+  preguntas.forEach((q,i)=>{
+    const id = moduloId+'q'+i;
+    const bloque = crear('div','');
+    bloque.style.marginTop = i===0 ? '6px' : '18px';
+    bloque.appendChild(crear('p','pregunta', (i+1)+'. '+q.p));
+    const ops = crear('div','opciones');
+    const expl = crear('p','mensaje ok oculto', '<b>Por qué:</b> '+esc(q.exp));
+    q.ops.forEach((texto,j)=>{
+      const b = crear('button','opcion','<span class="letra">'+String.fromCharCode(97+j)+'</span><span>'+texto+'</span>');
+      b.type='button';
+      b.addEventListener('click',()=>{
+        if(b.disabled) return;
+        const correcto = j===q.ok;
+        b.classList.add(correcto?'correcta':'incorrecta');
+        if(correcto){
+          ops.querySelectorAll('.opcion').forEach(o=> o.disabled = true);
+          expl.classList.remove('oculto');
+          marcar(id);
+        }else{ b.disabled = true; }
+      });
+      ops.appendChild(b);
+    });
+    if(PROGRESO[id]){
+      ops.querySelectorAll('.opcion').forEach((o,j)=>{ o.disabled=true; if(j===q.ok) o.classList.add('correcta'); });
+      expl.classList.remove('oculto');
+    }
+    bloque.appendChild(ops);
+    bloque.appendChild(expl);
+    caja.appendChild(bloque);
+  });
+  return caja;
+}
+
+/* ================= render ================= */
+function bloqueA(b){
+  if(b.t==='p') return crear('p','',b.html);
+  if(b.t==='h') return crear('h3','',esc(b.txt));
+  if(b.t==='nota') return crear('div','nota'+(b.estilo==='rosa'?' rosa':''), b.html);
+  if(b.t==='lista'){
+    const ul = crear('ul','lista'+(b.num?' numerada':''));
+    b.items.forEach(i=> ul.appendChild(crear('li','',i)));
+    return ul;
+  }
+  if(b.t==='tabla'){
+    let h = '<div class="tabla-envoltura"><table><thead><tr>';
+    b.cols.forEach(c=> h += '<th>'+c+'</th>');
+    h += '</tr></thead><tbody>';
+    b.filas.forEach(f=>{
+      h += '<tr>';
+      f.forEach((c,i)=> h += '<td style="white-space:normal'+(i===0?';font-family:var(--mono);color:var(--rosa-fuerte);font-size:.82rem':'')+'">'+c+'</td>');
+      h += '</tr>';
+    });
+    return crear('div','', h+'</tbody></table></div>');
+  }
+  if(b.t==='codigo') return bloqueCodigo(b);
+  return crear('div','');
+}
+
+function renderModulo(i){
+  actual = Math.max(0, Math.min(MODULOS.length-1, i));
+  const m = MODULOS[actual];
+  const vista = $('#vista');
+  vista.innerHTML = '';
+  const cab = crear('header','modulo-cab');
+  cab.appendChild(crear('div','brillos'));
+  const ch = crear('div','');
+  ch.style.position = 'relative';
+  const numero = m.id==='reto' ? 'Proyecto final' : 'Módulo '+String(actual+1).padStart(2,'0');
+  ch.innerHTML = '<p class="ojal">'+numero+' · '+esc(m.nivel)+'</p>';
+  ch.appendChild(crear('h2','',esc(m.titulo)));
+  ch.appendChild(crear('p','meta-modulo',esc(m.meta)));
+  cab.appendChild(ch);
+  vista.appendChild(cab);
+  brillitos($('.brillos',cab),4);
+  const cuerpo = crear('div','bloque');
+  (m.bloques||[]).forEach(b=> cuerpo.appendChild(bloqueA(b)));
+  vista.appendChild(cuerpo);
+  if((m.quiz||[]).length) vista.appendChild(bloqueQuiz(m.quiz, m.id));
+  if((m.ejercicios||[]).length){
+    const h = crear('h3','','Practica');
+    h.style.marginTop = '26px';
+    vista.appendChild(h);
+    vista.appendChild(crear('p','meta-modulo','Escribe tu código y dale a Revisar. Si te trabas, las pistas están ahí para usarse.'));
+    m.ejercicios.forEach((e,k)=> vista.appendChild(bloqueEjercicio(e,k)));
+  }
+  $('#posicionTexto').textContent = (actual+1)+' / '+MODULOS.length;
+  $('#btnAnterior').disabled = actual===0;
+  $('#btnSiguiente').disabled = actual===MODULOS.length-1;
+  document.querySelectorAll('.chip[data-i]').forEach((c,j)=> c.setAttribute('aria-current', String(j===actual)));
+  const chip = document.querySelectorAll('.chip[data-i]')[actual];
+  if(chip && chip.scrollIntoView) chip.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  pintarProgreso();
+  try{ history.replaceState(null,'','#'+m.id); }catch(e){}
+}
+
+function irA(i, desplazar){
+  renderModulo(i);
+  if(desplazar){
+    $('#portada').classList.add('oculto');
+    const y = $('#contenedorModulo').getBoundingClientRect().top + window.pageYOffset - 92;
+    window.scrollTo({top:Math.max(0,y), behavior:'smooth'});
+  }
+}
+
+function construirRiel(){
+  const riel = $('#riel');
+  const inicio = crear('button','chip inicio','✦ Inicio');
+  inicio.type = 'button';
+  inicio.addEventListener('click',()=>{
+    $('#portada').classList.remove('oculto');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  riel.appendChild(inicio);
+  MODULOS.forEach((m,i)=>{
+    const b = crear('button','chip', m.id==='reto' ? '★ Proyecto' : (i+1)+'. '+m.titulo.split(':')[0].substring(0,16));
+    b.type = 'button'; b.dataset.i = i;
+    b.setAttribute('aria-current', String(i===0));
+    b.addEventListener('click',()=> irA(i,true));
+    riel.appendChild(b);
+  });
+}
+
+function iniciar(){
+  cargarProgreso();
+  construirRiel();
+  brillitos($('#brillosPortada'),9);
+  brillitos($('#brillosPie'),4);
+  let inicial = 0;
+  const h = (location.hash||'').replace('#','');
+  const idx = MODULOS.findIndex(m=> m.id===h);
+  if(idx>=0) inicial = idx;
+  renderModulo(inicial);
+  $('#btnAnterior').addEventListener('click',()=> irA(actual-1,true));
+  $('#btnSiguiente').addEventListener('click',()=> irA(actual+1,true));
+  $('#btnEmpezar').addEventListener('click',()=> irA(0,true));
+  $('#btnSeguir').addEventListener('click',()=>{
+    let destino = MODULOS.findIndex(m=> !moduloCompleto(m));
+    if(destino<0) destino = MODULOS.length-1;
+    irA(destino,true);
+  });
+  cargarMotor().catch(()=>{});
+}
+iniciar();
+</script>
+</body>
+</html>
