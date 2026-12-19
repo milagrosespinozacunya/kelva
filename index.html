@@ -193,7 +193,7 @@ pre.consola.rota{background:var(--error-fondo);border-color:#F7C9D5;color:var(--
   <p style="position:relative;z-index:1">Notebooks para Data Science — Glow STEM<br>Hecho con 💖 para que aprendas haciendo.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/pyodide@314.0.7/pyodide.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.js"></script>
 <script>
 const PREAMBULO = `
 import numpy as np
@@ -808,7 +808,7 @@ function cargarMotor(){
   if(promesaMotor) return promesaMotor;
   promesaMotor = (async ()=>{
     if(typeof loadPyodide === 'undefined') throw new Error('No se pudo descargar Pyodide.');
-    pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/npm/pyodide@314.0.7/', packages: ['micropip'] });
+    pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/', packages: ['micropip'] });
     /* Instalar paquetes de ciencia de datos con micropip */
     await pyodide.runPythonAsync("import micropip\nawait micropip.install(['numpy','pandas','matplotlib'])");
     try { await pyodide.runPythonAsync("import micropip\nawait micropip.install('scipy')"); } catch(_){}
